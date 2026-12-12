@@ -39,9 +39,13 @@ def _validate_handoffs(matter, handoffs):
         if not isinstance(checks, dict) or set(checks) != set(CHECKS[role]):
             errors.append('missing or extra checks: ' + role)
             continue
-        for check, status in checks.items():
-            if status not in {'pass', 'fail', 'unverified'}:
-                errors.append('invalid check status: ' + role + '.' + check)
+        for check, item_check in checks.items():
+            if not isinstance(item_check, dict) or set(item_check) != {'status', 'basis'}:
+                errors.append('check must contain status and basis: ' + role + '.' + check)
+                continue
+            status, basis = item_check['status'], item_check['basis']
+            if status not in {'pass', 'fail', 'unverified'} or not isinstance(basis, str) or not basis.strip():
+                errors.append('invalid check status or basis: ' + role + '.' + check)
             elif status != 'pass':
                 blockers.append('unresolved check: ' + role + '.' + check)
         ids = item.get('finding_keys')

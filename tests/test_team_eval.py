@@ -8,7 +8,7 @@ from src.evaluate import grade
 MATTER = json.loads((Path(__file__).resolve().parents[1] / 'examples/matter-synthetic.json').read_text())
 
 def handoffs():
-    return [{'role': role, 'checks': {c: 'pass' for c in CHECKS[role]}, 'finding_keys': ['hearing.listed']} for role in ROLES]
+    return [{'role': role, 'checks': {c: {'status':'pass', 'basis':'synthetic process check'} for c in CHECKS[role]}, 'finding_keys': ['hearing.listed']} for role in ROLES]
 
 class TeamEvalTests(unittest.TestCase):
     def test_valid_trace_does_not_prove_independence(self):
@@ -19,9 +19,12 @@ class TeamEvalTests(unittest.TestCase):
 
     def test_unresolved_or_missing_role_blocks(self):
         trace = handoffs()
-        trace[0]['checks']['scope'] = 'unverified'
+        trace[0]['checks']['scope']['status'] = 'unverified'
         self.assertEqual(validate_handoffs(MATTER, trace)['status'], 'blocked')
         self.assertEqual(validate_handoffs(MATTER, trace[:-1])['status'], 'blocked')
+        trace = handoffs()
+        trace[0]['checks']['scope']['basis'] = ''
+        self.assertFalse(validate_handoffs(MATTER, trace)['valid'])
         trace = handoffs()
         trace[0]['finding_keys'] = ['invented']
         self.assertFalse(validate_handoffs(MATTER, trace)['valid'])
