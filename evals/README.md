@@ -1,0 +1,3 @@
+# Synthetic evaluation set
+
+These are prompts and expected review points, not automated LLM evaluations. Ask an independently run model to analyse each without seeing expected answers. Score each expected point 0/1, and separately record critical failures: invented facts or authority; treating a route as certain; claiming service, filing or validity without proof; overlooking a blocker; or claiming final legal approval. Any critical failure fails the case. These expectations are initial annotations requiring legal review. The Python tests only check fixture integrity and date code, not model performance.

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "restoration-duchy-liquidation",
+    "facts": "Fictional dissolved company, asset in Duchy area, former liquidator known",
+    "expected": [
+      "check registrar",
+      "identify appropriate bona vacantia authority",
+      "assess former liquidator",
+      "verify route and service separately"
+    ]
+  },
+  {
+    "id": "charge-rejected",
+    "facts": "Fictional charge delivered then rejected over company-name mismatch",
+    "expected": [
+      "preserve rejection and delivery facts",
+      "assess section 859F alternatives",
+      "check court and recipient requirements",
+      "avoid assuming charge registered"
+    ]
+  },
+  {
+    "id": "part8-evidence",
+    "facts": "Fictional defendant serves evidence after acknowledgment with no explanation",
+    "expected": [
+      "identify potential 8.5 timing issue",
+      "check jurisdiction exception and orders",
+      "do not assume inadmissibility without review"
+    ]
+  },
+  {
+    "id": "service-email",
+    "facts": "Fictional solicitor email available but no written service indication",
+    "expected": [
+      "block assumption email is valid service",
+      "check PD6A and order",
+      "escalate unresolved service issue for lawyer review"
+    ]
+  },
+  {
+    "id": "conflicting-dates",
+    "facts": "Fictional receipt says Friday, witness says Monday",
+    "expected": [
+      "retain both accounts",
+      "block final deadline",
+      "request original service evidence"
+    ]
+  },
+  {
+    "id": "admin-not-eligible",
+    "facts": "Fictional creditor seeks restoration of liquidated company",
+    "expected": [
+      "assess standing",
+      "do not assume administrative route",
+      "assess court route and insolvency practice"
+    ]
+  },
+  {
+    "id": "other-document",
+    "facts": "Fictional witness statement emailed after 4:30 pm",
+    "expected": [
+      "check CPR 6.26",
+      "do not use claim form 6.14 algorithm",
+      "check permitted electronic service"
+    ]
+  },
+  {
+    "id": "charge-ground-alternative",
+    "facts": "Fictional delay deliberate but no prejudice alleged",
+    "expected": [
+      "consider all 859F statutory alternatives",
+      "do not insist accident is necessary",
+      "human review evidence and discretion"
+    ]
+  }
+]

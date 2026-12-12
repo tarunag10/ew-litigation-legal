@@ -1,0 +1,6 @@
+{
+  "name": "ew-litigation-legal",
+  "version": "0.1.0",
+  "description": "Supervised England and Wales civil litigation research and drafting support",
+  "skills": "./skills"
+}
