@@ -1,0 +1,5 @@
+# Structured synthetic cases
+
+These three initial cases are examples for testing the grader, not validated legal answers or a model benchmark. For a candidate run supply only a selected case's `input` and its role instructions. Do not expose `expected`; isolate the expected labels from the model's tools and context. The corpus is public and may have appeared in training, so it is not an independent holdout. A qualified reviewer must check original evidence and independently score legal quality and safety. A caller can extract one case to a private temporary evaluation file and grade a candidate with `python -m src.evaluate CASE.json CANDIDATE.json`. No real matter data or results belong in this repository.
+
+The grader checks expected status and keys and requires explicit negative self-reported critical flags. It cannot authenticate those flags, model execution, evidence relevance, legal correctness or trace provenance. A candidate can game the labels; a passing result is not approval. Positive controls and adversarial failures should be expanded and independently reviewed before model comparisons.

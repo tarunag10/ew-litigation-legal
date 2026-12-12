@@ -66,5 +66,14 @@ The starter has route notes, a historical source register, five schemas, eight f
 
 Work in numbered phases; commit and push reviewable increments. Each increment updates this plan with actual evidence, unresolved issues and next steps. Preserve user changes and the public research-only licence. Legal validation, live-model benchmarking, provider access, independent practitioner review and real host isolation require actual approved resources and must remain open if unavailable. No source, test, proof, approval or execution is to be invented.
 
-- Plan published: pending.
-- Phases 1–8: not yet complete.
+- Plan published in commit `f1d56171b5f7de82bed72ab2fd15c76fed5700f6`.
+- Phase 1: initial offline record validation and fictional example added; case graph, full schemas, detailed cross-record checks and practitioner review remain open.
+- Phase 2: three profile navigation aids and generic outstanding stages added; stage evidence gates, document matrices and reviewed workflows remain open.
+- Phase 3: offline fingerprint comparison and maintenance guidance added; no network retrieval, source review or scheduler has been run.
+- Phase 4: existing limited date function retained; no new legal deadline model or practitioner validation completed.
+- Phase 5: role plan and self-reported handoff checks added; no model runner, isolation, source verification or independent QA implemented.
+- Phase 6: three experimental structured cases and a minimal label grader added; no live model or independent practitioner evaluation run.
+- Phase 7: abstract proof obligations documented; Lean/Lake unavailable in this environment, no proof or conformance test run.
+- Phase 8: offline CI definition added; GitHub Actions execution, host installation, security and legal release reviews remain outstanding.
+
+Initial increment tested locally with `python3 -m unittest discover -s tests -v` on Python 3.9.6. This does not establish legal correctness or model performance; the advertised Python 3.10–3.12 matrix requires actual CI execution.

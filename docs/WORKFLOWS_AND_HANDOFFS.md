@@ -1,0 +1,7 @@
+# Workflows and handoffs
+
+`python -m src.workflow part8` renders all generic stages outstanding and route-specific references/check prompts. The supported profile names are `part8`, `company-restoration`, and `company-charge`. This is a navigation aid, not legal route selection, a document matrix, or a complete litigation case management system. Stage applicability, evidence and court orders require qualified human consideration.
+
+`python -m src.team part8` returns a sequential role and check plan: intake, evidence, research, route, service, deadlines, drafting, coordinator and QA. It makes no model calls. `src.team.validate_handoffs(matter, handoffs)` checks proposed role order, required self-reported check statuses and matter finding keys against `src.matter.validate`. It does not verify check bases or factual support, prove role execution, enforce scopes, authenticate a trace or establish independent QA. Even a structurally passing result is provisional and requires human review. Missing roles, non-pass checks, invalid records and unresolved findings block the proposed bundle. No consensus clears a blocker.
+
+For an actual supervised system, add a trusted approved runtime, explicit minimal per-role evidence scopes, isolated tool and network permissions, bounded context, independent execution evidence, quote-anchored check bases, independent QA of original documents and an audited human decision. Do not use this repository's role labels as proof those controls exist.
