@@ -74,6 +74,6 @@ Work in numbered phases; commit and push reviewable increments. Each increment u
 - Phase 5: role plan, fixed common safeguards and role briefs, self-reported handoff checks and a synthetic-only scoped callback harness added; no provider, runtime isolation, source verification or independent QA implemented.
 - Phase 6: eight experimental structured cases, candidate-input extraction, an expert rubric and a handoff-status recomputing grader added; no live model or independent practitioner evaluation run.
 - Phase 7: abstract proof obligations and finite Python cross-checks documented; Lean/Lake unavailable in this environment, no Lean proof or cross-language conformance test run.
-- Phase 8: offline CI passed on Python 3.10, 3.11 and 3.12 for commit `31cf226aa781b15beba72cb720c8d677f6823150` (GitHub Actions run 49022727432); host installation, security and legal release reviews remain outstanding.
+- Phase 8: offline CI passed on Python 3.10, 3.11 and 3.12 for commit `31cf226aa781b15beba72cb720c8d677f6823150` (GitHub Actions run 49022727432); offline source-package drift and profile-reference checks added; host installation, security and legal release reviews remain outstanding.
 
 Initial increment tested locally with `python3 -m unittest discover -s tests -v` on Python 3.9.6. This does not establish legal correctness or model performance; the Python 3.10–3.12 GitHub Actions matrix passed for the first implementation increment; later commits require their own checks.
