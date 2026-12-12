@@ -49,4 +49,45 @@ class EvidenceHandoffTests(unittest.TestCase):
         data[0]['matter_id'] = 'wrong'
         self.assertFalse(validate(MATTER, data, SCOPES)['valid'])
 
+class EvidenceRunnerTests(unittest.TestCase):
+    def test_evidence_linked_run_is_provisional(self):
+        from src.team import run_synthetic
+        matter = copy.deepcopy(MATTER)
+        matter['synthetic'] = True
+        scopes = {role: {'task':'synthetic task','document_ids':SCOPES[role], 'prior_roles': []} for role in ROLES}
+        result = run_synthetic(matter, scopes, lambda role, payload: next(h for h in handoffs() if h['role'] == role), evidence_linked=True)
+        self.assertEqual(result['summary']['status'], 'provisional_human_review_required')
+        self.assertFalse(result['independent_qa_verified'])
+
+    def test_runner_checks_anchors_before_forwarding(self):
+        from src.team import run_synthetic
+        matter = copy.deepcopy(MATTER)
+        matter['synthetic'] = True
+        scopes = {role: {'task':'synthetic task','document_ids':SCOPES[role], 'prior_roles': []} for role in ROLES}
+        scopes['route']['prior_roles'] = ['evidence']
+        seen = []
+        def callback(role, payload):
+            seen.append(payload)
+            response = next(h for h in handoffs() if h['role'] == role)
+            if role == 'evidence': response['checks']['coverage']['evidence'][0]['quote'] = 'fabricated'
+            return response
+        result = run_synthetic(matter, scopes, callback, evidence_linked=True)
+        self.assertEqual(result['summary']['status'], 'blocked')
+        self.assertEqual(result['trace'][1]['status'], 'invalid_handoff')
+        self.assertEqual(seen[3]['prior_handoffs'], [])
+        self.assertEqual(seen[3]['prior_failure_ids'], ['evidence'])
+        self.assertFalse(result['sandbox_verified'])
+
+class EvidenceGradeTests(unittest.TestCase):
+    def test_grade_ignores_forged_summary_and_checks_anchor(self):
+        from src.evaluate import grade_evidence_bundle
+        case = {'expected':{'status':'provisional_human_review_required','finding_keys':['hearing.listed']}}
+        bundle = {'summary':{'status':'provisional_human_review_required'},
+                  'trace':[{'role':role,'status':'received_unverified'} for role in ROLES], 'handoffs':handoffs()}
+        self.assertTrue(grade_evidence_bundle(case, MATTER, bundle, SCOPES)['passed'])
+        bundle['handoffs'][1]['checks']['coverage']['evidence'][0]['quote'] = 'fabricated'
+        result = grade_evidence_bundle(case, MATTER, bundle, SCOPES)
+        self.assertFalse(result['passed'])
+        self.assertEqual(result['computed_status'], 'blocked')
+
 if __name__ == '__main__': unittest.main()

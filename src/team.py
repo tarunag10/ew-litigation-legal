@@ -82,7 +82,7 @@ def validate_handoffs(matter, handoffs):
         return {'valid': False, 'status': 'blocked', 'errors': ['malformed handoff'], 'blockers': [], 'human_review_required': True, 'actual_execution_verified': False, 'independent_qa_verified': False}
 
 
-def run_synthetic(matter, scopes, runner, max_chars=20000):
+def run_synthetic(matter, scopes, runner, max_chars=20000, evidence_linked=False):
     """Run explicitly scoped fictional inputs through a caller-supplied callback.
 
     The callback is not sandboxed. A synthetic flag is a caller assertion, not
@@ -91,7 +91,7 @@ def run_synthetic(matter, scopes, runner, max_chars=20000):
     import copy
     if not isinstance(matter, dict) or matter.get('synthetic') is not True:
         raise ValueError('synthetic matter required')
-    if not callable(runner) or type(max_chars) is not int or not 1 <= max_chars <= 100000:
+    if not callable(runner) or type(max_chars) is not int or not 1 <= max_chars <= 100000 or type(evidence_linked) is not bool:
         raise ValueError('invalid runner or character limit')
     matter, scopes = copy.deepcopy(matter), copy.deepcopy(scopes)
     if not validate(matter)['valid']:
@@ -121,6 +121,12 @@ def run_synthetic(matter, scopes, runner, max_chars=20000):
         payload = {'role': role, 'instructions': COMMON + ' ' + BRIEFS[role], 'task': scope['task'], 'documents': [{k: copy.deepcopy(documents[d][k]) for k in ('id', 'version', 'status', 'text')} for d in doc_ids],
                    'prior_handoffs': [copy.deepcopy(accepted[p]) for p in prior_roles if p in accepted],
                    'prior_failure_ids': [p for p in prior_roles if p not in accepted], 'checks': list(CHECKS[role])}
+        if evidence_linked:
+            payload['matter_id'] = matter['matter_id']
+            payload['authority_ids'] = [a['id'] for a in matter['authorities']] if role == 'research' else []
+            payload['instructions'] += (' Return role, matter_id, finding_keys and all required checks. '
+                'Each check must contain status, basis, evidence and authority_ids; evidence uses document_id, locator and exact quote. '
+                'Use only supplied documents and source IDs; mark unavailable checks unverified.')
         try:
             if len(json.dumps(payload, ensure_ascii=False)) > max_chars:
                 trace.append({'role': role, 'status': 'input_limit'})
@@ -128,6 +134,22 @@ def run_synthetic(matter, scopes, runner, max_chars=20000):
             response = runner(role, copy.deepcopy(payload))
             if len(json.dumps(response, ensure_ascii=False)) > max_chars:
                 trace.append({'role': role, 'status': 'output_limit'})
+                continue
+            if evidence_linked:
+                from .evidence_handoffs import validate as validate_evidence
+                placeholders = []
+                for candidate_role in ROLES:
+                    if candidate_role == role:
+                        placeholders.append(response)
+                    else:
+                        placeholders.append({'role': candidate_role, 'matter_id': matter['matter_id'], 'finding_keys': [],
+                            'checks': {c: {'status': 'unverified', 'basis': 'not executed', 'evidence': [], 'authority_ids': []} for c in CHECKS[candidate_role]}})
+                scope_map = {r: scopes[r]['document_ids'] for r in ROLES}
+                if not validate_evidence(matter, placeholders, scope_map)['valid']:
+                    trace.append({'role': role, 'status': 'invalid_handoff'})
+                    continue
+                accepted[role] = copy.deepcopy(response)
+                trace.append({'role': role, 'status': 'received_unverified'})
                 continue
             if not isinstance(response, dict) or set(response) != {'role', 'checks', 'finding_keys'} or response['role'] != role:
                 trace.append({'role': role, 'status': 'invalid_handoff'})
@@ -145,7 +167,12 @@ def run_synthetic(matter, scopes, runner, max_chars=20000):
             # Exception strings may contain private data; report a fixed failure code only.
             trace.append({'role': role, 'status': 'runner_error'})
     ordered = [accepted[r] for r in ROLES if r in accepted]
-    return {'trace': trace, 'handoffs': ordered, 'summary': validate_handoffs(matter, ordered),
+    if evidence_linked:
+        from .evidence_handoffs import validate as validate_evidence
+        summary = validate_evidence(matter, ordered, {r: scopes[r]['document_ids'] for r in ROLES})
+    else:
+        summary = validate_handoffs(matter, ordered)
+    return {'trace': trace, 'handoffs': ordered, 'summary': summary,
             'synthetic_only': True, 'sandbox_verified': False, 'independent_qa_verified': False}
 
 
