@@ -70,7 +70,7 @@ Work in numbered phases; commit and push reviewable increments. Each increment u
 - Phase 1: initial offline matter and versioned case-graph validation, chronology, conflict and action records, shape schema and synthetic examples added; broader schema coverage, semantic validation and practitioner review remain open.
 - Phase 2: three profile navigation aids, outstanding stages and initial stage-record checks added; a candidate document matrix and blank intake/chronology records added; substantive evidence gates and reviewed workflows remain open.
 - Phase 3: source-metadata audit, offline fingerprint comparison, opt-in bounded public-source retrieval, a blank review record and maintenance guidance added; a CPR2 retrieval attempt returned no fingerprint in the restricted environment; no successful live retrieval, legal source review or scheduler has been recorded.
-- Phase 4: existing limited date function retained; no new legal deadline model or practitioner validation completed.
+- Phase 4: existing limited date function retained and an experimental provenance check for distinct event records added; no new legal deadline calculation model or practitioner validation completed.
 - Phase 5: role plan, self-reported handoff checks and a synthetic-only scoped callback harness added; no provider, runtime isolation, source verification or independent QA implemented.
 - Phase 6: eight experimental structured cases, candidate-input extraction, an expert rubric and a handoff-status recomputing grader added; no live model or independent practitioner evaluation run.
 - Phase 7: abstract proof obligations documented; Lean/Lake unavailable in this environment, no proof or conformance test run.
