@@ -1,0 +1,25 @@
+name: Public source fingerprint smoke test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Fetch registered public source fingerprint
+        run: |
+          python -m src.source_watch --fetch --allow-network CPR2 > source-observed.json
+          python -c 'import json; data=json.load(open("source-observed.json")); print(data); assert data.get("CPR2"), "Source fetch failed; no baseline established"'
+      - name: Retain fingerprint report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: public-source-observed
+          path: source-observed.json
+          if-no-files-found: warn
