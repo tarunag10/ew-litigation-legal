@@ -30,12 +30,71 @@ def compare(previous, current):
     return result
 
 
+def fetch_registered(source_ids, allow_network=False, opener=None, pause=None):
+    """Fetch bounded public registry URLs only with explicit opt-in.
+
+    This does not verify that the contents are law, current or authentic. The
+    caller must supply only public source IDs; no matter identifiers belong in
+    a registry. External restrictions and publisher terms still apply.
+    """
+    import hashlib
+    import time
+    from pathlib import Path
+    from urllib.parse import urlsplit
+    from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
+
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
+    if allow_network is not True:
+        raise ValueError('network access must be explicitly enabled')
+    if not isinstance(source_ids, list) or not 1 <= len(source_ids) <= 10 or not all(isinstance(x, str) and x for x in source_ids) or len(set(source_ids)) != len(source_ids):
+        raise ValueError('supply one to ten unique source ids')
+    registry = json.loads((Path(__file__).resolve().parent.parent / 'sources.json').read_text(encoding='utf-8'))
+    by_id = {item['id']: item for item in registry}
+    allowed_hosts = {'www.justice.gov.uk', 'www.legislation.gov.uk', 'www.gov.uk', 'assets.publishing.service.gov.uk'}
+    # Preflight every URL before making a request.
+    requests = []
+    for source_id in source_ids:
+        source = by_id.get(source_id)
+        if not source:
+            raise ValueError('unknown source id')
+        url = source.get('url', '')
+        parts = urlsplit(url)
+        if parts.scheme != 'https' or parts.hostname not in allowed_hosts or parts.username or parts.password or parts.port not in (None, 443) or parts.query or parts.fragment:
+            raise ValueError('source URL is outside approved public registry hosts')
+        requests.append((source_id, url))
+    client = opener or build_opener(ProxyHandler({}), NoRedirect())
+    delay = pause or time.sleep
+    observed = {}
+    for index, (source_id, url) in enumerate(requests):
+        if index:
+            delay(1)
+        try:
+            request = Request(url, headers={'User-Agent': 'EW-Litigation-Source-Review/0.1'})
+            with client.open(request, timeout=10) as response:
+                if response.geturl() != url or response.status != 200:
+                    raise ValueError('unexpected response or redirect')
+                body = response.read(1048577)
+                if len(body) > 1048576:
+                    raise ValueError('source exceeds size limit')
+                observed[source_id] = hashlib.sha256(body).hexdigest()
+        except Exception:
+            # Do not log request exceptions; retain the previous fingerprint.
+            observed[source_id] = None
+    return observed
+
+
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
-        raise SystemExit('usage: python -m src.source_watch BASELINE.json OBSERVED.json')
     try:
-        with open(sys.argv[1], encoding='utf-8') as f: before = json.load(f)
-        with open(sys.argv[2], encoding='utf-8') as f: after = json.load(f)
-        print(json.dumps(compare(before, after), indent=2))
+        if len(sys.argv) >= 4 and sys.argv[1:3] == ['--fetch', '--allow-network']:
+            print(json.dumps(fetch_registered(sys.argv[3:], allow_network=True), indent=2))
+        elif len(sys.argv) == 3 and not sys.argv[1].startswith('--'):
+            with open(sys.argv[1], encoding='utf-8') as f: before = json.load(f)
+            with open(sys.argv[2], encoding='utf-8') as f: after = json.load(f)
+            print(json.dumps(compare(before, after), indent=2))
+        else:
+            raise SystemExit('usage: python -m src.source_watch BASELINE.json OBSERVED.json | --fetch --allow-network SOURCE_ID [SOURCE_ID...]')
     except (OSError, ValueError) as exc:
         raise SystemExit(str(exc))

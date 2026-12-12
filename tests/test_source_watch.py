@@ -10,4 +10,38 @@ class SourceWatchTests(unittest.TestCase):
         self.assertEqual(result['failed']['previous'], 'c'*64)
         with self.assertRaises(ValueError): compare({}, {'bad':'not a digest'})
 
+class FetchTests(unittest.TestCase):
+    def test_opt_in_failure_and_no_redirect_are_distinct(self):
+        from src.source_watch import fetch_registered
+        from unittest.mock import Mock
+        with self.assertRaises(ValueError): fetch_registered(['CPR2'])
+        with self.assertRaises(ValueError): fetch_registered(['CPR2', 'unknown'], allow_network=True)
+        response = Mock()
+        response.__enter__ = Mock(return_value=response)
+        response.__exit__ = Mock(return_value=None)
+        response.geturl.return_value = 'https://elsewhere.invalid/'
+        response.status = 200
+        opener = Mock()
+        opener.open.return_value = response
+        result = fetch_registered(['CPR2'], allow_network=True, opener=opener, pause=lambda _: None)
+        self.assertIsNone(result['CPR2'])
+        self.assertEqual(compare({'CPR2':'a'*64}, result)[0]['status'], 'fetch_failed')
+
+    def test_bounded_body_and_hash(self):
+        import hashlib
+        from src.source_watch import fetch_registered
+        from unittest.mock import Mock
+        response = Mock()
+        response.__enter__ = Mock(return_value=response)
+        response.__exit__ = Mock(return_value=None)
+        response.geturl.return_value = 'https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02'
+        response.status = 200
+        response.read.return_value = b'public text'
+        opener = Mock()
+        opener.open.return_value = response
+        result = fetch_registered(['CPR2'], allow_network=True, opener=opener, pause=lambda _: None)
+        self.assertEqual(result['CPR2'], hashlib.sha256(b'public text').hexdigest())
+        response.read.return_value = b'x' * 1048577
+        self.assertIsNone(fetch_registered(['CPR2'], allow_network=True, opener=opener, pause=lambda _: None)['CPR2'])
+
 if __name__ == '__main__': unittest.main()
