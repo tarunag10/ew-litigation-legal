@@ -19,11 +19,14 @@ class RunnerTests(unittest.TestCase):
         def observe(role, payload):
             seen.append(payload)
             return runner(role, payload)
-        result = run_synthetic(MATTER, scopes(), observe)
+        matter = copy.deepcopy(MATTER)
+        matter['documents'][0]['expected'] = 'gold-label'
+        result = run_synthetic(matter, scopes(), observe)
         self.assertEqual(result['summary']['status'], 'provisional_human_review_required')
         self.assertFalse(result['sandbox_verified'])
         self.assertEqual(seen[2]['documents'], [])
         self.assertTrue(all('findings' not in p and 'expected' not in p for p in seen))
+        self.assertNotIn('gold-label', json.dumps(seen))
 
     def test_research_scope_and_non_synthetic_rejected(self):
         scope = scopes()

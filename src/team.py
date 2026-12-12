@@ -102,7 +102,7 @@ def run_synthetic(matter, scopes, runner, max_chars=20000):
     for role in ROLES:
         scope = scopes[role]
         doc_ids, prior_roles = scope['document_ids'], scope['prior_roles']
-        payload = {'role': role, 'task': scope['task'], 'documents': [copy.deepcopy(documents[d]) for d in doc_ids],
+        payload = {'role': role, 'task': scope['task'], 'documents': [{k: copy.deepcopy(documents[d][k]) for k in ('id', 'version', 'status', 'text')} for d in doc_ids],
                    'prior_handoffs': [copy.deepcopy(accepted[p]) for p in prior_roles if p in accepted],
                    'prior_failure_ids': [p for p in prior_roles if p not in accepted], 'checks': list(CHECKS[role])}
         try:
