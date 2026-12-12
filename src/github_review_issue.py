@@ -16,7 +16,7 @@ def _safe(value, limit=200):
     return str(value or '').replace('\r',' ').replace('\n',' ').replace('|','/').replace('`', "'")[:limit]
 
 
-def section(queue):
+def section(queue, previous_rows=()):
     if not isinstance(queue, list):
         raise ValueError('queue must be a list')
     rows = [BEGIN, '## Automated public-source observations', '',
@@ -32,9 +32,12 @@ def section(queue):
         if item.get('status') not in {'changed_review_required', 'fetch_failed', 'not_checked'}:
             raise ValueError('invalid queue status')
         rows.append('| [' + _safe(item['source_id'], 96) + '](' + url + ') | ' + _safe(item['status'], 60) + ' | ' + _safe(item.get('retrieval_status'), 60) + ' |')
-    if not queue:
+    for prior in previous_rows:
+        if prior not in rows:
+            rows.append(prior)
+    if not queue and not previous_rows:
         rows.append('| None | No current technical observation; this is not legal verification. | — |')
-    rows += ['', 'Review current primary text, commencement, transition, jurisdiction and affected workflows; record the human decision. Do not close a legal review solely because the page is unchanged.', END]
+    rows += ['', 'Observations remain listed until a human reviews and edits or closes this issue. Review current primary text, commencement, transition, jurisdiction and affected workflows; do not close solely because a page is unchanged.', END]
     return '\n'.join(rows)
 
 
@@ -53,6 +56,11 @@ def plan(queue, existing):
     body = issue.get('body') or ''
     if body.count(BEGIN) != 1 or body.count(END) != 1 or body.index(BEGIN) > body.index(END):
         raise ValueError('review issue markers require manual repair')
+    if not queue:
+        return None
+    old_section = body[body.index(BEGIN):body.index(END)]
+    old_rows = [line for line in old_section.splitlines() if line.startswith('| [')]
+    new = section(queue, old_rows)
     updated = body[:body.index(BEGIN)] + new + body[body.index(END) + len(END):]
     if updated == body:
         return None

@@ -31,6 +31,20 @@ class FetchTests(unittest.TestCase):
         self.assertIsNone(result['CPR2'])
         self.assertEqual(compare({'CPR2':'a'*64}, result)[0]['status'], 'fetch_failed')
 
+    def test_failure_statuses_are_recorded_without_exception_text(self):
+        from src.source_watch import fetch_registered
+        from urllib.error import HTTPError, URLError
+        from unittest.mock import Mock
+        opener = Mock()
+        opener.open.side_effect = HTTPError('https://example.test', 403, 'blocked', {}, None)
+        result = fetch_registered(['CPR2'], allow_network=True, opener=opener, include_status=True)
+        self.assertIsNone(result['fingerprints']['CPR2'])
+        self.assertEqual(result['retrieval']['CPR2'], 'http_403')
+        opener.open.side_effect = URLError('private error')
+        result = fetch_registered(['CPR2'], allow_network=True, opener=opener, include_status=True)
+        self.assertEqual(result['retrieval']['CPR2'], 'network_error')
+        self.assertNotIn('private error', str(result))
+
     def test_bounded_body_and_hash(self):
         import hashlib
         from src.source_watch import fetch_registered
