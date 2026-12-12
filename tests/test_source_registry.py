@@ -18,5 +18,8 @@ class RegistryTests(unittest.TestCase):
         records[0]['checked_on'] = '2099-01-01'
         self.assertFalse(audit(records, '2026-12-12')['valid'])
         self.assertFalse(audit([], 'nonsense')['valid'])
+        source = copy.deepcopy(SOURCES[0])
+        source['point_of_use_status'] = 'verified'
+        self.assertFalse(audit([source], '2026-12-12')['valid'])
 
 if __name__ == '__main__': unittest.main()

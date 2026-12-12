@@ -1,21 +1,35 @@
 [
   {
     "id": "CPR2",
-    "title": "CPR 2.8\u20132.11",
+    "title": "CPR 2.8–2.11",
     "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02",
     "status": "reviewed_text",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Time, court closure and written variations; verify operative text, amendments and application at point of use."
+    "limitations": "Time, court closure and written variations; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "CPR6",
-    "title": "CPR 6.3\u20136.29",
+    "title": "CPR 6.3–6.29",
     "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part06",
     "status": "reviewed_text",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Service and deemed service; verify operative text, amendments and application at point of use."
+    "limitations": "Service and deemed service; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "PD6A",
@@ -24,7 +38,14 @@
     "status": "reviewed_text",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Electronic service and examples; verify operative text, amendments and application at point of use."
+    "limitations": "Electronic service and examples; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "CPR7",
@@ -33,16 +54,30 @@
     "status": "reviewed_text",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Relevant claim-form service steps; verify operative text, amendments and application at point of use."
+    "limitations": "Relevant claim-form service steps; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "CPR8",
-    "title": "CPR 8.1\u20138.9",
+    "title": "CPR 8.1–8.9",
     "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part08",
     "status": "reviewed_text",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Part 8 route and evidence; verify operative text, amendments and application at point of use."
+    "limitations": "Part 8 route and evidence; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "PD8A",
@@ -51,25 +86,46 @@
     "status": "historical",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "The 149th update directs omission of PD 8A; confirm effective date and current specialist directions. Do not treat historical PD 8A as operative."
+    "limitations": "The 149th update directs omission of PD 8A; confirm effective date and current specialist directions. Do not treat historical PD 8A as operative.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "CA-CHARGE",
-    "title": "Companies Act 2006 ss859A, 859F, 859H, 859M\u2013N",
+    "title": "Companies Act 2006 ss859A, 859F, 859H, 859M–N",
     "url": "https://www.legislation.gov.uk/ukpga/2006/46/part/25",
     "status": "reviewed_text",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Check amendments and commencement; 859F alternative statutory grounds; verify operative text, amendments and application at point of use."
+    "limitations": "Check amendments and commencement; 859F alternative statutory grounds; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "CA-RESTORE",
-    "title": "Companies Act 2006 ss1024\u20131032",
+    "title": "Companies Act 2006 ss1024–1032",
     "url": "https://www.legislation.gov.uk/ukpga/2006/46/part/31/chapter/3",
     "status": "partially_verified",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Check amendments, commencement and exceptions; verify operative text, amendments and application at point of use."
+    "limitations": "Check amendments, commencement and exceptions; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "RESTORATION",
@@ -78,7 +134,14 @@
     "status": "reviewed_text",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Court and administrative routes; verify operative text, amendments and application at point of use."
+    "limitations": "Court and administrative routes; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "BV",
@@ -87,7 +150,14 @@
     "status": "reviewed_text",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Check relevant bona vacantia authority and current directions; historical fees unreliable; verify operative text, amendments and application at point of use."
+    "limitations": "Check relevant bona vacantia authority and current directions; historical fees unreliable; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "CHARGE",
@@ -96,7 +166,14 @@
     "status": "reviewed_text",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "21 days start day after creation; verify operative text, amendments and application at point of use."
+    "limitations": "21 days start day after creation; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "N208",
@@ -105,7 +182,14 @@
     "status": "reviewed_text",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Part 8 form; court-specific versions exist; verify operative text, amendments and application at point of use."
+    "limitations": "Part 8 form; court-specific versions exist; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "N210",
@@ -114,7 +198,14 @@
     "status": "reviewed_text",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Part 8 acknowledgment; specialist variants exist; verify operative text, amendments and application at point of use."
+    "limitations": "Part 8 acknowledgment; specialist variants exist; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "N215",
@@ -123,7 +214,14 @@
     "status": "reviewed_text",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Certificate when applicable; verify operative text, amendments and application at point of use."
+    "limitations": "Certificate when applicable; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "LOC009",
@@ -132,7 +230,14 @@
     "status": "historical",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Historical leaflet references s873; not relied on for modern law; verify operative text, amendments and application at point of use."
+    "limitations": "Historical leaflet references s873; not relied on for modern law; verify operative text, amendments and application at point of use.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   },
   {
     "id": "INSOLVENCY-PD",
@@ -141,6 +246,13 @@
     "status": "partially_verified",
     "checked_on": "2026-12-12",
     "jurisdiction": "England and Wales where applicable",
-    "limitations": "Check applicability, Insolvency Rules Schedule 4, amendments and any court order."
+    "limitations": "Check applicability, Insolvency Rules Schedule 4, amendments and any court order.",
+    "authority_type": "unverified",
+    "pinpoint": null,
+    "effective_from": null,
+    "commencement": null,
+    "transitional_notes": null,
+    "reviewed_by": null,
+    "point_of_use_status": "unverified"
   }
 ]

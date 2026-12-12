@@ -35,6 +35,20 @@ def audit(records, as_of):
             status = source.get('status')
             if status not in {'reviewed_text', 'partially_verified', 'historical', 'unverified'}:
                 errors.append('invalid source status: ' + source_id)
+            if source.get('authority_type') not in {'unverified', 'statute', 'rule', 'practice_direction', 'judgment', 'guidance', 'official_form'}:
+                errors.append('invalid authority type: ' + source_id)
+            for field in ('pinpoint', 'effective_from', 'commencement', 'transitional_notes', 'reviewed_by'):
+                if field not in source or (source[field] is not None and (not isinstance(source[field], str) or not source[field].strip())):
+                    errors.append('invalid ' + field + ': ' + source_id)
+            effective = source.get('effective_from')
+            if effective is not None:
+                try:
+                    if date.fromisoformat(effective).isoformat() != effective:
+                        raise ValueError
+                except (TypeError, ValueError):
+                    errors.append('invalid effective_from: ' + source_id)
+            if source.get('point_of_use_status') != 'unverified':
+                errors.append('stored source cannot establish point-of-use verification: ' + source_id)
             rows.append({'id': source_id, 'recorded_status': status, 'checked_on': checked,
                          'point_of_use_status': 'historical_reference_only' if status == 'historical' else 'independent_verification_required'})
         return {'valid': not errors, 'errors': sorted(set(errors)), 'sources': rows,
