@@ -27,11 +27,14 @@ jobs:
       - name: Fetch and compare registered public sources
         run: |
           mkdir -p source-snapshots
-          test -s source-snapshots/baseline.json || printf '{}\n' > source-snapshots/baseline.json
+          if ! test -s source-snapshots/baseline.json && test -s knowledge/source-baseline-recovery.json; then
+            cp knowledge/source-baseline-recovery.json source-snapshots/baseline.json
+          fi
+          test -s source-snapshots/baseline.json || { echo 'Source baseline unavailable: restore from a retained report before monitoring'; exit 1; }
           python - <<'PY'
           import json
           from pathlib import Path
-          from src.source_watch import compare, fetch_registered, retained_baseline
+          from src.source_watch import apply_review_decisions, compare, fetch_registered, retained_baseline
           from src.source_review_queue import build_queue
           root = Path('source-snapshots')
           previous = json.loads((root / 'baseline.json').read_text())
@@ -39,6 +42,8 @@ jobs:
           ids = json.loads(Path('knowledge/source-watch.json').read_text())['source_ids']
           fetched = fetch_registered(ids, allow_network=True, include_status=True)
           current = fetched['fingerprints']
+          decisions = json.loads(Path('knowledge/source-review-decisions.json').read_text())
+          previous = apply_review_decisions(previous, current, decisions)
           report = compare(previous, current)
           queue = build_queue(report, registry, fetched['retrieval'])
           (root / 'observed.json').write_text(json.dumps(fetched, indent=2) + '\n')

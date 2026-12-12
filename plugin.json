@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ew-litigation-legal",
+  "version": "0.1.0",
+  "description": "Supervised England and Wales civil litigation research and drafting support",
+  "author": {"name": "Tarun Agarwal"},
+  "repository": "https://github.com/tarunag10/ew-litigation-legal",
+  "extensions": {"com.openai": {"interface": {
+    "displayName": "EW Litigation Legal",
+    "shortDescription": "Civil litigation support",
+    "longDescription": "Evidence-led research, matter planning and draft support for England and Wales civil litigation, with human review.",
+    "developerName": "Tarun Agarwal",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "Help me analyse a civil litigation matter in England and Wales."
+  }}}
+}

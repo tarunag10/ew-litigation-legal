@@ -40,6 +40,38 @@ def retained_baseline(previous, current):
     return updated
 
 
+def apply_review_decisions(previous, current, decisions):
+    """Advance only the specific fingerprint acknowledged by a recorded reviewer."""
+    from datetime import date
+    if not isinstance(previous, dict) or not isinstance(current, dict) or not isinstance(decisions, list):
+        raise ValueError('invalid review decisions')
+    result = dict(previous)
+    seen = set()
+    for item in decisions:
+        if not isinstance(item, dict) or set(item) != {'source_id', 'previous', 'observed', 'reviewer', 'reviewed_on', 'evidence', 'decision'}:
+            raise ValueError('invalid review decision')
+        sid = item['source_id']
+        if not isinstance(sid, str) or sid in seen or sid not in previous or sid not in current:
+            raise ValueError('unknown or duplicate reviewed source')
+        seen.add(sid)
+        if any(not isinstance(item[k], str) or not item[k].strip() for k in ('reviewer', 'evidence', 'decision')):
+            raise ValueError('review details required')
+        try:
+            date.fromisoformat(item['reviewed_on'])
+        except (TypeError, ValueError):
+            raise ValueError('valid review date required') from None
+        for k in ('previous', 'observed'):
+            if not isinstance(item[k], str) or not re.fullmatch('[0-9a-f]{64}', item[k]):
+                raise ValueError('invalid reviewed fingerprint')
+        if result[sid] == item['observed']:
+            continue
+        if result[sid] != item['previous']:
+            raise ValueError('review decision does not match baseline')
+        if current[sid] == item['observed']:
+            result[sid] = item['observed']
+    return result
+
+
 def fingerprint_content(body):
     """Hash visible HTML text and links, or raw bytes for non-HTML.
 
