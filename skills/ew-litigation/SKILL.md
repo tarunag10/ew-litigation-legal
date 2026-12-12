@@ -1,5 +1,5 @@
 ---
-name: england-wales-litigation-starter
+name: ew-litigation
 description: Supervised research and draft support for England and Wales civil proceedings, company restoration and company charge applications.
 ---
 # Litigation legal skill: canonical instructions
