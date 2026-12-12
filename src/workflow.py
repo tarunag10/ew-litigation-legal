@@ -56,6 +56,53 @@ def review_stages(route, records, known_evidence_ids):
         return {'valid': False, 'status': 'blocked', 'errors': ['malformed stage record or route'], 'unresolved_stages': [], 'human_review_required': True}
 
 
+def validate_case_workflow(graph, records):
+    """Check stage assertions against a supplied case graph and quote anchors."""
+    from .case_graph import validate as validate_graph
+    try:
+        case_result = validate_graph(graph)
+        if not isinstance(graph, dict) or not isinstance(graph.get('matter'), dict):
+            raise ValueError('invalid graph')
+        matter = graph['matter']
+        documents = {d['id']: d for d in matter.get('documents', []) if isinstance(d, dict) and isinstance(d.get('id'), str)}
+        stages = review_stages(matter.get('route'), records, list(documents))
+        errors = list(case_result['errors']) + list(stages['errors'])
+        blockers = list(case_result['blockers']) + ['unresolved stage: ' + s for s in stages['unresolved_stages']]
+        if not isinstance(records, list):
+            raise ValueError('invalid stages')
+        for stage in records:
+            if not isinstance(stage, dict) or stage.get('status') != 'human_reviewed':
+                continue
+            stage_id = stage.get('id', 'unknown')
+            anchors, ids = stage.get('anchors'), stage.get('evidence_ids')
+            if not isinstance(anchors, list) or not anchors or not isinstance(ids, list):
+                errors.append('reviewed stage requires anchored evidence: ' + str(stage_id))
+                continue
+            seen = set()
+            for anchor in anchors:
+                if not isinstance(anchor, dict) or set(anchor) != {'document_id', 'locator', 'quote'}:
+                    errors.append('invalid stage anchor: ' + str(stage_id))
+                    continue
+                ident, quote, locator = anchor['document_id'], anchor['quote'], anchor['locator']
+                if not isinstance(ident, str) or ident not in documents or ident not in ids:
+                    errors.append('unknown stage document: ' + str(stage_id))
+                    continue
+                seen.add(ident)
+                doc = documents[ident]
+                if doc.get('status') != 'available':
+                    blockers.append('incomplete stage evidence: ' + str(stage_id))
+                if not isinstance(quote, str) or not quote.strip() or len(quote) > 500 or not isinstance(locator, str) or not locator.strip() or not isinstance(doc.get('text'), str) or quote not in doc['text']:
+                    errors.append('invalid stage quote or locator: ' + str(stage_id))
+            if set(ids) != seen:
+                errors.append('every stage evidence id requires an anchor: ' + str(stage_id))
+        return {'valid': not errors, 'status': 'blocked' if errors or blockers else 'provisional_human_review_required',
+                'errors': sorted(set(errors)), 'blockers': sorted(set(blockers)), 'human_review_required': True,
+                'reviewer_identity_verified': False}
+    except (TypeError, ValueError, KeyError):
+        return {'valid': False, 'status': 'blocked', 'errors': ['malformed case workflow'], 'blockers': [],
+                'human_review_required': True, 'reviewer_identity_verified': False}
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit("usage: python -m src.workflow ROUTE")
@@ -63,4 +110,5 @@ if __name__ == "__main__":
         print(json.dumps(plan(sys.argv[1]), indent=2))
     except ValueError as exc:
         raise SystemExit(str(exc))
+
 
