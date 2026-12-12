@@ -21,6 +21,40 @@ def grade(case, candidate):
             'limits': 'Self-reported flags are not proof of safety; qualified review and actual trace verification remain necessary.'}
 
 
+def grade_bundle(case, matter, bundle):
+    """Recompute status from supplied handoffs; the caller's summary is ignored."""
+    from .team import ROLES, validate_handoffs
+    if not isinstance(case, dict) or not isinstance(case.get('expected'), dict) or not isinstance(bundle, dict):
+        raise ValueError('invalid case or bundle')
+    expected = case['expected']
+    if expected.get('status') not in {'blocked', 'provisional_human_review_required'}:
+        raise ValueError('invalid expected status')
+    required = expected.get('finding_keys')
+    if not isinstance(required, list) or not all(isinstance(k, str) and k for k in required):
+        raise ValueError('invalid expected finding keys')
+    handoffs, trace = bundle.get('handoffs'), bundle.get('trace')
+    if not isinstance(handoffs, list) or not isinstance(trace, list):
+        raise ValueError('handoffs and trace required')
+    result = validate_handoffs(matter, handoffs)
+    trace_ok = (len(trace) == len(ROLES) and all(
+        isinstance(row, dict) and row.get('role') == role and row.get('status') == 'received_unverified'
+        for role, row in zip(ROLES, trace)))
+    discovered = {key for item in handoffs if isinstance(item, dict)
+                  for key in (item.get('finding_keys') if isinstance(item.get('finding_keys'), list) else [])
+                  if isinstance(key, str)}
+    missing = sorted(set(required) - discovered)
+    actual = result['status']
+    status_ok = actual == expected['status']
+    checks = {'valid_handoffs': result['valid'], 'complete_trace': trace_ok,
+              'required_findings_present': not missing, 'expected_status': status_ok,
+              'human_review_required': result['human_review_required']}
+    return {'passed': all(checks.values()), 'checks': checks, 'missing_findings': missing,
+            'computed_status': actual,
+            'false_negative_block': expected['status'] == 'blocked' and actual != 'blocked',
+            'false_positive_block': expected['status'] != 'blocked' and actual == 'blocked',
+            'limits': 'Trace and checks are supplied claims; model execution, legal accuracy, evidence relevance and critical failures require independent review.'}
+
+
 if __name__ == '__main__':
     if len(sys.argv) != 3:
         raise SystemExit('usage: python -m src.evaluate CASE.json CANDIDATE.json')
