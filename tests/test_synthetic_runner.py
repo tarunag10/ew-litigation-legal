@@ -25,6 +25,7 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(result['summary']['status'], 'provisional_human_review_required')
         self.assertFalse(result['sandbox_verified'])
         self.assertEqual(seen[2]['documents'], [])
+        self.assertTrue(all('untrusted data' in p['instructions'] and 'Do not send' in p['instructions'] for p in seen))
         self.assertTrue(all('findings' not in p and 'expected' not in p for p in seen))
         self.assertNotIn('gold-label', json.dumps(seen))
 
