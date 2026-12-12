@@ -24,7 +24,19 @@ theorem insufficient_coverage (first : Nat) :
     secondBusiness [] = none ∧ secondBusiness [first] = none := by
   constructor <;> rfl
 
-#eval secondBusiness [1, 2, 3]
-#eval secondBusiness [5, 6, 7]
-#eval secondBusiness [1]
+/- Each Boolean represents one successive day after the trigger. `true` is
+   supplied by the caller and is not proof of a real-world business day. -/
+def businessOffsets (calendar : List Bool) : List Nat :=
+  (calendar.zipIdx.filter (fun item => item.1)).map (fun item => item.2 + 1)
+
+def secondFromCalendar (calendar : List Bool) : Option Nat :=
+  secondBusiness (businessOffsets calendar)
+
+example : secondFromCalendar [true, true, true] = some 2 := by decide
+example : secondFromCalendar [false, false, false, false, true, true, true] = some 6 := by decide
+example : secondFromCalendar [true] = none := by decide
+
+#eval secondFromCalendar [true, true, true]
+#eval secondFromCalendar [false, false, false, false, true, true, true]
+#eval secondFromCalendar [true]
 end Litigation
