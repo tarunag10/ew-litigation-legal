@@ -68,10 +68,10 @@ Work in numbered phases; commit and push reviewable increments. Each increment u
 
 - Plan published in commit `f1d56171b5f7de82bed72ab2fd15c76fed5700f6`.
 - Phase 1: initial offline matter and versioned case-graph validation, chronology, conflict and action records, shape schema and synthetic examples added; broader schema coverage, semantic validation and practitioner review remain open.
-- Phase 2: three profile navigation aids, outstanding stages and initial stage-record checks added; substantive evidence gates, document matrices and reviewed workflows remain open.
-- Phase 3: offline fingerprint comparison and maintenance guidance added; no network retrieval, source review or scheduler has been run.
+- Phase 2: three profile navigation aids, outstanding stages and initial stage-record checks added; a candidate document matrix and blank intake/chronology records added; substantive evidence gates and reviewed workflows remain open.
+- Phase 3: offline fingerprint comparison, a blank review record and maintenance guidance added; no network retrieval, source review or scheduler has been run.
 - Phase 4: existing limited date function retained; no new legal deadline model or practitioner validation completed.
-- Phase 5: role plan and self-reported handoff checks added; no model runner, isolation, source verification or independent QA implemented.
+- Phase 5: role plan, self-reported handoff checks and a synthetic-only scoped callback harness added; no provider, runtime isolation, source verification or independent QA implemented.
 - Phase 6: three experimental structured cases and a minimal label grader added; no live model or independent practitioner evaluation run.
 - Phase 7: abstract proof obligations documented; Lean/Lake unavailable in this environment, no proof or conformance test run.
 - Phase 8: offline CI passed on Python 3.10, 3.11 and 3.12 for commit `31cf226aa781b15beba72cb720c8d677f6823150` (GitHub Actions run 49022727432); host installation, security and legal release reviews remain outstanding.

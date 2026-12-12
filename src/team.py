@@ -66,6 +66,73 @@ def validate_handoffs(matter, handoffs):
         return {'valid': False, 'status': 'blocked', 'errors': ['malformed handoff'], 'blockers': [], 'human_review_required': True, 'actual_execution_verified': False, 'independent_qa_verified': False}
 
 
+def run_synthetic(matter, scopes, runner, max_chars=20000):
+    """Run explicitly scoped fictional inputs through a caller-supplied callback.
+
+    The callback is not sandboxed. A synthetic flag is a caller assertion, not
+    proof that the input contains no confidential information.
+    """
+    import copy
+    if not isinstance(matter, dict) or matter.get('synthetic') is not True:
+        raise ValueError('synthetic matter required')
+    if not callable(runner) or type(max_chars) is not int or not 1 <= max_chars <= 100000:
+        raise ValueError('invalid runner or character limit')
+    matter, scopes = copy.deepcopy(matter), copy.deepcopy(scopes)
+    if not validate(matter)['valid']:
+        raise ValueError('invalid matter')
+    if not isinstance(scopes, dict) or set(scopes) != set(ROLES):
+        raise ValueError('scope required for each role')
+    documents = {d['id']: d for d in matter['documents']}
+    finding_keys = {f['key'] for f in matter['findings']}
+    # Validate every scope before any callback; no partial run on a bad scope.
+    for index, role in enumerate(ROLES):
+        scope = scopes[role]
+        if not isinstance(scope, dict) or set(scope) != {'task', 'document_ids', 'prior_roles'}:
+            raise ValueError('invalid scope for ' + role)
+        task, doc_ids, prior_roles = scope['task'], scope['document_ids'], scope['prior_roles']
+        if not isinstance(task, str) or not task.strip() or not isinstance(doc_ids, list) or not isinstance(prior_roles, list):
+            raise ValueError('invalid scope for ' + role)
+        if not all(isinstance(x, str) and x in documents for x in doc_ids) or len(set(doc_ids)) != len(doc_ids):
+            raise ValueError('unknown or duplicate document scope for ' + role)
+        if not all(isinstance(x, str) and x in ROLES[:index] for x in prior_roles) or len(set(prior_roles)) != len(prior_roles):
+            raise ValueError('invalid prior role scope for ' + role)
+        if role == 'research' and (doc_ids or prior_roles):
+            raise ValueError('research role receives no matter documents or handoffs')
+    accepted, trace = {}, []
+    for role in ROLES:
+        scope = scopes[role]
+        doc_ids, prior_roles = scope['document_ids'], scope['prior_roles']
+        payload = {'role': role, 'task': scope['task'], 'documents': [copy.deepcopy(documents[d]) for d in doc_ids],
+                   'prior_handoffs': [copy.deepcopy(accepted[p]) for p in prior_roles if p in accepted],
+                   'prior_failure_ids': [p for p in prior_roles if p not in accepted], 'checks': list(CHECKS[role])}
+        try:
+            if len(json.dumps(payload, ensure_ascii=False)) > max_chars:
+                trace.append({'role': role, 'status': 'input_limit'})
+                continue
+            response = runner(role, copy.deepcopy(payload))
+            if len(json.dumps(response, ensure_ascii=False)) > max_chars:
+                trace.append({'role': role, 'status': 'output_limit'})
+                continue
+            if not isinstance(response, dict) or set(response) != {'role', 'checks', 'finding_keys'} or response['role'] != role:
+                trace.append({'role': role, 'status': 'invalid_handoff'})
+                continue
+            checks, keys = response['checks'], response['finding_keys']
+            valid_checks = isinstance(checks, dict) and set(checks) == set(CHECKS[role]) and all(
+                isinstance(v, dict) and set(v) == {'status', 'basis'} and v['status'] in {'pass', 'fail', 'unverified'}
+                and isinstance(v['basis'], str) and bool(v['basis'].strip()) for v in checks.values())
+            if not valid_checks or not isinstance(keys, list) or not all(isinstance(k, str) and k in finding_keys for k in keys):
+                trace.append({'role': role, 'status': 'invalid_handoff'})
+                continue
+            accepted[role] = copy.deepcopy(response)
+            trace.append({'role': role, 'status': 'received_unverified'})
+        except Exception:
+            # Exception strings may contain private data; report a fixed failure code only.
+            trace.append({'role': role, 'status': 'runner_error'})
+    ordered = [accepted[r] for r in ROLES if r in accepted]
+    return {'trace': trace, 'handoffs': ordered, 'summary': validate_handoffs(matter, ordered),
+            'synthetic_only': True, 'sandbox_verified': False, 'independent_qa_verified': False}
+
+
 if __name__ == '__main__':
     if len(sys.argv) != 2:
         raise SystemExit('usage: python -m src.team ROUTE')
@@ -73,3 +140,4 @@ if __name__ == '__main__':
         print(json.dumps(plan(sys.argv[1]), indent=2))
     except ValueError as exc:
         raise SystemExit(str(exc))
+
