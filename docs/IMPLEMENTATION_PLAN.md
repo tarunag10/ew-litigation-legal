@@ -69,7 +69,7 @@ Work in numbered phases; commit and push reviewable increments. Each increment u
 - Plan published in commit `f1d56171b5f7de82bed72ab2fd15c76fed5700f6`.
 - Phase 1: initial offline matter and versioned case-graph validation, chronology, conflict and action records, shape schema and synthetic examples added; broader schema coverage, semantic validation and practitioner review remain open.
 - Phase 2: three profile navigation aids, outstanding stages and initial stage-record checks added; a candidate document matrix and blank intake/chronology records added; substantive evidence gates and reviewed workflows remain open.
-- Phase 3: offline fingerprint comparison, a blank review record and maintenance guidance added; no network retrieval, source review or scheduler has been run.
+- Phase 3: offline source-metadata audit, fingerprint comparison, a blank review record and maintenance guidance added; no network retrieval, source review or scheduler has been run.
 - Phase 4: existing limited date function retained; no new legal deadline model or practitioner validation completed.
 - Phase 5: role plan, self-reported handoff checks and a synthetic-only scoped callback harness added; no provider, runtime isolation, source verification or independent QA implemented.
 - Phase 6: eight experimental structured cases, candidate-input extraction, an expert rubric and a minimal label grader added; no live model or independent practitioner evaluation run.
