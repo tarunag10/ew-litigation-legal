@@ -1,5 +1,5 @@
 import unittest
-from src.source_watch import compare
+from src.source_watch import compare, retained_baseline
 
 class SourceWatchTests(unittest.TestCase):
     def test_change_failure_and_missing_baseline_are_distinct(self):
@@ -8,6 +8,10 @@ class SourceWatchTests(unittest.TestCase):
         result = {row['id']:row for row in compare(old, new)}
         self.assertEqual([result[k]['status'] for k in ('changed','same','failed','not-checked','new')], ['changed_review_required','unchanged','fetch_failed','not_checked','baseline_missing'])
         self.assertEqual(result['failed']['previous'], 'c'*64)
+        retained = retained_baseline(old, new)
+        self.assertEqual(retained['changed'], 'a'*64)
+        self.assertEqual(retained['failed'], 'c'*64)
+        self.assertEqual(retained['new'], 'f'*64)
         with self.assertRaises(ValueError): compare({}, {'bad':'not a digest'})
 
 class FetchTests(unittest.TestCase):

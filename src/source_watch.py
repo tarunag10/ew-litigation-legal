@@ -30,6 +30,16 @@ def compare(previous, current):
     return result
 
 
+def retained_baseline(previous, current):
+    """Initialise new fingerprints; preserve old baseline on change or failure."""
+    comparison = compare(previous, current)
+    updated = dict(previous)
+    for row in comparison:
+        if row['status'] == 'baseline_missing':
+            updated[row['id']] = row['current']
+    return updated
+
+
 def fetch_registered(source_ids, allow_network=False, opener=None, pause=None):
     """Fetch bounded public registry URLs only with explicit opt-in.
 
