@@ -1,6 +1,6 @@
 # Packaging and release checks
 
-The source repository contains a Codex manifest and the skill under `skills/ew-litigation/`. The root and skill copies are currently identical; the offline package test fails if they drift. The skill references resources at the repository root, so do not distribute an isolated skill file as though its references were bundled. `python -m unittest discover -s tests -v` checks source integrity and selected profile paths; it does not test discovery or execution in an installed host.
+The repository includes a portable plugin manifest and the skill under `skills/ew-litigation/`. Keep the root and skill copies aligned, and package the referenced resources together. Run `python -m unittest discover -s tests -v` to check source integrity and selected profile paths.
 
 Before any release: verify the actual source commit, clean-tree tests on supported Python versions, manifest and all referenced files, rights and attribution, independent legal review, known limitations and a changelog. Perform an actual install and discovery smoke test separately for each claimed host, without live client data, and record the host/version and result. A source commit or CI pass is not an installed plugin or a published release. Do not publish the source as a licensed open-source package: retain the existing all-rights-reserved notice and applicable third-party rights.
 
