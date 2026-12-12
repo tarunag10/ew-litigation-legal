@@ -5,41 +5,63 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  issues: write
 concurrency:
   group: litigation-source-watch
   cancel-in-progress: false
 jobs:
   source-watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - name: Restore previous technical fingerprint
+      - name: Restore previous technical fingerprints
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: source-snapshots/baseline.json
           key: litigation-source-v1-${{ github.run_id }}
           restore-keys: litigation-source-v1-
-      - name: Fetch and compare public CPR2 source
+      - name: Fetch and compare registered public sources
         run: |
           mkdir -p source-snapshots
           test -s source-snapshots/baseline.json || printf '{}\n' > source-snapshots/baseline.json
-          python -m src.source_watch --fetch --allow-network CPR2 > source-snapshots/observed.json
           python - <<'PY'
           import json
           from pathlib import Path
-          from src.source_watch import compare, retained_baseline
+          from src.source_watch import compare, fetch_registered, retained_baseline
+          from src.source_review_queue import build_queue
           root = Path('source-snapshots')
           previous = json.loads((root / 'baseline.json').read_text())
-          current = json.loads((root / 'observed.json').read_text())
+          registry = json.loads(Path('sources.json').read_text())
+          ids = json.loads(Path('knowledge/source-watch.json').read_text())['source_ids']
+          fetched = fetch_registered(ids, allow_network=True, include_status=True)
+          current = fetched['fingerprints']
           report = compare(previous, current)
+          queue = build_queue(report, registry, fetched['retrieval'])
+          (root / 'observed.json').write_text(json.dumps(fetched, indent=2) + '\n')
           (root / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
+          (root / 'review-queue.json').write_text(json.dumps(queue, indent=2) + '\n')
           (root / 'baseline.json').write_text(json.dumps(retained_baseline(previous, current), indent=2) + '\n')
-          print(json.dumps(report, indent=2))
-          if any(row['status'] in {'changed_review_required', 'fetch_failed', 'not_checked'} for row in report):
+          print('Sources:', len(ids), 'Human review or retry:', len(queue))
+          for row in queue:
+              print(row['source_id'], row['status'], row['retrieval_status'])
+          PY
+      - name: Maintain public-source review issue on main
+        if: always() && github.ref == 'refs/heads/main' && hashFiles('source-snapshots/review-queue.json') != ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m src.github_review_issue source-snapshots/review-queue.json
+      - name: Fail when a review or retrieval retry is required
+        if: always() && hashFiles('source-snapshots/review-queue.json') != ''
+        run: |
+          python - <<'PY'
+          import json
+          with open('source-snapshots/review-queue.json') as f:
+              queue = json.load(f)
+          if queue:
               raise SystemExit('Source review or retry required; no legal conclusions were changed')
           PY
       - name: Save retained technical baseline
@@ -48,7 +70,7 @@ jobs:
         with:
           path: source-snapshots/baseline.json
           key: litigation-source-v1-${{ github.run_id }}
-      - name: Retain technical report
+      - name: Retain technical reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

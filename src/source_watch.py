@@ -40,7 +40,7 @@ def retained_baseline(previous, current):
     return updated
 
 
-def fetch_registered(source_ids, allow_network=False, opener=None, pause=None):
+def fetch_registered(source_ids, allow_network=False, opener=None, pause=None, include_status=False):
     """Fetch bounded public registry URLs only with explicit opt-in.
 
     This does not verify that the contents are law, current or authentic. The
@@ -49,6 +49,7 @@ def fetch_registered(source_ids, allow_network=False, opener=None, pause=None):
     """
     import hashlib
     import time
+    from urllib.error import HTTPError, URLError
     from pathlib import Path
     from urllib.parse import urlsplit
     from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
@@ -59,8 +60,8 @@ def fetch_registered(source_ids, allow_network=False, opener=None, pause=None):
 
     if allow_network is not True:
         raise ValueError('network access must be explicitly enabled')
-    if not isinstance(source_ids, list) or not 1 <= len(source_ids) <= 10 or not all(isinstance(x, str) and x for x in source_ids) or len(set(source_ids)) != len(source_ids):
-        raise ValueError('supply one to ten unique source ids')
+    if not isinstance(source_ids, list) or not 1 <= len(source_ids) <= 32 or not all(isinstance(x, str) and x for x in source_ids) or len(set(source_ids)) != len(source_ids):
+        raise ValueError('supply one to 32 unique source ids')
     registry = json.loads((Path(__file__).resolve().parent.parent / 'sources.json').read_text(encoding='utf-8'))
     by_id = {item['id']: item for item in registry}
     allowed_hosts = {'www.justice.gov.uk', 'www.legislation.gov.uk', 'www.gov.uk', 'assets.publishing.service.gov.uk'}
@@ -77,7 +78,7 @@ def fetch_registered(source_ids, allow_network=False, opener=None, pause=None):
         requests.append((source_id, url))
     client = opener or build_opener(ProxyHandler({}), NoRedirect())
     delay = pause or time.sleep
-    observed = {}
+    observed, retrieval = {}, {}
     for index, (source_id, url) in enumerate(requests):
         if index:
             delay(1)
@@ -85,15 +86,26 @@ def fetch_registered(source_ids, allow_network=False, opener=None, pause=None):
             request = Request(url, headers={'User-Agent': 'EW-Litigation-Source-Review/0.1'})
             with client.open(request, timeout=10) as response:
                 if response.geturl() != url or response.status != 200:
-                    raise ValueError('unexpected response or redirect')
+                    raise ValueError('unexpected_response')
                 body = response.read(1048577)
                 if len(body) > 1048576:
-                    raise ValueError('source exceeds size limit')
+                    raise ValueError('too_large')
                 observed[source_id] = hashlib.sha256(body).hexdigest()
-        except Exception:
-            # Do not log request exceptions; retain the previous fingerprint.
+                retrieval[source_id] = 'ok'
+        except HTTPError as exc:
             observed[source_id] = None
-    return observed
+            retrieval[source_id] = 'redirect' if 300 <= exc.code < 400 else 'http_' + str(exc.code)
+        except ValueError as exc:
+            observed[source_id] = None
+            retrieval[source_id] = str(exc) if str(exc) in {'too_large', 'unexpected_response'} else 'invalid_response'
+        except (URLError, OSError, TimeoutError):
+            observed[source_id] = None
+            retrieval[source_id] = 'network_error'
+        except Exception:
+            # Do not log exception strings, which might contain sensitive paths.
+            observed[source_id] = None
+            retrieval[source_id] = 'retrieval_error'
+    return {'fingerprints': observed, 'retrieval': retrieval} if include_status else observed
 
 
 if __name__ == '__main__':
