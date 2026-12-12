@@ -62,4 +62,18 @@ class FetchTests(unittest.TestCase):
         response.read.return_value = b'x' * 1048577
         self.assertIsNone(fetch_registered(['CPR2'], allow_network=True, opener=opener, pause=lambda _: None)['CPR2'])
 
+class ContentFingerprintTests(unittest.TestCase):
+    def test_html_ignores_scripts_and_attributes_but_detects_text_and_link_changes(self):
+        from src.source_watch import fingerprint_content
+        a = b'<html><head><script>nonce=abc</script></head><body><main><h1>Rule</h1><a href="/form-a">Form</a></main></body></html>'
+        b = b'<html class="random"><head><script>nonce=xyz</script></head><body><main><h1>Rule</h1><a class="x" href="/form-a">Form</a></main></body></html>'
+        self.assertEqual(fingerprint_content(a), fingerprint_content(b))
+        self.assertNotEqual(fingerprint_content(a), fingerprint_content(b.replace(b'Rule', b'New rule')))
+        self.assertNotEqual(fingerprint_content(a), fingerprint_content(b.replace(b'/form-a', b'/form-b')))
+    def test_non_html_hashes_exact_bytes_and_empty_html_fails(self):
+        import hashlib
+        from src.source_watch import fingerprint_content
+        self.assertEqual(fingerprint_content(b'%PDF-synthetic'), hashlib.sha256(b'%PDF-synthetic').hexdigest())
+        with self.assertRaises(ValueError): fingerprint_content(b'<html><head></head><body><script>x</script></body></html>')
+
 if __name__ == '__main__': unittest.main()

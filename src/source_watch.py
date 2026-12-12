@@ -40,6 +40,75 @@ def retained_baseline(previous, current):
     return updated
 
 
+def fingerprint_content(body):
+    """Hash visible HTML text and links, or raw bytes for non-HTML.
+
+    Dynamic scripts and presentation markup are excluded. This can miss
+    changes in hidden metadata or content delivered only by scripts.
+    """
+    import hashlib
+    from html.parser import HTMLParser
+    from urllib.parse import urlsplit
+
+    if not isinstance(body, bytes):
+        raise ValueError('content must be bytes')
+    beginning = body[:4096].lower()
+    if b'<html' not in beginning and b'<!doctype html' not in beginning:
+        return hashlib.sha256(body).hexdigest()
+
+    class VisibleHTML(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.stack, self.suppressed, self.main_depth = [], 0, 0
+            self.all_parts, self.main_parts = [], []
+            self.found_main = False
+        def add(self, value):
+            value = ' '.join(value.split())
+            if value and not self.suppressed:
+                self.all_parts.append(value)
+                if self.main_depth:
+                    self.main_parts.append(value)
+        def handle_starttag(self, tag, attrs):
+            if tag in {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}:
+                return
+            attributes = dict(attrs)
+            hidden = tag in {'script','style','noscript','svg','nav','footer','header','head'} or 'hidden' in attributes or attributes.get('aria-hidden') == 'true'
+            is_main = tag == 'main' or attributes.get('role') == 'main'
+            self.stack.append((tag, hidden, is_main))
+            if hidden:
+                self.suppressed += 1
+            if is_main:
+                self.found_main = True
+                self.main_depth += 1
+            if tag == 'a' and not self.suppressed:
+                href = attributes.get('href') or ''
+                parsed = urlsplit(href)
+                if href and parsed.scheme.lower() in {'', 'https'} and not href.startswith('#'):
+                    self.add('LINK:' + href)
+        def handle_startendtag(self, tag, attrs):
+            self.handle_starttag(tag, attrs)
+            if self.stack and self.stack[-1][0] == tag:
+                self.handle_endtag(tag)
+        def handle_endtag(self, tag):
+            # Pop only a matching open tag; malformed HTML cannot expose skipped scripts.
+            positions = [i for i, entry in enumerate(self.stack) if entry[0] == tag]
+            if not positions:
+                return
+            for _, hidden, is_main in self.stack[positions[-1]:]:
+                self.suppressed -= int(hidden)
+                self.main_depth -= int(is_main)
+            del self.stack[positions[-1]:]
+        def handle_data(self, data):
+            self.add(data)
+    parser = VisibleHTML()
+    parser.feed(body.decode('utf-8', errors='replace'))
+    parts = parser.main_parts if parser.found_main else parser.all_parts
+    if not parts:
+        raise ValueError('empty_html_content')
+    canonical = ('visible-html-v1\n' + '\n'.join(parts)).encode('utf-8')
+    return hashlib.sha256(canonical).hexdigest()
+
+
 def fetch_registered(source_ids, allow_network=False, opener=None, pause=None, include_status=False):
     """Fetch bounded public registry URLs only with explicit opt-in.
 
@@ -90,14 +159,14 @@ def fetch_registered(source_ids, allow_network=False, opener=None, pause=None, i
                 body = response.read(1048577)
                 if len(body) > 1048576:
                     raise ValueError('too_large')
-                observed[source_id] = hashlib.sha256(body).hexdigest()
+                observed[source_id] = fingerprint_content(body)
                 retrieval[source_id] = 'ok'
         except HTTPError as exc:
             observed[source_id] = None
             retrieval[source_id] = 'redirect' if 300 <= exc.code < 400 else 'http_' + str(exc.code)
         except ValueError as exc:
             observed[source_id] = None
-            retrieval[source_id] = str(exc) if str(exc) in {'too_large', 'unexpected_response'} else 'invalid_response'
+            retrieval[source_id] = str(exc) if str(exc) in {'too_large', 'unexpected_response', 'empty_html_content'} else 'invalid_response'
         except (URLError, OSError, TimeoutError):
             observed[source_id] = None
             retrieval[source_id] = 'network_error'
