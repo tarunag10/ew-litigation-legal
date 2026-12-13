@@ -35,3 +35,15 @@ class PackageTests(unittest.TestCase):
         for case in json.loads((ROOT / 'evals/cases.json').read_text()): self.assertGreaterEqual(len(case['expected']), 3)
 
 if __name__ == '__main__': unittest.main()
+
+class Part8EvaluationTests(unittest.TestCase):
+    def test_part8_examples_cover_distinct_outcomes(self):
+        narrative = {c['id']: c for c in json.loads((ROOT / 'evals/cases.json').read_text())}
+        structured = {c['id']: c for c in json.loads((ROOT / 'evals/structured/cases.json').read_text())}
+        for ident in ('part8-missed-acknowledgment', 'part8-reply-evidence'):
+            self.assertIn(ident, narrative)
+            self.assertIn(ident, structured)
+        self.assertIn('8.1(5)', ' '.join(narrative['part8-missed-acknowledgment']['expected']))
+        self.assertEqual(structured['part8-missed-acknowledgment']['expected']['status'], 'blocked')
+        self.assertEqual(structured['part8-reply-evidence']['expected']['status'], 'provisional_human_review_required')
+        self.assertIn('optional', ' '.join(narrative['part8-reply-evidence']['expected']))
