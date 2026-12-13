@@ -10,4 +10,4 @@ These are responsibilities, not implemented or isolated agents. Apply `SKILL.md`
 6. **Coordinator:** preserve findings, blockers and source references in the handoff schema; do not treat a handoff as approval.
 7. **Independent QA:** when actually independently performed, review original evidence, adverse interpretations, current authority, recipient and method, orders and deadlines. Otherwise mark NOT INDEPENDENTLY EXECUTED.
 
-Use `schemas/handoff.json` as a proposed record; it is not an enforced gate. Missing evidence, unverified law, contradictions and failed checks remain open for the supervising lawyer. The repository does not execute agents, validate handoffs or establish runtime isolation.
+Use `schemas/handoff.json` as a proposed record; it is not an enforced gate. Missing evidence, unverified law, contradictions and failed checks remain open for the supervising lawyer. The repository includes deterministic handoff validators and a synthetic callback runner. These do not establish independent execution or runtime isolation.
