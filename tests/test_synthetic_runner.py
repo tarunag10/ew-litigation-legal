@@ -14,6 +14,31 @@ def runner(role, payload):
     return {'role':role, 'checks':{c:{'status':'pass','basis':'synthetic test'} for c in CHECKS[role]}, 'finding_keys':['hearing.listed']}
 
 class RunnerTests(unittest.TestCase):
+    def test_handoff_projection_and_research_task_exclude_canary(self):
+        matter = copy.deepcopy(MATTER)
+        matter['documents'][0]['text'] += ' SECRET-CANARY'
+        matter['matter_id'] = 'MATTER-CANARY'
+        scope = scopes()
+        scope['research']['task'] = 'SECRET-CANARY'
+        scope['route']['task'] = 'SECRET-CANARY'
+        scope['route']['document_ids'] = []
+        scope['route']['prior_roles'] = ['evidence']
+        scope['service']['document_ids'] = []
+        scope['service']['prior_roles'] = ['route']
+        seen = {}
+        def callback(role, payload):
+            seen[role] = payload
+            response = runner(role, payload)
+            response['checks'][next(iter(CHECKS[role]))]['basis'] = 'SECRET-CANARY'
+            return response
+        result = run_synthetic(matter, scope, callback)
+        self.assertIn('SECRET-CANARY', json.dumps(seen['evidence']))
+        for role in ('research', 'route', 'service'):
+            self.assertNotIn('SECRET-CANARY', json.dumps(seen[role]))
+        self.assertNotIn('MATTER-CANARY', json.dumps(seen['research']))
+        self.assertEqual(seen['route']['prior_handoffs'][0]['role'], 'evidence')
+        self.assertEqual(seen['service']['prior_handoffs'][0]['role'], 'route')
+        self.assertFalse(result['sandbox_verified'])
     def test_scopes_and_gold_are_not_shared(self):
         seen = []
         def observe(role, payload):

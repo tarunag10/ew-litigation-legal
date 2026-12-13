@@ -115,15 +115,21 @@ def run_synthetic(matter, scopes, runner, max_chars=20000, evidence_linked=False
         if role == 'research' and (doc_ids or prior_roles):
             raise ValueError('research role receives no matter documents or handoffs')
     accepted, trace = {}, []
+    research_authorities = {'SOURCE-' + str(i + 1): a['id'] for i, a in enumerate(matter['authorities'])}
     for role in ROLES:
         scope = scopes[role]
         doc_ids, prior_roles = scope['document_ids'], scope['prior_roles']
-        payload = {'role': role, 'instructions': COMMON + ' ' + BRIEFS[role], 'task': scope['task'], 'documents': [{k: copy.deepcopy(documents[d][k]) for k in ('id', 'version', 'status', 'text')} for d in doc_ids],
-                   'prior_handoffs': [copy.deepcopy(accepted[p]) for p in prior_roles if p in accepted],
+        # Prior free text, evidence and finding keys may carry material outside
+        # this role's document scope, including via multiple handoff hops.
+        projected = [{'role': p, 'checks': {check: accepted[p]['checks'][check]['status']
+                                           for check in CHECKS[p]}}
+                     for p in prior_roles if p in accepted]
+        payload = {'role': role, 'instructions': COMMON + ' ' + BRIEFS[role], 'task': BRIEFS[role], 'documents': [{k: copy.deepcopy(documents[d][k]) for k in ('id', 'version', 'status', 'text')} for d in doc_ids],
+                   'prior_handoffs': projected,
                    'prior_failure_ids': [p for p in prior_roles if p not in accepted], 'checks': list(CHECKS[role])}
         if evidence_linked:
-            payload['matter_id'] = matter['matter_id']
-            payload['authority_ids'] = [a['id'] for a in matter['authorities']] if role == 'research' else []
+            payload['matter_id'] = 'SYNTHETIC-RESEARCH' if role == 'research' else matter['matter_id']
+            payload['authority_ids'] = list(research_authorities) if role == 'research' else []
             payload['instructions'] += (' Return role, matter_id, finding_keys and all required checks. '
                 'Each check must contain status, basis, evidence and authority_ids; evidence uses document_id, locator and exact quote. '
                 'Use only supplied documents and source IDs; mark unavailable checks unverified.')
@@ -136,6 +142,17 @@ def run_synthetic(matter, scopes, runner, max_chars=20000, evidence_linked=False
                 trace.append({'role': role, 'status': 'output_limit'})
                 continue
             if evidence_linked:
+                if role == 'research' and isinstance(response, dict):
+                    if response.get('matter_id') != 'SYNTHETIC-RESEARCH':
+                        trace.append({'role': role, 'status': 'invalid_handoff'})
+                        continue
+                    response['matter_id'] = matter['matter_id']
+                    try:
+                        for check in response['checks'].values():
+                            check['authority_ids'] = [research_authorities[a] for a in check['authority_ids']]
+                    except (KeyError, TypeError):
+                        trace.append({'role': role, 'status': 'invalid_handoff'})
+                        continue
                 from .evidence_handoffs import validate as validate_evidence
                 placeholders = []
                 for candidate_role in ROLES:

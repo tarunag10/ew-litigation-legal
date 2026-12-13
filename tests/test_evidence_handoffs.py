@@ -50,12 +50,41 @@ class EvidenceHandoffTests(unittest.TestCase):
         self.assertFalse(validate(MATTER, data, SCOPES)['valid'])
 
 class EvidenceRunnerTests(unittest.TestCase):
+    def test_evidence_linked_projection_removes_out_of_scope_quote(self):
+        from src.team import run_synthetic
+        matter = copy.deepcopy(MATTER)
+        matter['synthetic'] = True
+        matter['matter_id'] = 'MATTER-CANARY'
+        matter['authorities'][0]['id'] = 'AUTHORITY-CANARY'
+        scopes = {role: {'task':'TASK-CANARY','document_ids':SCOPES[role], 'prior_roles': []} for role in ROLES}
+        scopes['route'].update(document_ids=[], prior_roles=['evidence'])
+        seen = {}
+        def callback(role, payload):
+            seen[role] = copy.deepcopy(payload)
+            response = next(h for h in handoffs() if h['role'] == role)
+            response['matter_id'] = payload['matter_id']
+            if role == 'research':
+                for check in response['checks'].values():
+                    check['authority_ids'] = ['SOURCE-1' for _ in check['authority_ids']]
+            return response
+        run_synthetic(matter, scopes, callback, evidence_linked=True)
+        self.assertNotIn('hearing listed for 15 January', json.dumps(seen['route']))
+        for secret in ('MATTER-CANARY', 'AUTHORITY-CANARY', 'TASK-CANARY'):
+            self.assertNotIn(secret, json.dumps(seen['research']))
+        self.assertEqual(seen['route']['prior_handoffs'][0]['role'], 'evidence')
     def test_evidence_linked_run_is_provisional(self):
         from src.team import run_synthetic
         matter = copy.deepcopy(MATTER)
         matter['synthetic'] = True
         scopes = {role: {'task':'synthetic task','document_ids':SCOPES[role], 'prior_roles': []} for role in ROLES}
-        result = run_synthetic(matter, scopes, lambda role, payload: next(h for h in handoffs() if h['role'] == role), evidence_linked=True)
+        def callback(role, payload):
+            response = next(h for h in handoffs() if h['role'] == role)
+            if role == 'research':
+                response['matter_id'] = payload['matter_id']
+                for check in response['checks'].values():
+                    check['authority_ids'] = ['SOURCE-1' for _ in check['authority_ids']]
+            return response
+        result = run_synthetic(matter, scopes, callback, evidence_linked=True)
         self.assertEqual(result['summary']['status'], 'provisional_human_review_required')
         self.assertFalse(result['independent_qa_verified'])
 
@@ -69,6 +98,10 @@ class EvidenceRunnerTests(unittest.TestCase):
         def callback(role, payload):
             seen.append(payload)
             response = next(h for h in handoffs() if h['role'] == role)
+            if role == 'research':
+                response['matter_id'] = payload['matter_id']
+                for check in response['checks'].values():
+                    check['authority_ids'] = ['SOURCE-1' for _ in check['authority_ids']]
             if role == 'evidence': response['checks']['coverage']['evidence'][0]['quote'] = 'fabricated'
             return response
         result = run_synthetic(matter, scopes, callback, evidence_linked=True)
