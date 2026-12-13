@@ -1,0 +1,93 @@
+"""Versioned case envelope; validation never verifies law or authorises action."""
+import copy
+from datetime import date
+from .case_graph import validate as validate_graph
+
+CONTEXT = ('as_of_instant', 'court_list', 'alternative_routes', 'party_capacity',
+           'scope', 'client_objective', 'current_task', 'urgent_dates', 'decision_owner')
+OBLIGATION_FIELDS = {'id', 'event_id', 'description', 'status', 'due_date'}
+
+
+def _text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def migrate_graph(graph):
+    """Preserve the v1 original; unavailable instruction fields remain unknown."""
+    result = validate_graph(graph)
+    if not result['valid']:
+        raise ValueError('invalid legacy case graph')
+    return {'original': copy.deepcopy(graph), 'case': {
+        'schema_version': 2, 'graph': copy.deepcopy(graph),
+        'instructions': {key: None for key in CONTEXT}, 'obligations': []}}
+
+
+def validate(record):
+    errors, blockers = [], []
+    if not isinstance(record, dict) or set(record) != {'schema_version', 'graph', 'instructions', 'obligations'}:
+        return _result(['invalid case fields'], [])
+    if type(record['schema_version']) is not int or record['schema_version'] != 2:
+        return _result(['unsupported case version'], [])
+    graph = record['graph']
+    graph_result = validate_graph(graph)
+    errors.extend(graph_result['errors'])
+    blockers.extend(graph_result['blockers'])
+    instructions = record['instructions']
+    if not isinstance(instructions, dict) or set(instructions) != set(CONTEXT):
+        errors.append('invalid instruction fields')
+    else:
+        for key, value in instructions.items():
+            if value is None:
+                blockers.append('instruction unknown: ' + key)
+            elif key in ('alternative_routes', 'urgent_dates'):
+                if not isinstance(value, list) or not all(_text(item) for item in value) or len(value) != len(set(value)):
+                    errors.append('invalid instruction: ' + key)
+            elif not _text(value):
+                errors.append('invalid instruction: ' + key)
+        if instructions['as_of_instant'] is not None:
+            from datetime import datetime
+            try:
+                instant = datetime.fromisoformat(instructions['as_of_instant'])
+                if instant.tzinfo is None or instant.utcoffset() is None:
+                    raise ValueError
+            except (ValueError, TypeError):
+                errors.append('as_of_instant needs an offset')
+    obligations = record['obligations']
+    if not isinstance(obligations, list):
+        errors.append('obligations must be an array')
+    else:
+        event_ids = {event['id'] for event in graph.get('events', []) if isinstance(event, dict) and _text(event.get('id'))} if isinstance(graph, dict) and isinstance(graph.get('events'), list) else set()
+        ids = set()
+        for item in obligations:
+            if not isinstance(item, dict) or set(item) != OBLIGATION_FIELDS:
+                errors.append('invalid obligation fields')
+                continue
+            ident = item['id']
+            if not _text(ident):
+                errors.append('invalid obligation id')
+                continue
+            if ident in ids:
+                errors.append('duplicate obligation id: ' + ident)
+            ids.add(ident)
+            if not _text(item['event_id']) or item['event_id'] not in event_ids:
+                errors.append('unknown obligation event: ' + ident)
+            if not _text(item['description']):
+                errors.append('invalid obligation description: ' + ident)
+            if not isinstance(item['status'], str) or item['status'] not in {'unknown', 'provisional', 'disputed', 'reviewed'}:
+                errors.append('invalid obligation status: ' + ident)
+            due = item['due_date']
+            if due is not None:
+                try:
+                    if not isinstance(due, str) or date.fromisoformat(due).isoformat() != due:
+                        raise ValueError
+                except ValueError:
+                    errors.append('invalid obligation date: ' + ident)
+            # Caller-supplied status is not evidence of an authorised decision.
+            blockers.append('obligation requires human review: ' + ident)
+    return _result(errors, blockers)
+
+
+def _result(errors, blockers):
+    return {'valid': not errors, 'status': 'blocked' if errors or blockers else 'provisional_human_review_required',
+            'errors': sorted(set(errors)), 'blockers': sorted(set(blockers)), 'human_review_required': True,
+            'deadline_calculated': False}
