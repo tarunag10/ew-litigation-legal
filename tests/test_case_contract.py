@@ -73,6 +73,27 @@ class CaseContractTests(unittest.TestCase):
         case['graph']['matter']['synthetic'] = 'yes'
         self.assertFalse(validate(case)['valid'])
 
+    def test_v2_rejects_duplicate_cross_references_and_preserves_legacy(self):
+        from src.case_graph import validate as validate_legacy
+        def duplicate_finding_anchor(g):
+            g['matter']['findings'][0]['evidence'].append(copy.deepcopy(g['matter']['findings'][0]['evidence'][0]))
+        def duplicate_event_anchor(g):
+            g['events'][0]['evidence'].append(copy.deepcopy(g['events'][0]['evidence'][0]))
+        def duplicate_action_ref(g):
+            g['actions'][0]['finding_keys'].append('hearing.listed')
+        def duplicate_authority_ref(g):
+            g['matter']['authorities'] = [{'id':'A1','status':'verified','checked_on':g['matter']['as_of'],'url':'https://example.org','pinpoint':'1'}]
+            g['matter']['findings'][0]['authority_ids'] = ['A1','A1']
+        for change in (duplicate_finding_anchor, duplicate_event_anchor, duplicate_action_ref, duplicate_authority_ref):
+            graph = copy.deepcopy(GRAPH)
+            change(graph)
+            self.assertTrue(validate_legacy(graph)['valid'])
+            with self.assertRaises(ValueError):
+                migrate_graph(graph)
+            case = migrate_graph(GRAPH)['case']
+            case['graph'] = graph
+            self.assertFalse(validate(case)['valid'])
+
     def test_cli_exit_and_fixture(self):
         import subprocess
         import sys

@@ -110,6 +110,15 @@ class SchemaExamples(unittest.TestCase):
             self.assertFalse(validator('case-v2.json').is_valid(bad))
             self.assertFalse(validate_case(bad)['valid'])
 
+    def test_v2_duplicate_references_fail_schema_and_runtime(self):
+        case = read('examples/case-v2-synthetic.json')
+        for locate in (lambda c:c['graph']['events'][0]['evidence'], lambda c:c['graph']['matter']['findings'][0]['evidence'], lambda c:c['graph']['actions'][0]['finding_keys']):
+            bad = copy.deepcopy(case)
+            refs = locate(bad)
+            refs.append(copy.deepcopy(refs[0]))
+            self.assertFalse(validator('case-v2.json').is_valid(bad))
+            self.assertFalse(validate_case(bad)['valid'])
+
     def test_instruction_date_formats(self):
         case = read('examples/case-v2-synthetic.json')
         for field, value in (('urgent_dates', ['2027-02-30']), ('as_of_instant', '2027-01-01T00:00:00')):

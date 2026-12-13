@@ -53,10 +53,44 @@ def _unknown_graph_fields(graph):
     return errors
 
 
+def _duplicate_graph_references(graph):
+    """Reject repeated references; repeated evidence is not independent support."""
+    errors = []
+    def check_strings(values, label):
+        if isinstance(values, list) and all(isinstance(value, str) for value in values) and len(values) != len(set(values)):
+            errors.append('duplicate ' + label)
+    def check_anchors(values, label):
+        if not isinstance(values, list):
+            return
+        anchors = []
+        for ref in values:
+            if isinstance(ref, dict) and all(isinstance(ref.get(key), str) for key in ('document_id', 'locator', 'quote')):
+                anchors.append((ref['document_id'], ref['locator'], ref['quote']))
+        if len(anchors) != len(set(anchors)):
+            errors.append('duplicate ' + label)
+    if not isinstance(graph, dict):
+        return errors
+    matter = graph.get('matter')
+    if isinstance(matter, dict) and isinstance(matter.get('findings'), list):
+        for finding in matter['findings']:
+            if isinstance(finding, dict):
+                check_strings(finding.get('authority_ids'), 'finding authority reference')
+                check_anchors(finding.get('evidence'), 'finding evidence anchor')
+    if isinstance(graph.get('events'), list):
+        for event in graph['events']:
+            if isinstance(event, dict):
+                check_anchors(event.get('evidence'), 'event evidence anchor')
+    if isinstance(graph.get('actions'), list):
+        for action in graph['actions']:
+            if isinstance(action, dict):
+                check_strings(action.get('finding_keys'), 'action finding reference')
+    return errors
+
+
 def migrate_graph(graph):
     """Preserve the v1 original; unavailable instruction fields remain unknown."""
     result = validate_graph(graph)
-    if not result['valid'] or _unknown_graph_fields(graph):
+    if not result['valid'] or _unknown_graph_fields(graph) or _duplicate_graph_references(graph):
         raise ValueError('legacy graph needs review before v2 migration')
     return {'original': copy.deepcopy(graph), 'case': {
         'schema_version': 2, 'graph': copy.deepcopy(graph),
@@ -73,6 +107,7 @@ def validate(record):
     graph_result = validate_graph(graph)
     errors.extend(graph_result['errors'])
     errors.extend(_unknown_graph_fields(graph))
+    errors.extend(_duplicate_graph_references(graph))
     blockers.extend(graph_result['blockers'])
     instructions = record['instructions']
     if not isinstance(instructions, dict) or set(instructions) != set(CONTEXT):

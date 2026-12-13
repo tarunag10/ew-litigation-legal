@@ -190,14 +190,16 @@
                               "pattern": "\\S"
                             }
                           }
-                        }
+                        },
+                        "uniqueItems": true
                       },
                       "authority_ids": {
                         "type": "array",
                         "items": {
                           "type": "string",
                           "pattern": "\\S"
-                        }
+                        },
+                        "uniqueItems": true
                       }
                     },
                     "additionalProperties": false,
@@ -359,7 +361,8 @@
                           "pattern": "\\S"
                         }
                       }
-                    }
+                    },
+                    "uniqueItems": true
                   }
                 },
                 "additionalProperties": false,
@@ -421,7 +424,8 @@
                     "items": {
                       "type": "string",
                       "pattern": "\\S"
-                    }
+                    },
+                    "uniqueItems": true
                   },
                   "reviewer": {},
                   "basis": {}
