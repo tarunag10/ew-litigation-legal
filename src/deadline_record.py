@@ -1,9 +1,22 @@
 """Validate date-event provenance, not procedural law or a computed deadline."""
 from datetime import datetime
+import re
 from .matter import validate as validate_matter
 
 EVENT_TYPES = {'issue', 'service_step', 'deemed_service', 'receipt', 'filing', 'response', 'hearing', 'order', 'delivery'}
 EVENT_FIELDS = {'event_type', 'status', 'timestamp', 'time_zone', 'assumptions', 'method', 'reviewer', 'authority_ids', 'evidence', 'conflicts'}
+
+
+def _valid_timestamp(value):
+    # Restrict to the RFC 3339 form shared with the published schema.
+    if not isinstance(value, str) or not re.fullmatch(
+            r'\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})', value):
+        return False
+    try:
+        parsed = datetime.fromisoformat(value.replace('t', 'T').replace('z', '+00:00').replace('Z', '+00:00'))
+        return parsed.utcoffset() is not None
+    except ValueError:
+        return False
 
 
 def event_shape_errors(record):
@@ -16,6 +29,8 @@ def event_shape_errors(record):
     for field in ('timestamp', 'time_zone', 'method', 'reviewer'):
         if field in record and (not isinstance(record[field], str) or not record[field].strip()):
             errors.append('invalid event field: ' + field)
+    if 'timestamp' in record and not _valid_timestamp(record['timestamp']):
+        errors.append('invalid event timestamp')
     for field in ('assumptions', 'conflicts', 'authority_ids'):
         if field in record:
             values = record[field]
@@ -55,12 +70,7 @@ def validate(record, matter):
             errors.append('invalid status')
         if record.get('status') != 'reviewed':
             blockers.append('event status requires review')
-        stamp = record.get('timestamp')
-        try:
-            parsed = datetime.fromisoformat(stamp) if isinstance(stamp, str) else None
-        except ValueError:
-            parsed = None
-        if parsed is None or parsed.tzinfo is None or parsed.utcoffset() is None:
+        if 'timestamp' not in record:
             blockers.append('timestamp and explicit UTC offset required')
         if not isinstance(record.get('time_zone'), str) or not record['time_zone'].strip():
             blockers.append('time zone not recorded')

@@ -35,6 +35,19 @@ class DeadlineRecordTests(unittest.TestCase):
         self.assertEqual(validate(record, MATTER)['status'], 'blocked')
         record['evidence'][0]['quote'] = 'invented'
         self.assertFalse(validate(record, MATTER)['valid'])
+    def test_missing_timestamp_blocks_but_malformed_is_invalid(self):
+        record = copy.deepcopy(EVENT)
+        del record['timestamp']
+        result = validate(record, MATTER)
+        self.assertTrue(result['valid'])
+        self.assertEqual(result['status'], 'blocked')
+        for value in ('not-a-date', '2027-02-30T12:00:00Z', '2027-01-15T10:00:00', '2027-01-15 10:00:00+00:00'):
+            record['timestamp'] = value
+            with self.subTest(value=value):
+                self.assertFalse(validate(record, MATTER)['valid'])
+        record['timestamp'] = '2027-01-15T10:00:00Z'
+        self.assertTrue(validate(record, MATTER)['valid'])
+
     def test_stale_source_and_missing_basis_block(self):
         matter = copy.deepcopy(MATTER)
         matter['authorities'][0]['checked_on'] = '2026-12-11'

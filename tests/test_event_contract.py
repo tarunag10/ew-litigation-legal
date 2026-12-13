@@ -29,6 +29,8 @@ class EventContractTests(unittest.TestCase):
             {'evidence':[EVENT['evidence'][0], EVENT['evidence'][0]]},
             {'evidence':[{'document_id':'D01', 'locator':'paragraph 1', 'quote':'ok', 'extra':True}]},
             {'method':None},
+            {'timestamp':'not-a-date'},
+            {'timestamp':'2027-01-15T10:00:00'},
         ]
         for change in invalid:
             record = copy.deepcopy(dict(EVENT, **change))

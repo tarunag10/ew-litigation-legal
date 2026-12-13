@@ -58,8 +58,13 @@ class SchemaExamples(unittest.TestCase):
         self.assertFalse(validator('case-v2.json').is_valid(bad))
         self.assertFalse(validate_case(bad)['valid'])
         event = read('examples/event-synthetic.json')
-        event['timestamp'] = 'not-a-date'
-        self.assertFalse(validator('event-record.json').is_valid(event))
+        for timestamp in ('not-a-date', '2027-02-30T12:00:00Z', '2027-01-15T10:00:00'):
+            event['timestamp'] = timestamp
+            with self.subTest(timestamp=timestamp):
+                self.assertFalse(validator('event-record.json').is_valid(event))
+                self.assertFalse(validate_event(event, read('examples/matter-synthetic.json'))['valid'])
+        del event['timestamp']
+        self.assertTrue(validator('event-record.json').is_valid(event))
         self.assertEqual(validate_event(event, read('examples/matter-synthetic.json'))['status'], 'blocked')
 
     def test_reference_errors_are_runtime_checks(self):
