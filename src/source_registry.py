@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 def audit(records, as_of):
     try:
-        if not isinstance(as_of, str) or date.fromisoformat(as_of).isoformat() != as_of or not isinstance(records, list):
+        if not isinstance(as_of, str) or date.fromisoformat(as_of).isoformat() != as_of or not isinstance(records, list) or not records:
             raise ValueError
         errors, rows, seen = [], [], set()
         for source in records:

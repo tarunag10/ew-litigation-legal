@@ -40,33 +40,59 @@ def retained_baseline(previous, current):
     return updated
 
 
-def apply_review_decisions(previous, current, decisions):
-    """Advance only the specific fingerprint acknowledged by a recorded reviewer."""
+def validate_watch_inputs(previous, source_ids, decisions, enrolments, as_of):
+    """Validate the complete baseline and decisions before any retrieval."""
     from datetime import date
-    if not isinstance(previous, dict) or not isinstance(current, dict) or not isinstance(decisions, list):
+    if not isinstance(source_ids, list) or not source_ids or not all(isinstance(x, str) and x.strip() for x in source_ids) or len(set(source_ids)) != len(source_ids):
+        raise ValueError('invalid source list')
+    if not isinstance(previous, dict) or not previous or not isinstance(enrolments, list) or not all(isinstance(x, str) and x.strip() for x in enrolments) or len(set(enrolments)) != len(enrolments):
+        raise ValueError('invalid baseline or enrolments')
+    if set(enrolments) != set(source_ids) - set(previous) or set(previous) - set(source_ids):
+        raise ValueError('baseline IDs require explicit enrolment or removal review')
+    if any(not isinstance(v, str) or not re.fullmatch('[0-9a-f]{64}', v) for v in previous.values()):
+        raise ValueError('invalid baseline fingerprint')
+    try:
+        today = date.fromisoformat(as_of)
+        if today.isoformat() != as_of:
+            raise ValueError
+    except (TypeError, ValueError):
+        raise ValueError('invalid run date') from None
+    if not isinstance(decisions, list):
         raise ValueError('invalid review decisions')
-    result = dict(previous)
     seen = set()
     for item in decisions:
-        if not isinstance(item, dict) or set(item) != {'source_id', 'previous', 'observed', 'reviewer', 'reviewed_on', 'evidence', 'decision'}:
+        if not isinstance(item, dict) or set(item) != {'source_id', 'previous', 'observed', 'observed_on', 'reviewer', 'reviewed_on', 'evidence', 'decision', 'affected_rules'}:
             raise ValueError('invalid review decision')
         sid = item['source_id']
-        if not isinstance(sid, str) or sid in seen or sid not in previous or sid not in current:
+        if not isinstance(sid, str) or sid in seen or sid not in previous:
             raise ValueError('unknown or duplicate reviewed source')
         seen.add(sid)
-        if any(not isinstance(item[k], str) or not item[k].strip() for k in ('reviewer', 'evidence', 'decision')):
+        if item['decision'] not in {'accept_technical', 'pending', 'reject'} or any(not isinstance(item[k], str) or not item[k].strip() for k in ('reviewer', 'evidence')):
             raise ValueError('review details required')
+        if not isinstance(item['affected_rules'], list) or not item['affected_rules'] or not all(isinstance(x, str) and x.strip() for x in item['affected_rules']):
+            raise ValueError('affected rules required')
         try:
-            date.fromisoformat(item['reviewed_on'])
+            observed = date.fromisoformat(item['observed_on'])
+            reviewed = date.fromisoformat(item['reviewed_on'])
+            if observed.isoformat() != item['observed_on'] or reviewed.isoformat() != item['reviewed_on'] or not observed <= reviewed <= today:
+                raise ValueError
         except (TypeError, ValueError):
             raise ValueError('valid review date required') from None
         for k in ('previous', 'observed'):
             if not isinstance(item[k], str) or not re.fullmatch('[0-9a-f]{64}', item[k]):
                 raise ValueError('invalid reviewed fingerprint')
-        if result[sid] == item['observed']:
-            continue
-        if result[sid] != item['previous']:
+        if previous[sid] not in {item['previous'], item['observed']}:
             raise ValueError('review decision does not match baseline')
+
+
+def apply_review_decisions(previous, current, decisions, as_of, enrolments=()):
+    """Advance only an explicitly accepted fingerprint observed again."""
+    validate_watch_inputs(previous, list(current), decisions, list(enrolments), as_of)
+    result = dict(previous)
+    for item in decisions:
+        sid = item['source_id']
+        if item['decision'] != 'accept_technical' or result[sid] == item['observed']:
+            continue
         if current[sid] == item['observed']:
             result[sid] = item['observed']
     return result
@@ -84,6 +110,8 @@ def fingerprint_content(body):
 
     if not isinstance(body, bytes):
         raise ValueError('content must be bytes')
+    if not body:
+        raise ValueError('empty_content')
     beginning = body[:4096].lower()
     if b'<html' not in beginning and b'<!doctype html' not in beginning:
         return hashlib.sha256(body).hexdigest()
@@ -198,7 +226,7 @@ def fetch_registered(source_ids, allow_network=False, opener=None, pause=None, i
             retrieval[source_id] = 'redirect' if 300 <= exc.code < 400 else 'http_' + str(exc.code)
         except ValueError as exc:
             observed[source_id] = None
-            retrieval[source_id] = str(exc) if str(exc) in {'too_large', 'unexpected_response', 'empty_html_content'} else 'invalid_response'
+            retrieval[source_id] = str(exc) if str(exc) in {'too_large', 'unexpected_response', 'empty_html_content', 'empty_content'} else 'invalid_response'
         except (URLError, OSError, TimeoutError):
             observed[source_id] = None
             retrieval[source_id] = 'network_error'

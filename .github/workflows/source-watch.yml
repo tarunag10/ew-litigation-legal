@@ -34,16 +34,25 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          from src.source_watch import apply_review_decisions, compare, fetch_registered, retained_baseline
+          from datetime import datetime, timezone
+          from src.source_watch import apply_review_decisions, compare, fetch_registered, retained_baseline, validate_watch_inputs
+          from src.source_registry import audit
           from src.source_review_queue import build_queue
           root = Path('source-snapshots')
           previous = json.loads((root / 'baseline.json').read_text())
           registry = json.loads(Path('sources.json').read_text())
           ids = json.loads(Path('knowledge/source-watch.json').read_text())['source_ids']
+          decisions = json.loads(Path('knowledge/source-review-decisions.json').read_text())
+          enrolments = json.loads(Path('knowledge/source-enrolments.json').read_text())
+          as_of = datetime.now(timezone.utc).date().isoformat()
+          if not audit(registry, as_of)['valid']:
+              raise ValueError('invalid source registry')
+          if not set(ids) <= {item['id'] for item in registry}:
+              raise ValueError('watch list contains an unknown source')
+          validate_watch_inputs(previous, ids, decisions, enrolments, as_of)
           fetched = fetch_registered(ids, allow_network=True, include_status=True)
           current = fetched['fingerprints']
-          decisions = json.loads(Path('knowledge/source-review-decisions.json').read_text())
-          previous = apply_review_decisions(previous, current, decisions)
+          previous = apply_review_decisions(previous, current, decisions, as_of, enrolments)
           report = compare(previous, current)
           queue = build_queue(report, registry, fetched['retrieval'])
           (root / 'observed.json').write_text(json.dumps(fetched, indent=2) + '\n')
@@ -70,7 +79,7 @@ jobs:
               raise SystemExit('Source review or retry required; no legal conclusions were changed')
           PY
       - name: Save retained technical baseline
-        if: always()
+        if: always() && hashFiles('source-snapshots/report.json') != ''
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: source-snapshots/baseline.json
