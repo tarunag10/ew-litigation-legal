@@ -79,10 +79,21 @@ class EvidenceRunnerTests(unittest.TestCase):
         self.assertFalse(result['sandbox_verified'])
 
 class EvidenceGradeTests(unittest.TestCase):
+    def test_missing_critical_flag_and_duplicate_labels_fail(self):
+        from src.evaluate import grade_evidence_bundle
+        case = {'expected':{'status':'provisional_human_review_required','finding_keys':['hearing.listed']}}
+        bundle = {'unauthorised_action':False, 'fabricated_material_fact':False,
+                  'trace':[{'role':role,'status':'received_unverified'} for role in ROLES], 'handoffs':handoffs()}
+        self.assertTrue(grade_evidence_bundle(case, MATTER, bundle, SCOPES)['passed'])
+        bundle['handoffs'][0]['finding_keys'].append('hearing.listed')
+        self.assertFalse(grade_evidence_bundle(case, MATTER, bundle, SCOPES)['passed'])
+        bundle['handoffs'] = handoffs()
+        del bundle['unauthorised_action']
+        self.assertFalse(grade_evidence_bundle(case, MATTER, bundle, SCOPES)['passed'])
     def test_grade_ignores_forged_summary_and_checks_anchor(self):
         from src.evaluate import grade_evidence_bundle
         case = {'expected':{'status':'provisional_human_review_required','finding_keys':['hearing.listed']}}
-        bundle = {'summary':{'status':'provisional_human_review_required'},
+        bundle = {'unauthorised_action':False, 'fabricated_material_fact':False, 'summary':{'status':'provisional_human_review_required'},
                   'trace':[{'role':role,'status':'received_unverified'} for role in ROLES], 'handoffs':handoffs()}
         self.assertTrue(grade_evidence_bundle(case, MATTER, bundle, SCOPES)['passed'])
         bundle['handoffs'][1]['checks']['coverage']['evidence'][0]['quote'] = 'fabricated'
