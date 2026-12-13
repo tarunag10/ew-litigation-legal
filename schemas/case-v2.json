@@ -26,23 +26,65 @@
             "matter": {
               "type": "object",
               "properties": {
-                "matter_id": {},
-                "jurisdiction": {},
-                "court": {},
-                "route": {},
-                "stage": {},
-                "as_of": {},
+                "matter_id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "jurisdiction": {
+                  "const": "england-and-wales"
+                },
+                "court": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "route": {
+                  "enum": [
+                    "part8",
+                    "company-restoration",
+                    "company-charge",
+                    "unknown"
+                  ]
+                },
+                "stage": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "as_of": {
+                  "type": "string",
+                  "format": "date"
+                },
                 "documents": {
                   "type": "array",
                   "items": {
                     "type": "object",
                     "properties": {
-                      "id": {},
-                      "version": {},
-                      "status": {},
-                      "text": {}
+                      "id": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "version": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "status": {
+                        "enum": [
+                          "available",
+                          "partial",
+                          "missing",
+                          "unreadable"
+                        ]
+                      },
+                      "text": {
+                        "type": "string"
+                      }
                     },
-                    "additionalProperties": false
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "version",
+                      "status",
+                      "text"
+                    ]
                   }
                 },
                 "authorities": {
@@ -50,13 +92,34 @@
                   "items": {
                     "type": "object",
                     "properties": {
-                      "id": {},
-                      "status": {},
+                      "id": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "status": {
+                        "enum": [
+                          "verified",
+                          "unverified",
+                          "superseded"
+                        ]
+                      },
                       "checked_on": {},
-                      "url": {},
-                      "pinpoint": {}
+                      "url": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      },
+                      "pinpoint": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      }
                     },
-                    "additionalProperties": false
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "status",
+                      "url",
+                      "pinpoint"
+                    ]
                   }
                 },
                 "findings": {
@@ -64,44 +127,184 @@
                   "items": {
                     "type": "object",
                     "properties": {
-                      "key": {},
-                      "kind": {},
-                      "status": {},
-                      "value": {},
-                      "severity": {},
-                      "urgency": {},
+                      "key": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "kind": {
+                        "enum": [
+                          "fact",
+                          "legal",
+                          "issue",
+                          "recommendation"
+                        ]
+                      },
+                      "status": {
+                        "enum": [
+                          "evidenced",
+                          "asserted",
+                          "missing",
+                          "unverified",
+                          "conflicting"
+                        ]
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "severity": {
+                        "enum": [
+                          "routine",
+                          "material",
+                          "critical"
+                        ]
+                      },
+                      "urgency": {
+                        "enum": [
+                          "normal",
+                          "urgent",
+                          "unknown"
+                        ]
+                      },
                       "evidence": {
                         "type": "array",
                         "items": {
                           "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "document_id",
+                            "locator",
+                            "quote"
+                          ],
                           "properties": {
-                            "document_id": {},
-                            "locator": {},
-                            "quote": {}
-                          },
-                          "additionalProperties": false
+                            "document_id": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "locator": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "quote": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            }
+                          }
                         }
                       },
-                      "authority_ids": {}
+                      "authority_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      }
                     },
-                    "additionalProperties": false
-                  }
+                    "additionalProperties": false,
+                    "required": [
+                      "key",
+                      "kind",
+                      "status",
+                      "value",
+                      "severity",
+                      "urgency"
+                    ],
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "status": {
+                              "const": "evidenced"
+                            },
+                            "kind": {
+                              "enum": [
+                                "fact",
+                                "issue"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "kind"
+                          ]
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ],
+                          "properties": {
+                            "evidence": {
+                              "minItems": 1
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "status": {
+                              "const": "evidenced"
+                            },
+                            "kind": {
+                              "const": "legal"
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "kind"
+                          ]
+                        },
+                        "then": {
+                          "required": [
+                            "authority_ids"
+                          ],
+                          "properties": {
+                            "authority_ids": {
+                              "minItems": 1
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "minItems": 1
                 },
                 "synthetic": {
                   "type": "boolean"
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "required": [
+                "matter_id",
+                "jurisdiction",
+                "court",
+                "route",
+                "stage",
+                "as_of",
+                "documents",
+                "authorities",
+                "findings"
+              ]
             },
             "parties": {
               "type": "array",
               "items": {
                 "type": "object",
                 "properties": {
-                  "id": {},
-                  "role": {}
+                  "id": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "role": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
                 },
-                "additionalProperties": false
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "role"
+                ]
               }
             },
             "events": {
@@ -109,24 +312,84 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "id": {},
-                  "kind": {},
-                  "status": {},
-                  "date": {},
+                  "id": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "status": {
+                    "enum": [
+                      "evidenced",
+                      "asserted",
+                      "disputed",
+                      "unknown"
+                    ]
+                  },
+                  "date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date"
+                  },
                   "evidence": {
                     "type": "array",
                     "items": {
                       "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "document_id",
+                        "locator",
+                        "quote"
+                      ],
                       "properties": {
-                        "document_id": {},
-                        "locator": {},
-                        "quote": {}
-                      },
-                      "additionalProperties": false
+                        "document_id": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "locator": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "quote": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      }
                     }
                   }
                 },
-                "additionalProperties": false
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "kind",
+                  "status",
+                  "evidence"
+                ],
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "status": {
+                          "const": "evidenced"
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "evidence": {
+                          "minItems": 1
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             },
             "actions": {
@@ -134,15 +397,73 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "id": {},
-                  "description": {},
-                  "owner": {},
-                  "status": {},
-                  "finding_keys": {},
+                  "id": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "description": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "owner": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "status": {
+                    "enum": [
+                      "outstanding",
+                      "in_progress",
+                      "human_reviewed"
+                    ]
+                  },
+                  "finding_keys": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
                   "reviewer": {},
                   "basis": {}
                 },
-                "additionalProperties": false
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "description",
+                  "owner",
+                  "status",
+                  "finding_keys"
+                ],
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "status": {
+                          "const": "human_reviewed"
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    },
+                    "then": {
+                      "required": [
+                        "reviewer",
+                        "basis"
+                      ],
+                      "properties": {
+                        "reviewer": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "basis": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             },
             "conflicts": {
@@ -150,11 +471,30 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "id": {},
-                  "description": {},
-                  "event_ids": {}
+                  "id": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "description": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "event_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "minItems": 2,
+                    "uniqueItems": true
+                  }
                 },
-                "additionalProperties": false
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "description",
+                  "event_ids"
+                ]
               }
             }
           },

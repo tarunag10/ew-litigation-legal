@@ -91,6 +91,23 @@ class SchemaExamples(unittest.TestCase):
             self.assertFalse(validator('case-v2.json').is_valid(bad))
             self.assertFalse(validate_case(bad)['valid'])
 
+    def test_v2_nested_shapes_match_runtime_for_adverse_examples(self):
+        case = read('examples/case-v2-synthetic.json')
+        changes = [
+            (lambda c: c['graph']['matter']['documents'][0].update(status='lost')),
+            (lambda c: c['graph']['matter']['documents'][0].pop('version')),
+            (lambda c: c['graph']['matter']['findings'][0].update(urgency='immediately')),
+            (lambda c: c['graph']['matter']['findings'][0].update(evidence=[])),
+            (lambda c: c['graph']['events'][0]['evidence'][0].pop('locator')),
+            (lambda c: c['graph']['actions'][0].pop('basis')),
+            (lambda c: c['graph']['matter'].update(as_of='2027-02-30')),
+        ]
+        for mutate in changes:
+            bad = copy.deepcopy(case)
+            mutate(bad)
+            self.assertFalse(validator('case-v2.json').is_valid(bad))
+            self.assertFalse(validate_case(bad)['valid'])
+
     def test_instruction_date_formats(self):
         case = read('examples/case-v2-synthetic.json')
         for field, value in (('urgent_dates', ['2027-02-30']), ('as_of_instant', '2027-01-01T00:00:00')):
