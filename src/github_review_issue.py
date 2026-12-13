@@ -102,11 +102,12 @@ def sync(queue, repo, token, opener=None):
 
 
 if __name__ == '__main__':
+    from .json_input import load_file
     import sys
     if len(sys.argv) != 2:
         raise SystemExit('usage: python -m src.github_review_issue QUEUE.json')
     try:
-        with open(sys.argv[1], encoding='utf-8') as f: queue = json.load(f)
+        queue = load_file(sys.argv[1])
         result = sync(queue, os.environ.get('GITHUB_REPOSITORY',''), os.environ.get('GITHUB_TOKEN',''))
         print(json.dumps(result))
     except (OSError, ValueError, HTTPError):

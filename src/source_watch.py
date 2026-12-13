@@ -238,12 +238,13 @@ def fetch_registered(source_ids, allow_network=False, opener=None, pause=None, i
 
 
 if __name__ == '__main__':
+    from .json_input import load_file
     try:
         if len(sys.argv) >= 4 and sys.argv[1:3] == ['--fetch', '--allow-network']:
             print(json.dumps(fetch_registered(sys.argv[3:], allow_network=True), indent=2))
         elif len(sys.argv) == 3 and not sys.argv[1].startswith('--'):
-            with open(sys.argv[1], encoding='utf-8') as f: before = json.load(f)
-            with open(sys.argv[2], encoding='utf-8') as f: after = json.load(f)
+            before = load_file(sys.argv[1])
+            after = load_file(sys.argv[2])
             print(json.dumps(compare(before, after), indent=2))
         else:
             raise SystemExit('usage: python -m src.source_watch BASELINE.json OBSERVED.json | --fetch --allow-network SOURCE_ID [SOURCE_ID...]')

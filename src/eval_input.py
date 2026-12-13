@@ -20,10 +20,11 @@ def extract(cases, case_id):
 
 
 if __name__ == '__main__':
+    from .json_input import load_file
     if len(sys.argv) != 3:
         raise SystemExit('usage: python -m src.eval_input CORPUS.json CASE_ID')
     try:
-        with open(sys.argv[1], encoding='utf-8') as f: corpus = json.load(f)
+        corpus = load_file(sys.argv[1])
         print(json.dumps(extract(corpus, sys.argv[2]), indent=2))
     except (OSError, ValueError) as exc:
         raise SystemExit(str(exc))

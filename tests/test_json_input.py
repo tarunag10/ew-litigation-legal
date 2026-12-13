@@ -12,7 +12,7 @@ class JsonInputTests(unittest.TestCase):
     def test_rejects_ambiguous_nonfinite_and_oversized_files(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'matter.json'
-            for content in (b'{"x":1,"x":2}', b'{"x":NaN}', b'{"x":Infinity}', b'\xff', b' ' * (MAX_BYTES + 1)):
+            for content in (b'{"x":1,"x":2}', b'{"x":NaN}', b'{"x":Infinity}', b'{"x":1e999}', b'\xff', b' ' * (MAX_BYTES + 1)):
                 path.write_bytes(content)
                 with self.subTest(content=content[:30]), self.assertRaises(ValueError):
                     load_file(path)
@@ -28,3 +28,21 @@ class JsonInputTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn('duplicate JSON key', result.stderr)
                 self.assertNotIn('two', result.stderr)
+
+    def test_other_cli_json_inputs_reject_duplicate_keys(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'input.json'
+            path.write_text('{"x":1,"x":2}', encoding='utf-8')
+            commands = [
+                ['src.eval_manifest', str(path)],
+                ['src.eval_input', str(path), 'case'],
+                ['src.evaluate', str(path), str(path)],
+                ['src.source_registry', str(path), '2026-12-12'],
+                ['src.source_watch', str(path), str(path)],
+                ['src.github_review_issue', str(path)],
+            ]
+            for args in commands:
+                with self.subTest(module=args[0]):
+                    result = subprocess.run([sys.executable, '-m', *args], cwd=ROOT, capture_output=True, text=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertNotIn('Traceback', result.stderr)

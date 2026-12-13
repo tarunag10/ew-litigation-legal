@@ -30,10 +30,11 @@ def manifest(cases):
 
 
 if __name__ == '__main__':
+    from .json_input import load_file
     if len(sys.argv) != 2:
         raise SystemExit('usage: python -m src.eval_manifest SYNTHETIC_CORPUS.json')
     try:
-        with open(sys.argv[1], encoding='utf-8') as f: corpus = json.load(f)
+        corpus = load_file(sys.argv[1])
         print(json.dumps(manifest(corpus), indent=2))
     except (OSError, ValueError, TypeError) as exc:
         raise SystemExit('invalid corpus: ' + str(exc))

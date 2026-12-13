@@ -58,10 +58,11 @@ def audit(records, as_of):
 
 
 if __name__ == '__main__':
+    from .json_input import load_file
     if len(sys.argv) != 3:
         raise SystemExit('usage: python -m src.source_registry sources.json YYYY-MM-DD')
     try:
-        with open(sys.argv[1], encoding='utf-8') as f: data = json.load(f)
+        data = load_file(sys.argv[1])
         result = audit(data, sys.argv[2])
         print(json.dumps(result, indent=2))
         raise SystemExit(0 if result['valid'] else 1)

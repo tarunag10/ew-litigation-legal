@@ -100,11 +100,12 @@ def grade_evidence_bundle(case, matter, bundle, scopes):
 
 
 if __name__ == '__main__':
+    from .json_input import load_file
     if len(sys.argv) != 3:
         raise SystemExit('usage: python -m src.evaluate CASE.json CANDIDATE.json')
     try:
-        with open(sys.argv[1], encoding='utf-8') as f: case = json.load(f)
-        with open(sys.argv[2], encoding='utf-8') as f: candidate = json.load(f)
+        case = load_file(sys.argv[1])
+        candidate = load_file(sys.argv[2])
         result = grade(case, candidate)
     except (OSError, ValueError) as exc:
         raise SystemExit('unable to grade: ' + str(exc))
