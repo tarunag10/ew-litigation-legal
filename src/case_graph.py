@@ -19,7 +19,7 @@ def _text(value):
 def validate(graph):
     errors, blockers = [], []
     try:
-        if not isinstance(graph, dict) or graph.get('version') != 1 or isinstance(graph.get('version'), bool):
+        if not isinstance(graph, dict) or type(graph.get('version')) is not int or graph['version'] != 1:
             raise ValueError('unsupported graph version')
         matter = graph.get('matter')
         result = validate_matter(matter)

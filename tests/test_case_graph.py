@@ -30,6 +30,18 @@ class CaseGraphTests(unittest.TestCase):
         graph['conflicts'][0]['event_ids'] = ['E1','E1']
         self.assertFalse(validate(graph)['valid'])
 
+    def test_version_and_duplicate_identifiers_fail_closed(self):
+        for version in (True, 1.0, '1', 2, None):
+            graph = copy.deepcopy(GRAPH)
+            graph['version'] = version
+            with self.subTest(version=version):
+                self.assertFalse(validate(graph)['valid'])
+        for collection in ('parties', 'events', 'actions'):
+            graph = copy.deepcopy(GRAPH)
+            graph[collection].append(copy.deepcopy(graph[collection][0]))
+            with self.subTest(collection=collection):
+                self.assertFalse(validate(graph)['valid'])
+
     def test_malformed_and_unknown_dependencies_fail_closed(self):
         graph = copy.deepcopy(GRAPH)
         graph['actions'][0]['finding_keys'] = ['unknown']
