@@ -1,4 +1,6 @@
+import base64
 import copy
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -18,6 +20,11 @@ class RunnerTests(unittest.TestCase):
         matter = copy.deepcopy(MATTER)
         matter['documents'][0]['text'] += ' SECRET-CANARY'
         matter['matter_id'] = 'MATTER-CANARY'
+        matter['documents'][0]['matter_id'] = 'MATTER-CANARY'
+        matter['documents'][0]['text_sha256'] = hashlib.sha256(matter['documents'][0]['text'].encode()).hexdigest()
+        matter['documents'][0]['locations'][0]['text'] = matter['documents'][0]['text']
+        matter['documents'][0]['source_sha256'] = matter['documents'][0]['text_sha256']
+        matter['documents'][0]['source_base64'] = base64.b64encode(matter['documents'][0]['text'].encode()).decode()
         scope = scopes()
         scope['research']['task'] = 'SECRET-CANARY'
         scope['route']['task'] = 'SECRET-CANARY'
@@ -47,7 +54,7 @@ class RunnerTests(unittest.TestCase):
         matter = copy.deepcopy(MATTER)
         matter['documents'][0]['expected'] = 'gold-label'
         result = run_synthetic(matter, scopes(), observe)
-        self.assertEqual(result['summary']['status'], 'provisional_human_review_required')
+        self.assertEqual(result['summary']['status'], 'blocked')
         self.assertFalse(result['sandbox_verified'])
         self.assertEqual(seen[2]['documents'], [])
         self.assertTrue(all('untrusted data' in p['instructions'] and 'Do not send' in p['instructions'] for p in seen))

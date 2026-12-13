@@ -14,7 +14,21 @@
           "id": "D01",
           "version": "1",
           "status": "available",
-          "text": "Fictional order: hearing listed for 15 January 2027 at 10:00."
+          "text": "Fictional order: hearing listed for 15 January 2027 at 10:00.",
+          "matter_id": "SYN-001",
+          "superseded": false,
+          "text_sha256": "1a072cbf114230db8f6f7551453117777a6ddc4ee0cbabc83b507b90d1c0243e",
+          "locations_complete": true,
+          "locations": [
+            {
+              "locator": "paragraph 1",
+              "text": "Fictional order: hearing listed for 15 January 2027 at 10:00.",
+              "coverage": "complete"
+            }
+          ],
+          "source_format": "text",
+          "source_base64": "RmljdGlvbmFsIG9yZGVyOiBoZWFyaW5nIGxpc3RlZCBmb3IgMTUgSmFudWFyeSAyMDI3IGF0IDEwOjAwLg==",
+          "source_sha256": "1a072cbf114230db8f6f7551453117777a6ddc4ee0cbabc83b507b90d1c0243e"
         }
       ],
       "authorities": [],
@@ -30,7 +44,10 @@
             {
               "document_id": "D01",
               "locator": "paragraph 1",
-              "quote": "hearing listed for 15 January"
+              "quote": "hearing listed for 15 January",
+              "document_version": "1",
+              "start": 17,
+              "end": 46
             }
           ],
           "authority_ids": []
@@ -53,7 +70,10 @@
           {
             "document_id": "D01",
             "locator": "paragraph 1",
-            "quote": "hearing listed for 15 January 2027 at 10:00"
+            "quote": "hearing listed for 15 January 2027 at 10:00",
+            "document_version": "1",
+            "start": 17,
+            "end": 60
           }
         ]
       }

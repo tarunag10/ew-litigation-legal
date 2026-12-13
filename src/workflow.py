@@ -1,6 +1,7 @@
 """Render a route profile; selecting a profile is not a legal decision."""
 import json
 import sys
+from .evidence_anchor import validate_anchor
 from pathlib import Path
 
 PROFILES = Path(__file__).resolve().parent.parent / "knowledge" / "workflows" / "profiles.json"
@@ -97,7 +98,7 @@ def validate_case_workflow(graph, records, task="full"):
                 continue
             seen = set()
             for anchor in anchors:
-                if not isinstance(anchor, dict) or set(anchor) != {'document_id', 'locator', 'quote'}:
+                if not isinstance(anchor, dict) or not {'document_id', 'locator', 'quote'} <= set(anchor) or set(anchor) - {'document_id', 'locator', 'quote', 'document_version', 'start', 'end'}:
                     errors.append('invalid stage anchor: ' + str(stage_id))
                     continue
                 ident, quote, locator = anchor['document_id'], anchor['quote'], anchor['locator']
@@ -106,10 +107,9 @@ def validate_case_workflow(graph, records, task="full"):
                     continue
                 seen.add(ident)
                 doc = documents[ident]
-                if doc.get('status') != 'available':
-                    blockers.append('incomplete stage evidence: ' + str(stage_id))
-                if not isinstance(quote, str) or not quote.strip() or len(quote) > 500 or not isinstance(locator, str) or not locator.strip() or not isinstance(doc.get('text'), str) or quote not in doc['text']:
-                    errors.append('invalid stage quote or locator: ' + str(stage_id))
+                ae, ab = validate_anchor(anchor, documents, matter.get('matter_id'))
+                errors.extend('stage ' + str(stage_id) + ': ' + x for x in ae)
+                blockers.extend('stage ' + str(stage_id) + ': ' + x for x in ab)
             if set(ids) != seen:
                 errors.append('every stage evidence id requires an anchor: ' + str(stage_id))
         return {'valid': not errors, 'status': 'blocked' if errors or blockers else 'provisional_human_review_required',

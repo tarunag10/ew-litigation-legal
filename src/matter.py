@@ -2,6 +2,7 @@
 import json
 import sys
 from datetime import date
+from .evidence_anchor import validate_anchor
 
 ROUTES = {"part8", "company-restoration", "company-charge", "unknown"}
 STATUSES = {"evidenced", "asserted", "missing", "unverified", "conflicting"}
@@ -102,12 +103,9 @@ def _validate(record):
             if not isinstance(ref, dict) or not isinstance(ref.get("document_id"), str) or ref.get("document_id") not in docs:
                 errors.append("unknown evidence document: " + key)
                 continue
-            doc = docs[ref["document_id"]]
-            quote, locator = ref.get("quote"), ref.get("locator")
-            if not isinstance(locator, str) or not locator.strip() or not isinstance(quote, str) or not quote.strip() or quote not in (doc.get("text") if isinstance(doc.get("text"), str) else ""):
-                errors.append("invalid quote or locator: " + key)
-            if doc.get("status") != "available":
-                blockers.append("finding relies on incomplete document: " + key)
+            anchor_errors, anchor_blockers = validate_anchor(ref, docs, record.get("matter_id"))
+            errors.extend("finding " + key + ": " + x for x in anchor_errors)
+            blockers.extend("finding " + key + ": " + x for x in anchor_blockers)
         for aid in auths:
             if not isinstance(aid, str) or aid not in authorities:
                 errors.append("unknown authority: " + key)

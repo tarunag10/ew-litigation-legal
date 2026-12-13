@@ -3,6 +3,7 @@ import json
 import sys
 from datetime import date
 from .matter import validate as validate_matter
+from .evidence_anchor import validate_anchor
 
 
 def _valid_date(value):
@@ -70,12 +71,17 @@ def validate(graph):
                 if not isinstance(ref, dict) or not _text(ref.get('document_id')) or ref['document_id'] not in documents:
                     errors.append('unknown event document: ' + event_id)
                     continue
-                doc = documents[ref['document_id']]
-                quote = ref.get('quote')
-                if not _text(ref.get('locator')) or not _text(quote) or not isinstance(doc.get('text'), str) or quote not in doc['text']:
-                    errors.append('invalid event quote or locator: ' + event_id)
-                if doc.get('status') != 'available':
-                    blockers.append('event evidence incomplete: ' + event_id)
+                ae, ab = validate_anchor(ref, documents, matter.get('matter_id'), event.get('date'))
+                errors.extend('event ' + event_id + ': ' + x for x in ae)
+                blockers.extend('event ' + event_id + ': ' + x for x in ab)
+        # Similar event kinds with different dates require review even when the
+        # caller failed to create a conflict record; separate hearings are
+        # possible, so do not decide which event is correct.
+        event_list = list(events.values())
+        for index, left in enumerate(event_list):
+            for right in event_list[index + 1:]:
+                if left.get('kind') == right.get('kind') and left.get('date') and right.get('date') and left['date'] != right['date']:
+                    blockers.append('possibly conflicting event dates: ' + left['id'] + ', ' + right['id'])
         conflicts = set()
         for conflict in graph['conflicts']:
             if not isinstance(conflict, dict) or not _text(conflict.get('id')):

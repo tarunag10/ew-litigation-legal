@@ -1,5 +1,6 @@
 """Evidence-linked handoff checks; no execution, authenticity or legal approval."""
 from .matter import validate as validate_matter
+from .evidence_anchor import validate_anchor
 from .team import CHECKS, ROLES
 
 # Process checks may be described without a matter-document quote. The fact of
@@ -64,17 +65,15 @@ def validate(matter, handoffs, scopes):
                 if status == 'pass' and (role, check) in AUTHORITY and not auths:
                     errors.append('authority check lacks source: ' + name)
                 for ref in refs:
-                    if not isinstance(ref, dict) or set(ref) != {'document_id', 'locator', 'quote'} or not isinstance(ref.get('document_id'), str) or ref['document_id'] not in docs:
+                    if not isinstance(ref, dict) or not {'document_id', 'locator', 'quote'} <= set(ref) or set(ref) - {'document_id', 'locator', 'quote', 'document_version', 'start', 'end'} or not isinstance(ref.get('document_id'), str) or ref['document_id'] not in docs:
                         errors.append('unknown evidence: ' + name)
                         continue
                     doc = docs[ref['document_id']]
                     if ref['document_id'] not in scopes.get(role, []):
                         errors.append('evidence outside role scope: ' + name)
-                    if doc.get('status') != 'available':
-                        blockers.append('incomplete evidence: ' + name)
-                    quote, locator, text = ref['quote'], ref['locator'], doc.get('text')
-                    if not isinstance(quote, str) or not quote.strip() or len(quote) > 500 or not isinstance(locator, str) or not locator.strip() or not isinstance(text, str) or quote not in text:
-                        errors.append('invalid evidence anchor: ' + name)
+                    ae, ab = validate_anchor(ref, docs, matter.get('matter_id'))
+                    errors.extend(name + ': ' + x for x in ae)
+                    blockers.extend(name + ': ' + x for x in ab)
                 for aid in auths:
                     if not isinstance(aid, str) or aid not in authorities:
                         errors.append('unknown authority: ' + name)

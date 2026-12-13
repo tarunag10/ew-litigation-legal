@@ -9,7 +9,7 @@ GRAPH = json.loads((Path(__file__).resolve().parents[1] / 'examples/case-graph-s
 def stages():
     records = [{'id':stage['id'], 'status':'deferred', 'trigger':'when reached', 'owner':'reviewer'} for stage in plan('part8')['stages']]
     records[0] = {'id':'intake', 'status':'human_reviewed','basis':'synthetic check','reviewer':'reviewer',
-                  'evidence_ids':['D01'],'anchors':[{'document_id':'D01','locator':'paragraph 1','quote':'hearing listed for 15 January'}]}
+                  'evidence_ids':['D01'],'anchors':[{'document_id':'D01','locator':'paragraph 1','quote':'hearing listed for 15 January','document_version':'1','start':17,'end':46}]}
     return records
 
 class CaseWorkflowTests(unittest.TestCase):
@@ -19,7 +19,7 @@ class CaseWorkflowTests(unittest.TestCase):
         self.assertEqual(validate_case_workflow(GRAPH, records, task='route')['status'], 'blocked')
         records[1] = {'id':'route-assessment', 'status':'human_reviewed', 'basis':'synthetic route assessment',
                       'reviewer':'reviewer', 'evidence_ids':['D01'],
-                      'anchors':[{'document_id':'D01','locator':'paragraph 1','quote':'hearing listed for 15 January'}]}
+                      'anchors':[{'document_id':'D01','locator':'paragraph 1','quote':'hearing listed for 15 January','document_version':'1','start':17,'end':46}]}
         self.assertEqual(validate_case_workflow(GRAPH, records, task='route')['status'], 'provisional_human_review_required')
         self.assertEqual(validate_case_workflow(GRAPH, records, task='service')['status'], 'blocked')
         records[-2].pop('trigger')

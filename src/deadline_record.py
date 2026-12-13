@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import re
 from .matter import validate as validate_matter
+from .evidence_anchor import validate_anchor
 
 EVENT_TYPES = {'issue', 'service_step', 'deemed_service', 'receipt', 'filing', 'response', 'hearing', 'order', 'delivery'}
 EVENT_FIELDS = {'event_type', 'status', 'timestamp', 'time_zone', 'assumptions', 'method', 'reviewer', 'authority_ids', 'evidence', 'conflicts'}
@@ -45,8 +46,8 @@ def event_shape_errors(record):
         else:
             seen = set()
             for ref in refs:
-                if (not isinstance(ref, dict) or set(ref) != {'document_id', 'locator', 'quote'} or
-                        not all(isinstance(ref[k], str) and ref[k].strip() for k in ref)):
+                if (not isinstance(ref, dict) or not {'document_id', 'locator', 'quote'} <= set(ref) or set(ref) - {'document_id', 'locator', 'quote', 'document_version', 'start', 'end'} or
+                        not all(isinstance(ref[k], str) and ref[k].strip() for k in ('document_id', 'locator', 'quote'))):
                     errors.append('invalid event evidence fields')
                     continue
                 key = (ref['document_id'], ref['locator'], ref['quote'])
@@ -102,18 +103,14 @@ def validate(record, matter):
             blockers.append('event evidence missing')
         else:
             for ref in refs:
-                if isinstance(ref, dict) and set(ref) != {'document_id', 'locator', 'quote'}:
-                    errors.append('invalid event evidence fields')
-                    continue
-                if not isinstance(ref, dict) or not isinstance(ref.get('document_id'), str) or ref['document_id'] not in docs:
-                    errors.append('unknown event document')
-                    continue
-                doc = docs[ref['document_id']]
-                quote, locator = ref.get('quote'), ref.get('locator')
-                if not isinstance(quote, str) or not quote.strip() or not isinstance(doc.get('text'), str) or quote not in doc['text'] or not isinstance(locator, str) or not locator.strip():
-                    errors.append('invalid event evidence anchor')
-                if doc.get('status') != 'available':
-                    blockers.append('event document incomplete')
+                event_date = record.get('timestamp', '')[:10] if _valid_timestamp(record.get('timestamp')) else None
+                ae, ab = validate_anchor(ref, docs, matter.get('matter_id'), event_date)
+                errors.extend('event evidence: ' + x for x in ae)
+                blockers.extend('event evidence: ' + x for x in ab)
+            if _valid_timestamp(record.get('timestamp')):
+                stated_time = record['timestamp'][11:16]
+                if not any(isinstance(ref, dict) and isinstance(ref.get('quote'), str) and re.search(r'(?<![0-9])' + re.escape(stated_time) + r'(?![0-9])', ref['quote']) for ref in refs):
+                    blockers.append('event time not evidenced in quotation')
         ids = record.get('authority_ids')
         available = {a['id']: a for a in matter.get('authorities', []) if isinstance(a, dict) and isinstance(a.get('id'), str)}
         if not isinstance(ids, list) or not ids:

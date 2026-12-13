@@ -33,7 +33,7 @@ def provisional_service_date(step_date, *, calendar_version, checked_on, conflic
         raise ValueError('conflicting order dates or exceptional closures require review')
     result = claim_form_deemed_service(step_date, calendar.HOLIDAYS, calendar.START, calendar.END)
     return {'provisional_date': result.isoformat(), 'rule': 'CPR 6.14',
-            'status': 'human_review_required', 'calendar': {'version': calendar.VERSION,
+            'status': 'blocked', 'anchor_structurally_verified': False, 'calendar': {'version': calendar.VERSION,
             'source': calendar.SOURCE, 'territory': 'England and Wales',
             'checked_on': calendar.CHECKED_ON.isoformat(), 'coverage_start': calendar.START.isoformat(),
             'coverage_end': calendar.END.isoformat()},
@@ -56,4 +56,25 @@ def main():
         parser.error(str(e))
     print(json.dumps(result))
 
-if __name__ == '__main__': main()
+def evidence_gated_service_date(event, matter, *, calendar_version, checked_on, conflicts=(), exceptional_closures=()):
+    """Calculate only after the event validator has no errors or blockers.
+
+    This does not establish legal relevance, service validity, or approval. The
+    legacy arithmetic interfaces remain explicitly ungated and experimental.
+    """
+    from .deadline_record import validate
+    result = validate(event, matter)
+    if not isinstance(event, dict) or event.get('event_type') != 'service_step':
+        raise ValueError('service calculation requires a service step event')
+    if not result['valid'] or result['status'] == 'blocked':
+        raise ValueError('event evidence or other prerequisites require review')
+    step = date.fromisoformat(event['timestamp'][:10])
+    output = provisional_service_date(step, calendar_version=calendar_version, checked_on=checked_on,
+                                      conflicts=conflicts, exceptional_closures=exceptional_closures)
+    output['status'] = 'human_review_required'
+    output['anchor_structurally_verified'] = True
+    return output
+
+
+if __name__ == '__main__':
+    main()
