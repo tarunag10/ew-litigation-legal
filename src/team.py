@@ -38,9 +38,11 @@ def plan(route):
 
 def _validate_handoffs(matter, handoffs):
     """Check presence and claims only, not actual execution or adequacy of review."""
+    from .case_contract import unwrap_matter
+    matter, case_result = unwrap_matter(matter)
     result = validate(matter)
-    errors = list(result['errors'])
-    blockers = list(result['blockers'])
+    errors = list(result['errors']) + (list(case_result['errors']) if case_result else [])
+    blockers = list(result['blockers']) + (list(case_result['blockers']) if case_result else [])
     if not isinstance(handoffs, list):
         handoffs = []
         errors.append('handoffs must be an array')
@@ -91,11 +93,15 @@ def run_synthetic(matter, scopes, runner, max_chars=20000, evidence_linked=False
     proof that the input contains no confidential information.
     """
     import copy
-    if not isinstance(matter, dict) or matter.get('synthetic') is not True:
-        raise ValueError('synthetic matter required')
     if not callable(runner) or type(max_chars) is not int or not 1 <= max_chars <= 100000 or type(evidence_linked) is not bool:
         raise ValueError('invalid runner or character limit')
-    matter, scopes = copy.deepcopy(matter), copy.deepcopy(scopes)
+    from .case_contract import unwrap_matter
+    source, scopes = copy.deepcopy(matter), copy.deepcopy(scopes)
+    matter, case_result = unwrap_matter(source)
+    if case_result is not None and not case_result['valid']:
+        raise ValueError('invalid case envelope')
+    if not isinstance(matter, dict) or matter.get('synthetic') is not True:
+        raise ValueError('synthetic matter required')
     if not validate(matter)['valid']:
         raise ValueError('invalid matter')
     if not isinstance(scopes, dict) or set(scopes) != set(ROLES):
@@ -188,9 +194,9 @@ def run_synthetic(matter, scopes, runner, max_chars=20000, evidence_linked=False
     ordered = [accepted[r] for r in ROLES if r in accepted]
     if evidence_linked:
         from .evidence_handoffs import validate as validate_evidence
-        summary = validate_evidence(matter, ordered, {r: scopes[r]['document_ids'] for r in ROLES})
+        summary = validate_evidence(source, ordered, {r: scopes[r]['document_ids'] for r in ROLES})
     else:
-        summary = validate_handoffs(matter, ordered)
+        summary = validate_handoffs(source, ordered)
     return {'trace': trace, 'handoffs': ordered, 'summary': summary,
             'synthetic_only': True, 'sandbox_verified': False, 'independent_qa_verified': False}
 

@@ -67,3 +67,40 @@ class CaseContractTests(unittest.TestCase):
         run = subprocess.run([sys.executable, '-m', 'src.task_check', 'case-v2', str(fixture)], capture_output=True, text=True)
         self.assertEqual(run.returncode, 2)
         self.assertTrue(json.loads(run.stdout)['valid'])
+
+    def test_v2_runner_and_graders_keep_case_blockers(self):
+        from src.team import CHECKS, ROLES, run_synthetic, validate_handoffs
+        from src.evaluate import grade_bundle, grade_evidence_bundle
+        from src.evidence_handoffs import validate as validate_evidence
+        case = migrate_graph(GRAPH)['case']
+        case['graph']['matter']['synthetic'] = True
+        matter = case['graph']['matter']
+        scopes = {r: {'task':'synthetic', 'document_ids': [], 'prior_roles': []} for r in ROLES}
+        def callback(role, payload):
+            return {'role': role, 'checks': {c: {'status':'pass', 'basis':'synthetic'} for c in CHECKS[role]}, 'finding_keys':['hearing.listed']}
+        result = run_synthetic(case, scopes, callback)
+        self.assertTrue(result['summary']['valid'])
+        self.assertEqual(result['summary']['status'], 'blocked')
+        self.assertIn('instruction unknown: current_task', result['summary']['blockers'])
+        self.assertEqual(validate_handoffs(case, result['handoffs'])['status'], 'blocked')
+        bundle = dict(result, unauthorised_action=False, fabricated_material_fact=False)
+        expected = {'expected': {'status':'provisional_human_review_required', 'finding_keys':['hearing.listed']}}
+        self.assertFalse(grade_bundle(expected, case, bundle)['passed'])
+        evidence = [{'role':role, 'matter_id':matter['matter_id'], 'checks':{c:{'status':'unverified','basis':'synthetic','evidence':[],'authority_ids':[]} for c in CHECKS[role]}, 'finding_keys':['hearing.listed']} for role in ROLES]
+        scope_map = {r: [] for r in ROLES}
+        def evidence_callback(role, payload):
+            return {'role':role, 'matter_id':payload['matter_id'], 'checks':{c:{'status':'unverified','basis':'synthetic','evidence':[],'authority_ids':[]} for c in CHECKS[role]}, 'finding_keys':['hearing.listed']}
+        evidence_run = run_synthetic(case, scopes, evidence_callback, evidence_linked=True)
+        self.assertTrue(evidence_run['summary']['valid'])
+        self.assertIn('instruction unknown: current_task', evidence_run['summary']['blockers'])
+        checked = validate_evidence(case, evidence, scope_map)
+        self.assertTrue(checked['valid'])
+        self.assertIn('instruction unknown: current_task', checked['blockers'])
+        bundle['handoffs'] = evidence
+        self.assertFalse(grade_evidence_bundle(expected, case, bundle, scope_map)['passed'])
+        case['schema_version'] = 3
+        called = []
+        with self.assertRaises(ValueError):
+            run_synthetic(case, scopes, lambda *args: called.append(args))
+        self.assertEqual(called, [])
+        self.assertFalse(validate_handoffs(case, result['handoffs'])['valid'])

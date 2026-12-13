@@ -13,9 +13,14 @@ AUTHORITY = {('research', 'authority'), ('research', 'currency')}
 def validate(matter, handoffs, scopes):
     errors, blockers = [], []
     try:
+        from .case_contract import unwrap_matter
+        matter, case_result = unwrap_matter(matter)
         base = validate_matter(matter)
         errors.extend(base['errors'])
         blockers.extend(base['blockers'])
+        if case_result is not None:
+            errors.extend(case_result['errors'])
+            blockers.extend(case_result['blockers'])
         if not isinstance(matter, dict) or not isinstance(handoffs, list) or not isinstance(scopes, dict) or set(scopes) != set(ROLES):
             raise ValueError('invalid inputs')
         docs = {d['id']: d for d in matter['documents']}

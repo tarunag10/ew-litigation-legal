@@ -92,3 +92,16 @@ def _result(errors, blockers):
     return {'valid': not errors, 'status': 'blocked' if errors or blockers else 'provisional_human_review_required',
             'errors': sorted(set(errors)), 'blockers': sorted(set(blockers)), 'human_review_required': True,
             'deadline_calculated': False}
+
+
+def unwrap_matter(record):
+    """Return a legacy matter or the matter within a validated v2 envelope.
+
+    The caller must retain the returned validation result when composing checks.
+    """
+    if not isinstance(record, dict) or ('schema_version' not in record and 'graph' not in record):
+        return record, None
+    result = validate(record)
+    graph = record.get('graph')
+    matter = graph.get('matter') if isinstance(graph, dict) else None
+    return matter, result
