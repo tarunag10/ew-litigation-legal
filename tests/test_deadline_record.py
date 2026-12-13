@@ -11,6 +11,12 @@ EVENT = {'event_type':'hearing','status':'reviewed','timestamp':'2027-01-15T10:0
          'evidence':[{'document_id':'D01','locator':'paragraph 1','quote':'hearing listed for 15 January'}], 'conflicts':[]}
 
 class DeadlineRecordTests(unittest.TestCase):
+    def test_unknown_event_and_evidence_fields_are_invalid(self):
+        self.assertFalse(validate(dict(EVENT, unexpected='x'), MATTER)['valid'])
+        record = copy.deepcopy(EVENT)
+        record['evidence'][0]['unexpected'] = 'x'
+        self.assertFalse(validate(record, MATTER)['valid'])
+
     def test_provisional_example_remains_blocked(self):
         example = json.loads((Path(__file__).resolve().parents[1] / 'examples/event-synthetic.json').read_text())
         result = validate(example, MATTER)

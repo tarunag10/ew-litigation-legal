@@ -126,8 +126,8 @@ if __name__ == '__main__':
     if len(sys.argv) != 2:
         raise SystemExit('usage: python -m src.case_graph /approved/private/graph.json')
     try:
-        with open(sys.argv[1], encoding='utf-8') as f:
-            result = validate(json.load(f))
+        from .json_input import load_file
+        result = validate(load_file(sys.argv[1]))
         print(json.dumps(result, indent=2))
         raise SystemExit(0 if result['valid'] else 1)
     except (OSError, ValueError) as exc:

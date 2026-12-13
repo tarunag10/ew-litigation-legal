@@ -3,6 +3,7 @@ from datetime import datetime
 from .matter import validate as validate_matter
 
 EVENT_TYPES = {'issue', 'service_step', 'deemed_service', 'receipt', 'filing', 'response', 'hearing', 'order', 'delivery'}
+EVENT_FIELDS = {'event_type', 'status', 'timestamp', 'time_zone', 'assumptions', 'method', 'reviewer', 'authority_ids', 'evidence', 'conflicts'}
 
 
 def validate(record, matter):
@@ -13,6 +14,8 @@ def validate(record, matter):
         blockers.extend(parent['blockers'])
         if not isinstance(record, dict) or not isinstance(matter, dict):
             raise ValueError
+        if set(record) - EVENT_FIELDS:
+            errors.append('unknown event fields')
         if record.get('event_type') not in EVENT_TYPES:
             errors.append('invalid event type')
         if record.get('status') not in {'unknown', 'provisional', 'disputed', 'reviewed'}:
@@ -38,6 +41,9 @@ def validate(record, matter):
             blockers.append('event evidence missing')
         else:
             for ref in refs:
+                if isinstance(ref, dict) and set(ref) != {'document_id', 'locator', 'quote'}:
+                    errors.append('invalid event evidence fields')
+                    continue
                 if not isinstance(ref, dict) or not isinstance(ref.get('document_id'), str) or ref['document_id'] not in docs:
                     errors.append('unknown event document')
                     continue

@@ -125,8 +125,8 @@ def main():
     if len(sys.argv) != 2:
         raise SystemExit("usage: python -m src.matter /approved/private/matter.json")
     try:
-        with open(sys.argv[1], encoding="utf-8") as f:
-            result = validate(json.load(f))
+        from .json_input import load_file
+        result = validate(load_file(sys.argv[1]))
     except (OSError, ValueError) as exc:
         raise SystemExit("Unable to read JSON: " + str(exc))
     print(json.dumps(result, indent=2))
