@@ -1,6 +1,7 @@
 """Offline role planner and handoff validation; no models, tools or access isolation."""
 import json
 import sys
+from .evidence_anchor import validate_anchor
 from .matter import validate
 from .workflow import plan as route_plan
 
@@ -43,6 +44,7 @@ def _validate_handoffs(matter, handoffs):
     result = validate(matter)
     errors = list(result['errors']) + (list(case_result['errors']) if case_result else [])
     blockers = list(result['blockers']) + (list(case_result['blockers']) if case_result else [])
+    blockers.append('legacy handoffs lack check-specific evidence anchors')
     if not isinstance(handoffs, list):
         handoffs = []
         errors.append('handoffs must be an array')
@@ -132,7 +134,7 @@ def run_synthetic(matter, scopes, runner, max_chars=20000, evidence_linked=False
         projected = [{'role': p, 'checks': {check: accepted[p]['checks'][check]['status']
                                            for check in CHECKS[p]}}
                      for p in prior_roles if p in accepted]
-        payload = {'role': role, 'instructions': COMMON + ' ' + BRIEFS[role], 'task': BRIEFS[role], 'documents': [{k: copy.deepcopy(documents[d][k]) for k in ('id', 'version', 'status', 'text')} for d in doc_ids],
+        payload = {'role': role, 'instructions': COMMON + ' ' + BRIEFS[role], 'task': BRIEFS[role], 'documents': [{k: copy.deepcopy(documents[d][k]) for k in ('id', 'version', 'status', 'text', 'matter_id', 'superseded', 'text_sha256', 'locations_complete', 'locations', 'source_base64', 'source_sha256', 'source_format') if k in documents[d]} for d in doc_ids],
                    'prior_handoffs': projected,
                    'prior_failure_ids': [p for p in prior_roles if p not in accepted], 'checks': list(CHECKS[role])}
         if evidence_linked:
@@ -170,7 +172,11 @@ def run_synthetic(matter, scopes, runner, max_chars=20000, evidence_linked=False
                         placeholders.append({'role': candidate_role, 'matter_id': matter['matter_id'], 'finding_keys': [],
                             'checks': {c: {'status': 'unverified', 'basis': 'not executed', 'evidence': [], 'authority_ids': []} for c in CHECKS[candidate_role]}})
                 scope_map = {r: scopes[r]['document_ids'] for r in ROLES}
-                if not validate_evidence(matter, placeholders, scope_map)['valid']:
+                if not validate_evidence(matter, placeholders, scope_map)['valid'] or any(
+                    validate_anchor(ref, documents, matter['matter_id']) != ([], [])
+                    for check in response.get('checks', {}).values() if isinstance(check, dict)
+                    for ref in check.get('evidence', []) if isinstance(check.get('evidence'), list)
+                ):
                     trace.append({'role': role, 'status': 'invalid_handoff'})
                     continue
                 accepted[role] = copy.deepcopy(response)

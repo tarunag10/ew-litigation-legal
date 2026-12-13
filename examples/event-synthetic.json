@@ -11,7 +11,10 @@
     {
       "document_id": "D01",
       "locator": "paragraph 1",
-      "quote": "hearing listed for 15 January 2027 at 10:00"
+      "quote": "hearing listed for 15 January 2027 at 10:00",
+      "document_version": "1",
+      "start": 17,
+      "end": 60
     }
   ],
   "authority_ids": [],

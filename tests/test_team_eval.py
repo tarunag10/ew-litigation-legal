@@ -13,7 +13,7 @@ def handoffs():
 class TeamEvalTests(unittest.TestCase):
     def test_valid_trace_does_not_prove_independence(self):
         result = validate_handoffs(MATTER, handoffs())
-        self.assertEqual(result['status'], 'provisional_human_review_required')
+        self.assertEqual(result['status'], 'blocked')
         self.assertFalse(result['independent_qa_verified'])
         self.assertFalse(result['actual_execution_verified'])
 

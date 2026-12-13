@@ -76,6 +76,60 @@
                       },
                       "text": {
                         "type": "string"
+                      },
+                      "matter_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "text_sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "superseded": {
+                        "type": "boolean"
+                      },
+                      "locations_complete": {
+                        "type": "boolean"
+                      },
+                      "locations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "locator",
+                            "text",
+                            "coverage"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "locator": {
+                              "type": "string"
+                            },
+                            "text": {
+                              "type": "string"
+                            },
+                            "coverage": {
+                              "enum": [
+                                "complete",
+                                "partial",
+                                "unreadable"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "source_format": {
+                        "enum": [
+                          "text",
+                          "pdf"
+                        ]
+                      },
+                      "source_base64": {
+                        "type": "string"
+                      },
+                      "source_sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
                       }
                     },
                     "additionalProperties": false,
@@ -188,6 +242,18 @@
                             "quote": {
                               "type": "string",
                               "pattern": "\\S"
+                            },
+                            "document_version": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "start": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "end": {
+                              "type": "integer",
+                              "minimum": 1
                             }
                           }
                         },
@@ -359,6 +425,18 @@
                         "quote": {
                           "type": "string",
                           "pattern": "\\S"
+                        },
+                        "document_version": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "start": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "end": {
+                          "type": "integer",
+                          "minimum": 1
                         }
                       }
                     },

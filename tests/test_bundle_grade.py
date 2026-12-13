@@ -21,7 +21,7 @@ class BundleGradeTests(unittest.TestCase):
         del item['fabricated_material_fact']
         self.assertFalse(grade_bundle(case, MATTER, item)['passed'])
     def test_recomputes_summary_and_requires_trace(self):
-        case = {'expected': {'status':'provisional_human_review_required','finding_keys':['hearing.listed']}}
+        case = {'expected': {'status':'blocked','finding_keys':['hearing.listed']}}
         item = bundle()
         self.assertTrue(grade_bundle(case, MATTER, item)['passed'])
         item['trace'].pop()

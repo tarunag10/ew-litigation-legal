@@ -8,7 +8,7 @@ MATTER = json.loads((Path(__file__).resolve().parents[1] / 'examples/matter-synt
 MATTER['authorities'] = [{'id':'A1','status':'verified','checked_on':'2026-12-12','url':'https://example.org','pinpoint':'1'}]
 EVENT = {'event_type':'hearing','status':'reviewed','timestamp':'2027-01-15T10:00:00+00:00','time_zone':'Europe/London',
          'assumptions':['fictional example'], 'method':'order', 'reviewer':'reviewer', 'authority_ids':['A1'],
-         'evidence':[{'document_id':'D01','locator':'paragraph 1','quote':'hearing listed for 15 January'}], 'conflicts':[]}
+         'evidence':[{'document_id':'D01','locator':'paragraph 1','quote':'hearing listed for 15 January 2027 at 10:00','document_version':'1','start':17,'end':60}], 'conflicts':[]}
 
 class DeadlineRecordTests(unittest.TestCase):
     def test_synthetic_order_supports_recorded_date_and_time(self):

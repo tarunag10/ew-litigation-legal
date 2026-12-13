@@ -7,7 +7,7 @@ from src.evidence_handoffs import AUTHORITY, CHECKS, PROCESS, ROLES, validate
 MATTER = json.loads((Path(__file__).resolve().parents[1] / 'examples/matter-synthetic.json').read_text())
 MATTER['authorities'] = [{'id':'A1','status':'verified','checked_on':'2026-12-12','url':'https://example.org','pinpoint':'1'}]
 SCOPES = {role: [] if role == 'research' else ['D01'] for role in ROLES}
-REF = {'document_id':'D01','locator':'paragraph 1','quote':'hearing listed for 15 January'}
+REF = {'document_id':'D01','locator':'paragraph 1','quote':'hearing listed for 15 January','document_version':'1','start':17,'end':46}
 
 def handoffs():
     result = []
@@ -60,6 +60,7 @@ class EvidenceRunnerTests(unittest.TestCase):
         matter = copy.deepcopy(MATTER)
         matter['synthetic'] = True
         matter['matter_id'] = 'MATTER-CANARY'
+        matter['documents'][0]['matter_id'] = 'MATTER-CANARY'
         matter['authorities'][0]['id'] = 'AUTHORITY-CANARY'
         scopes = {role: {'task':'TASK-CANARY','document_ids':SCOPES[role], 'prior_roles': []} for role in ROLES}
         scopes['route'].update(document_ids=[], prior_roles=['evidence'])
@@ -92,6 +93,28 @@ class EvidenceRunnerTests(unittest.TestCase):
         result = run_synthetic(matter, scopes, callback, evidence_linked=True)
         self.assertEqual(result['summary']['status'], 'provisional_human_review_required')
         self.assertFalse(result['independent_qa_verified'])
+
+    def test_unresolved_location_is_not_forwarded(self):
+        from src.team import run_synthetic
+        matter = copy.deepcopy(MATTER)
+        matter['synthetic'] = True
+        scopes = {role: {'task':'synthetic task','document_ids':SCOPES[role], 'prior_roles': []} for role in ROLES}
+        scopes['route']['prior_roles'] = ['evidence']
+        observed = {}
+        def callback(role, payload):
+            observed[role] = payload
+            response = next(h for h in handoffs() if h['role'] == role)
+            if role == 'research':
+                response['matter_id'] = payload['matter_id']
+                for check in response['checks'].values():
+                    check['authority_ids'] = ['SOURCE-1' for _ in check['authority_ids']]
+            if role == 'evidence':
+                response['checks']['coverage']['evidence'][0].pop('start')
+            return response
+        result = run_synthetic(matter, scopes, callback, evidence_linked=True)
+        self.assertEqual(result['trace'][1]['status'], 'invalid_handoff')
+        self.assertEqual(observed['route']['prior_failure_ids'], ['evidence'])
+        self.assertEqual(observed['route']['prior_handoffs'], [])
 
     def test_runner_checks_anchors_before_forwarding(self):
         from src.team import run_synthetic
