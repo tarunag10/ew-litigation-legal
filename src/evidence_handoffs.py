@@ -37,7 +37,7 @@ def validate(matter, handoffs, scopes):
             if set(handoff) != {'role', 'matter_id', 'checks', 'finding_keys'} or handoff.get('matter_id') != matter.get('matter_id'):
                 errors.append('handoff identity or fields invalid: ' + role)
             keys = handoff.get('finding_keys')
-            if not isinstance(keys, list) or not all(isinstance(k, str) and k in known_findings for k in keys):
+            if not isinstance(keys, list) or not all(isinstance(k, str) and k in known_findings for k in keys) or len(keys) != len(set(keys)):
                 errors.append('unknown finding keys: ' + role)
             checks = handoff.get('checks')
             if not isinstance(checks, dict) or set(checks) != set(CHECKS[role]):

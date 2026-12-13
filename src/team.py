@@ -50,6 +50,8 @@ def _validate_handoffs(matter, handoffs):
             errors.append('invalid role handoff')
             continue
         role = item['role']
+        if set(item) != {'role', 'checks', 'finding_keys'}:
+            errors.append('invalid handoff fields: ' + role)
         seen.append(role)
         checks = item.get('checks')
         if not isinstance(checks, dict) or set(checks) != set(CHECKS[role]):
@@ -66,7 +68,7 @@ def _validate_handoffs(matter, handoffs):
                 blockers.append('unresolved check: ' + role + '.' + check)
         ids = item.get('finding_keys')
         available = {f.get('key') for f in matter.get('findings', []) if isinstance(f, dict)} if isinstance(matter, dict) else set()
-        if not isinstance(ids, list) or any(not isinstance(x, str) or x not in available for x in ids):
+        if not isinstance(ids, list) or any(not isinstance(x, str) or x not in available for x in ids) or len(ids) != len(set(ids)):
             errors.append('unknown finding keys: ' + role)
     if seen != list(ROLES):
         errors.append('role order or coverage incomplete')
@@ -175,7 +177,7 @@ def run_synthetic(matter, scopes, runner, max_chars=20000, evidence_linked=False
             valid_checks = isinstance(checks, dict) and set(checks) == set(CHECKS[role]) and all(
                 isinstance(v, dict) and set(v) == {'status', 'basis'} and v['status'] in {'pass', 'fail', 'unverified'}
                 and isinstance(v['basis'], str) and bool(v['basis'].strip()) for v in checks.values())
-            if not valid_checks or not isinstance(keys, list) or not all(isinstance(k, str) and k in finding_keys for k in keys):
+            if not valid_checks or not isinstance(keys, list) or not all(isinstance(k, str) and k in finding_keys for k in keys) or len(keys) != len(set(keys)):
                 trace.append({'role': role, 'status': 'invalid_handoff'})
                 continue
             accepted[role] = copy.deepcopy(response)

@@ -73,6 +73,21 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(result['trace'][1]['status'], 'runner_error')
         self.assertNotIn('sensitive detail', json.dumps(result))
 
+    def test_duplicate_findings_are_rejected_before_forwarding(self):
+        scope = scopes()
+        scope['route']['prior_roles'] = ['evidence']
+        seen = {}
+        def duplicate(role, payload):
+            seen[role] = payload
+            response = runner(role, payload)
+            if role == 'evidence':
+                response['finding_keys'].append('hearing.listed')
+            return response
+        result = run_synthetic(MATTER, scope, duplicate)
+        self.assertEqual(result['trace'][1]['status'], 'invalid_handoff')
+        self.assertEqual(seen['route']['prior_handoffs'], [])
+        self.assertEqual(seen['route']['prior_failure_ids'], ['evidence'])
+
     def test_limits_and_scope_order(self):
         result = run_synthetic(MATTER, scopes(), runner, max_chars=1)
         self.assertEqual(result['summary']['status'], 'blocked')

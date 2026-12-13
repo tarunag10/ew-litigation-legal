@@ -43,6 +43,11 @@ class EvidenceHandoffTests(unittest.TestCase):
         data = handoffs()
         data[-1]['checks']['human_gate']['status'] = 'fail'
         self.assertEqual(validate(MATTER, data, SCOPES)['status'], 'blocked')
+    def test_duplicate_findings_are_rejected(self):
+        data = handoffs()
+        data[0]['finding_keys'].append('hearing.listed')
+        self.assertFalse(validate(MATTER, data, SCOPES)['valid'])
+
     def test_missing_role_and_wrong_matter_block(self):
         data = handoffs()
         self.assertFalse(validate(MATTER, data[:-1], SCOPES)['valid'])

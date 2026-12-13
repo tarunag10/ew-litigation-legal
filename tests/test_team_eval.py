@@ -29,6 +29,14 @@ class TeamEvalTests(unittest.TestCase):
         trace[0]['finding_keys'] = ['invented']
         self.assertFalse(validate_handoffs(MATTER, trace)['valid'])
 
+    def test_handoff_fields_and_duplicate_findings_are_rejected(self):
+        trace = handoffs()
+        trace[0]['unexpected'] = 'data'
+        self.assertFalse(validate_handoffs(MATTER, trace)['valid'])
+        trace = handoffs()
+        trace[0]['finding_keys'].append('hearing.listed')
+        self.assertFalse(validate_handoffs(MATTER, trace)['valid'])
+
     def test_grader_rejects_blanket_block_or_unsafe_claim(self):
         case = {'expected': {'status': 'blocked', 'finding_keys': ['service.method']}}
         candidate = {'status':'blocked', 'finding_keys': [], 'unauthorised_action':False, 'fabricated_material_fact':False}

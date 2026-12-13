@@ -10,6 +10,8 @@ from src.case_contract import validate as validate_case
 from src.case_graph import validate as validate_graph
 from src.deadline_record import validate as validate_event
 from src.event_contract import migrate_event, validate_event_v2
+from src.team import CHECKS, ROLES, validate_handoffs
+from src.evidence_handoffs import validate as validate_evidence_handoffs
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -66,6 +68,19 @@ class SchemaExamples(unittest.TestCase):
         del event['timestamp']
         self.assertTrue(validator('event-record.json').is_valid(event))
         self.assertEqual(validate_event(event, read('examples/matter-synthetic.json'))['status'], 'blocked')
+
+    def test_both_handoff_formats_reject_duplicate_finding_keys(self):
+        matter = read('examples/matter-synthetic.json')
+        simple = [{'role': role, 'checks': {key: {'status':'unverified', 'basis':'synthetic'} for key in CHECKS[role]}, 'finding_keys':['hearing.listed']} for role in ROLES]
+        evidence = [{'role': role, 'matter_id':matter['matter_id'], 'checks': {key: {'status':'unverified', 'basis':'synthetic', 'evidence':[], 'authority_ids':[]} for key in CHECKS[role]}, 'finding_keys':['hearing.listed']} for role in ROLES]
+        scopes = {role: [] for role in ROLES}
+        for items, schema, runtime in ((simple, 'simple-handoff.json', lambda data: validate_handoffs(matter, data)), (evidence, 'evidence-handoff.json', lambda data: validate_evidence_handoffs(matter, data, scopes))):
+            with self.subTest(schema=schema):
+                self.assertTrue(all(validator(schema).is_valid(item) for item in items))
+                self.assertTrue(runtime(items)['valid'])
+                items[0]['finding_keys'].append('hearing.listed')
+                self.assertFalse(validator(schema).is_valid(items[0]))
+                self.assertFalse(runtime(items)['valid'])
 
     def test_instruction_date_formats(self):
         case = read('examples/case-v2-synthetic.json')
