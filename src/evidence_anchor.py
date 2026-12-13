@@ -2,7 +2,7 @@
 
 Offsets are zero-based Python Unicode code-point indices, end exclusive, in the
 exact location text. No Unicode, case or whitespace normalization is performed.
-Locations and source hashes are supplied by the caller, not independently parsed.
+Source bytes are caller-supplied; page text is independently extracted from those bytes.
 """
 import base64
 import binascii
@@ -10,6 +10,7 @@ import hashlib
 import io
 import re
 from datetime import date
+from .pdf_visual_review import review_blockers
 
 _LOC = re.compile(r'^(page|paragraph) ([1-9][0-9]*)$')
 
@@ -100,7 +101,7 @@ def validate_anchor(ref, documents, matter_id, evidenced_date=None):
     elif source_location is None:
         errors.append('specified location does not exist in source')
     if doc.get('source_format') == 'pdf':
-        blockers.append('PDF visual coverage and extraction require human review')
+        blockers.extend(review_blockers(doc, ref))
     match = _LOC.fullmatch(locator)
     locations = doc.get('locations')
     if not match:

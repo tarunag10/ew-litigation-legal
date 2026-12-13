@@ -130,6 +130,82 @@
                       "source_sha256": {
                         "type": "string",
                         "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "visual_reviews": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "matter_id",
+                            "document_id",
+                            "document_version",
+                            "source_sha256",
+                            "page",
+                            "quote",
+                            "start",
+                            "end",
+                            "reviewer",
+                            "reviewed_on",
+                            "outcome",
+                            "full_page_inspected",
+                            "extraction_complete",
+                            "uncertainty",
+                            "image_sha256"
+                          ],
+                          "properties": {
+                            "matter_id": {
+                              "type": "string"
+                            },
+                            "document_id": {
+                              "type": "string"
+                            },
+                            "document_version": {
+                              "type": "string"
+                            },
+                            "source_sha256": {
+                              "type": "string"
+                            },
+                            "page": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "quote": {
+                              "type": "string"
+                            },
+                            "start": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "end": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "reviewer": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "reviewed_on": {
+                              "type": "string",
+                              "format": "date"
+                            },
+                            "outcome": {
+                              "type": "string"
+                            },
+                            "full_page_inspected": {
+                              "type": "boolean"
+                            },
+                            "extraction_complete": {
+                              "type": "boolean"
+                            },
+                            "uncertainty": {
+                              "type": "string"
+                            },
+                            "image_sha256": {
+                              "type": "string"
+                            }
+                          }
+                        }
                       }
                     },
                     "additionalProperties": false,
@@ -266,6 +342,14 @@
                           "pattern": "\\S"
                         },
                         "uniqueItems": true
+                      },
+                      "claim_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "claim_value": {
+                        "type": "string",
+                        "minLength": 1
                       }
                     },
                     "additionalProperties": false,
@@ -441,6 +525,10 @@
                       }
                     },
                     "uniqueItems": true
+                  },
+                  "claim_id": {
+                    "type": "string",
+                    "minLength": 1
                   }
                 },
                 "additionalProperties": false,

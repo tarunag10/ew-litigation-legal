@@ -1,0 +1,3 @@
+# Optional PDF review support, pinned for deterministic page-render hashes in CI.
+pypdf==6.21.4
+PyMuPDF==1.26.6

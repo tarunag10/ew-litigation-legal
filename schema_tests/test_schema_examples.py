@@ -142,6 +142,16 @@ class SchemaExamples(unittest.TestCase):
         self.assertEqual([result['status'] for result in results], ['provisional_human_review_required', 'blocked', 'blocked'])
         self.assertEqual([result['valid'] for result in results], [True, True, False])
 
+    def test_claim_identifiers_match_runtime_and_schema(self):
+        case = read('examples/case-v2-synthetic.json')
+        case['graph']['events'][0]['claim_id'] = 'hearing-1-date'
+        case['graph']['matter']['findings'][0].update(claim_id='hearing-1-date', claim_value='2027-01-15')
+        result = validator('case-v2.json')
+        self.assertTrue(result.is_valid(case), list(result.iter_errors(case)))
+        self.assertTrue(validate_case(case)['valid'])
+        case['graph']['matter']['findings'][0]['claim_value'] = '2027-01-16'
+        self.assertTrue(any('conflicting supplied claim' in b for b in validate_case(case)['blockers']))
+
     def test_case_report_schema_preserves_blocked_result(self):
         result = report(read('examples/case-v2-synthetic.json'))
         self.assertTrue(validator('case-report-v2.json').is_valid(result))

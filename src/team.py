@@ -134,7 +134,7 @@ def run_synthetic(matter, scopes, runner, max_chars=20000, evidence_linked=False
         projected = [{'role': p, 'checks': {check: accepted[p]['checks'][check]['status']
                                            for check in CHECKS[p]}}
                      for p in prior_roles if p in accepted]
-        payload = {'role': role, 'instructions': COMMON + ' ' + BRIEFS[role], 'task': BRIEFS[role], 'documents': [{k: copy.deepcopy(documents[d][k]) for k in ('id', 'version', 'status', 'text', 'matter_id', 'superseded', 'text_sha256', 'locations_complete', 'locations', 'source_base64', 'source_sha256', 'source_format') if k in documents[d]} for d in doc_ids],
+        payload = {'role': role, 'instructions': COMMON + ' ' + BRIEFS[role], 'task': BRIEFS[role], 'documents': [{k: copy.deepcopy(documents[d][k]) for k in ('id', 'version', 'status', 'text', 'matter_id', 'superseded', 'text_sha256', 'locations_complete', 'locations', 'source_base64', 'source_sha256', 'source_format', 'visual_reviews') if k in documents[d]} for d in doc_ids],
                    'prior_handoffs': projected,
                    'prior_failure_ids': [p for p in prior_roles if p not in accepted], 'checks': list(CHECKS[role])}
         if evidence_linked:

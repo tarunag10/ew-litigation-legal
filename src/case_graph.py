@@ -4,6 +4,7 @@ import sys
 from datetime import date
 from .matter import validate as validate_matter
 from .evidence_anchor import validate_anchor
+from .conflicts import compare_claims, finding_claims, event_claims
 
 
 def _valid_date(value):
@@ -77,10 +78,13 @@ def validate(graph):
         # Similar event kinds with different dates require review even when the
         # caller failed to create a conflict record; separate hearings are
         # possible, so do not decide which event is correct.
+        claim_errors, claim_blockers = compare_claims(finding_claims(matter) + event_claims(graph['events']))
+        errors.extend(claim_errors)
+        blockers.extend(claim_blockers)
         event_list = list(events.values())
         for index, left in enumerate(event_list):
             for right in event_list[index + 1:]:
-                if left.get('kind') == right.get('kind') and left.get('date') and right.get('date') and left['date'] != right['date']:
+                if not (left.get('claim_id') and right.get('claim_id') and left['claim_id'] != right['claim_id']) and left.get('kind') == right.get('kind') and left.get('date') and right.get('date') and left['date'] != right['date']:
                     blockers.append('possibly conflicting event dates: ' + left['id'] + ', ' + right['id'])
         conflicts = set()
         for conflict in graph['conflicts']:

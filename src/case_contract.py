@@ -34,7 +34,7 @@ def _unknown_graph_fields(graph):
     if isinstance(matter, dict):
         if 'synthetic' in matter and type(matter['synthetic']) is not bool:
             errors.append('invalid synthetic flag')
-        for field, allowed in (('documents', 'id version status text matter_id superseded text_sha256 locations_complete locations source_base64 source_sha256 source_format'), ('authorities', 'id status checked_on url pinpoint'), ('findings', 'key kind status value severity urgency evidence authority_ids')):
+        for field, allowed in (('documents', 'id version status text matter_id superseded text_sha256 locations_complete locations source_base64 source_sha256 source_format visual_reviews'), ('authorities', 'id status checked_on url pinpoint'), ('findings', 'key kind status value severity urgency evidence authority_ids claim_id claim_value')):
             items = matter.get(field)
             if isinstance(items, list):
                 for item in items:
@@ -42,7 +42,7 @@ def _unknown_graph_fields(graph):
                     if field == 'findings' and isinstance(item, dict) and isinstance(item.get('evidence'), list):
                         for anchor in item['evidence']:
                             check(anchor, 'document_id locator quote document_version start end', 'finding evidence')
-    for field, allowed in (('parties', 'id role'), ('events', 'id kind status date evidence'), ('actions', 'id description owner status finding_keys reviewer basis'), ('conflicts', 'id description event_ids')):
+    for field, allowed in (('parties', 'id role'), ('events', 'id kind status date evidence claim_id'), ('actions', 'id description owner status finding_keys reviewer basis'), ('conflicts', 'id description event_ids')):
         items = graph.get(field)
         if isinstance(items, list):
             for item in items:
