@@ -3,9 +3,17 @@
   "status": "provisional",
   "timestamp": "2027-01-15T10:00:00+00:00",
   "time_zone": "Europe/London",
-  "assumptions": ["Fictional year requires confirmation"],
+  "assumptions": [
+    "Fictional order and stated time require human review"
+  ],
   "method": "Fictional order",
-  "evidence": [{"document_id": "D01", "locator": "paragraph 1", "quote": "hearing listed for 15 January"}],
+  "evidence": [
+    {
+      "document_id": "D01",
+      "locator": "paragraph 1",
+      "quote": "hearing listed for 15 January 2027 at 10:00"
+    }
+  ],
   "authority_ids": [],
   "conflicts": []
 }

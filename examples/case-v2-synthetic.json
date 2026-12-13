@@ -14,7 +14,7 @@
           "id": "D01",
           "version": "1",
           "status": "available",
-          "text": "Fictional order: hearing listed for 15 January."
+          "text": "Fictional order: hearing listed for 15 January 2027 at 10:00."
         }
       ],
       "authorities": [],
@@ -53,7 +53,7 @@
           {
             "document_id": "D01",
             "locator": "paragraph 1",
-            "quote": "hearing listed for 15 January"
+            "quote": "hearing listed for 15 January 2027 at 10:00"
           }
         ]
       }
