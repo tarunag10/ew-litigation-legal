@@ -50,7 +50,7 @@ class StageReviewTests(unittest.TestCase):
     def test_missing_stage_and_unverified_review_block(self):
         from src.workflow import review_stages
         records = [{'id': s['id'], 'status':'not_applicable', 'basis':'synthetic reason', 'reviewer':'reviewer'} for s in plan('part8')['stages']]
-        self.assertEqual(review_stages('part8', records, [])['status'], 'provisional_human_review_required')
+        self.assertEqual(review_stages('part8', records, [])['status'], 'blocked')
         records[0] = {'id':'intake', 'status':'human_reviewed', 'basis':'synthetic check', 'reviewer':'reviewer', 'evidence_ids':['missing']}
         self.assertFalse(review_stages('part8', records, [])['valid'])
         self.assertEqual(review_stages('part8', records[:-1], [])['status'], 'blocked')

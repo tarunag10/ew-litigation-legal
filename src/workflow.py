@@ -14,10 +14,14 @@ def plan(route):
     return {"route": route, "stages": [{"id": s, "status": "outstanding"} for s in data["stages"]], "references": profile["references"], "specialist_checks": profile["specialist_checks"], "human_review_required": True}
 
 
-def review_stages(route, records, known_evidence_ids):
+def review_stages(route, records, known_evidence_ids, task="full"):
     """Check explicit stage records, not legal applicability or reviewer authority."""
     try:
+        data = json.loads(PROFILES.read_text(encoding='utf-8'))
         expected = [s['id'] for s in plan(route)['stages']]
+        if task not in data['task_requirements']:
+            raise ValueError('unknown task')
+        required = set(data['task_requirements'][task])
         if not isinstance(records, list) or not isinstance(known_evidence_ids, list):
             raise ValueError('stage records and evidence IDs must be arrays')
         if not all(isinstance(x, str) and x for x in known_evidence_ids):
@@ -34,11 +38,19 @@ def review_stages(route, records, known_evidence_ids):
                 continue
             by_id[stage] = entry
             status = entry.get('status')
-            if status not in {'outstanding', 'evidence_received', 'human_reviewed', 'not_applicable'}:
+            if status not in {'outstanding', 'evidence_received', 'human_reviewed', 'not_applicable', 'deferred'}:
                 errors.append('invalid stage status: ' + stage)
                 continue
-            if status in {'outstanding', 'evidence_received'}:
-                unresolved.append(stage)
+            if status == 'not_applicable':
+                errors.append('unsupported exclusion: ' + stage)
+            elif status == 'deferred':
+                if not isinstance(entry.get('trigger'), str) or not entry['trigger'].strip() or not isinstance(entry.get('owner'), str) or not entry['owner'].strip():
+                    errors.append('deferred stage needs trigger and owner: ' + stage)
+                if stage in required:
+                    unresolved.append(stage)
+            elif status in {'outstanding', 'evidence_received'}:
+                if stage in required:
+                    unresolved.append(stage)
             else:
                 if not isinstance(entry.get('reviewer'), str) or not entry['reviewer'].strip():
                     errors.append('missing reviewer: ' + stage)
@@ -49,14 +61,14 @@ def review_stages(route, records, known_evidence_ids):
                     if not isinstance(evidence, list) or not evidence or any(not isinstance(x, str) or x not in known for x in evidence):
                         errors.append('missing or unknown evidence: ' + stage)
         for stage in expected:
-            if stage not in by_id:
+            if stage not in by_id and stage in required:
                 unresolved.append(stage)
         return {'valid': not errors, 'status': 'blocked' if errors or unresolved else 'provisional_human_review_required', 'errors': errors, 'unresolved_stages': unresolved, 'human_review_required': True}
     except (TypeError, ValueError, KeyError):
         return {'valid': False, 'status': 'blocked', 'errors': ['malformed stage record or route'], 'unresolved_stages': [], 'human_review_required': True}
 
 
-def validate_case_workflow(graph, records):
+def validate_case_workflow(graph, records, task="full"):
     """Check stage assertions against a supplied case graph and quote anchors."""
     from .case_graph import validate as validate_graph
     try:
@@ -65,7 +77,7 @@ def validate_case_workflow(graph, records):
             raise ValueError('invalid graph')
         matter = graph['matter']
         documents = {d['id']: d for d in matter.get('documents', []) if isinstance(d, dict) and isinstance(d.get('id'), str)}
-        stages = review_stages(matter.get('route'), records, list(documents))
+        stages = review_stages(matter.get('route'), records, list(documents), task=task)
         errors = list(case_result['errors']) + list(stages['errors'])
         blockers = list(case_result['blockers']) + ['unresolved stage: ' + s for s in stages['unresolved_stages']]
         if not isinstance(records, list):

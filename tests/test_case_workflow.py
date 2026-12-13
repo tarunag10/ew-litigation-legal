@@ -7,16 +7,35 @@ from src.workflow import plan, validate_case_workflow
 GRAPH = json.loads((Path(__file__).resolve().parents[1] / 'examples/case-graph-synthetic.json').read_text())
 
 def stages():
-    records = [{'id':stage['id'], 'status':'not_applicable', 'basis':'synthetic reason', 'reviewer':'reviewer'} for stage in plan('part8')['stages']]
+    records = [{'id':stage['id'], 'status':'deferred', 'trigger':'when reached', 'owner':'reviewer'} for stage in plan('part8')['stages']]
     records[0] = {'id':'intake', 'status':'human_reviewed','basis':'synthetic check','reviewer':'reviewer',
                   'evidence_ids':['D01'],'anchors':[{'document_id':'D01','locator':'paragraph 1','quote':'hearing listed for 15 January'}]}
     return records
 
 class CaseWorkflowTests(unittest.TestCase):
+    def test_task_scope_requires_route_and_preserves_deferred_work(self):
+        records = stages()
+        self.assertEqual(validate_case_workflow(GRAPH, records, task='intake')['status'], 'provisional_human_review_required')
+        self.assertEqual(validate_case_workflow(GRAPH, records, task='route')['status'], 'blocked')
+        records[1] = {'id':'route-assessment', 'status':'human_reviewed', 'basis':'synthetic route assessment',
+                      'reviewer':'reviewer', 'evidence_ids':['D01'],
+                      'anchors':[{'document_id':'D01','locator':'paragraph 1','quote':'hearing listed for 15 January'}]}
+        self.assertEqual(validate_case_workflow(GRAPH, records, task='route')['status'], 'provisional_human_review_required')
+        self.assertEqual(validate_case_workflow(GRAPH, records, task='service')['status'], 'blocked')
+        records[-2].pop('trigger')
+        self.assertFalse(validate_case_workflow(GRAPH, records, task='intake')['valid'])
+
+    def test_blanket_exemptions_duplicate_and_unknown_task_are_rejected(self):
+        from src.workflow import review_stages
+        records = [{'id':s['id'], 'status':'not_applicable', 'reviewer':'x', 'basis':'x'} for s in plan('part8')['stages']]
+        self.assertEqual(review_stages('part8', records, [], task='route')['status'], 'blocked')
+        self.assertFalse(review_stages('part8', records + [records[0]], [], task='route')['valid'])
+        self.assertFalse(review_stages('part8', [], [], task='unknown')['valid'])
     def test_supported_stage_is_provisional(self):
-        result = validate_case_workflow(GRAPH, stages())
+        result = validate_case_workflow(GRAPH, stages(), task="intake")
         self.assertEqual(result['status'], 'provisional_human_review_required')
         self.assertFalse(result['reviewer_identity_verified'])
+        self.assertEqual(validate_case_workflow(GRAPH, stages(), task='service')['status'], 'blocked')
     def test_fabricated_or_missing_anchor_blocks(self):
         records = stages()
         records[0]['anchors'][0]['quote'] = 'fabricated'
