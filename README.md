@@ -4,7 +4,7 @@ Evidence-led research, matter planning and draft support for supervised civil li
 
 Start with [the skill](skills/ew-litigation/SKILL.md), [the source matrix](docs/SOURCE_MATRIX.md) and [the operating standard](core/OPERATING_STANDARD.md). The priority routes cover Part 8, service, company restoration and company charges. Confirm the applicable law, court orders, facts and procedural route for each matter; a qualified reviewer decides advice, filing, service and other consequential actions. Keep confidential material in approved private systems.
 
-The Python utilities run offline using the standard library. Run `python3 -m unittest discover -s tests -v` and see [validation](docs/VALIDATION.md) for the scope of the checks. The provisional service-date utility requires supplied holiday coverage and a human review of its assumptions. The Lean model is described in [formal model](docs/FORMAL_MODEL.md).
+The Python utilities run offline using the standard library. Run `python3 -m unittest discover -s tests -v` and see [validation](docs/VALIDATION.md) for the scope of the checks. The provisional service-date utility uses a bounded historical holiday snapshot and requires human review of its assumptions; see [time and calendar safeguards](docs/T02_TIME_AND_CALENDAR.md). The Lean model is described in [formal model](docs/FORMAL_MODEL.md).
 
 The source watcher monitors registered public pages and queues observations for human review. See [source maintenance](docs/SOURCE_MAINTENANCE.md) and [watch coverage](docs/SOURCE_WATCH_COVERAGE.md).
 
