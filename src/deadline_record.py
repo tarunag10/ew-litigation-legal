@@ -1,5 +1,6 @@
 """Validate date-event provenance, not procedural law or a computed deadline."""
-from datetime import datetime
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import re
 from .matter import validate as validate_matter
 
@@ -14,7 +15,7 @@ def _valid_timestamp(value):
         return False
     try:
         parsed = datetime.fromisoformat(value.replace('t', 'T').replace('z', '+00:00').replace('Z', '+00:00'))
-        return parsed.utcoffset() is not None
+        return parsed.utcoffset() is not None and not value.endswith('-00:00')
     except ValueError:
         return False
 
@@ -57,6 +58,7 @@ def event_shape_errors(record):
 
 def validate(record, matter):
     errors, blockers = [], []
+    uk_local_time = None
     try:
         parent = validate_matter(matter)
         errors.extend(parent['errors'])
@@ -74,6 +76,22 @@ def validate(record, matter):
             blockers.append('timestamp and explicit UTC offset required')
         if not isinstance(record.get('time_zone'), str) or not record['time_zone'].strip():
             blockers.append('time zone not recorded')
+        zone_name = record.get('time_zone')
+        if isinstance(zone_name, str) and zone_name.strip():
+            try:
+                zone = ZoneInfo(zone_name)
+                if _valid_timestamp(record.get('timestamp')):
+                    value = record['timestamp']
+                    parsed = datetime.fromisoformat(value.replace('t', 'T').replace('z', '+00:00').replace('Z', '+00:00'))
+                    local = parsed.astimezone(timezone.utc).astimezone(zone)
+                    if local.replace(tzinfo=None) != parsed.replace(tzinfo=None) or local.utcoffset() != parsed.utcoffset():
+                        errors.append('timestamp and named time zone are inconsistent')
+                    else:
+                        uk = parsed.astimezone(ZoneInfo('Europe/London'))
+                        uk_local_time = {'timestamp': uk.isoformat(), 'time_zone': 'Europe/London',
+                                         'designation': uk.tzname()}
+            except (ZoneInfoNotFoundError, ValueError):
+                blockers.append('named time zone unavailable or invalid')
         if not isinstance(record.get('assumptions'), list) or not all(isinstance(x, str) and x.strip() for x in record['assumptions']):
             errors.append('assumptions must be an array of nonempty strings')
         if not isinstance(record.get('method'), str) or not record['method'].strip():
@@ -114,7 +132,7 @@ def validate(record, matter):
             blockers.append('conflicting event evidence requires review')
         return {'valid': not errors, 'status': 'blocked' if errors or blockers else 'provisional_human_review_required',
                 'errors': sorted(set(errors)), 'blockers': sorted(set(blockers)), 'human_review_required': True,
-                'deadline_calculated': False}
+                'deadline_calculated': False, 'uk_local_time': uk_local_time}
     except (TypeError, KeyError, ValueError):
         return {'valid': False, 'status': 'blocked', 'errors': ['malformed event record'], 'blockers': [],
                 'human_review_required': True, 'deadline_calculated': False}
