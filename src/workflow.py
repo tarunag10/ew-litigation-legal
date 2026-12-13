@@ -69,10 +69,15 @@ def review_stages(route, records, known_evidence_ids, task="full"):
 
 
 def validate_case_workflow(graph, records, task="full"):
-    """Check stage assertions against a supplied case graph and quote anchors."""
+    """Check stages against a v1 graph or a v2 envelope, including its blockers."""
     from .case_graph import validate as validate_graph
+    from .case_contract import validate as validate_case
     try:
-        case_result = validate_graph(graph)
+        if isinstance(graph, dict) and ('schema_version' in graph or 'graph' in graph):
+            case_result = validate_case(graph)
+            graph = graph.get('graph')
+        else:
+            case_result = validate_graph(graph)
         if not isinstance(graph, dict) or not isinstance(graph.get('matter'), dict):
             raise ValueError('invalid graph')
         matter = graph['matter']

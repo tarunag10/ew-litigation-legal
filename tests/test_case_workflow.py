@@ -25,6 +25,18 @@ class CaseWorkflowTests(unittest.TestCase):
         records[-2].pop('trigger')
         self.assertFalse(validate_case_workflow(GRAPH, records, task='intake')['valid'])
 
+    def test_v2_case_blockers_and_errors_cannot_be_bypassed(self):
+        from src.case_contract import migrate_graph
+        case = migrate_graph(GRAPH)['case']
+        result = validate_case_workflow(case, stages(), task='intake')
+        self.assertTrue(result['valid'])
+        self.assertEqual(result['status'], 'blocked')
+        self.assertIn('instruction unknown: current_task', result['blockers'])
+        case['obligations'] = [{'id':'O1', 'event_id':'missing', 'description':'Check', 'status':'unknown', 'due_date':None}]
+        self.assertFalse(validate_case_workflow(case, stages(), task='intake')['valid'])
+        case['schema_version'] = 3
+        self.assertFalse(validate_case_workflow(case, stages(), task='intake')['valid'])
+
     def test_blanket_exemptions_duplicate_and_unknown_task_are_rejected(self):
         from src.workflow import review_stages
         records = [{'id':s['id'], 'status':'not_applicable', 'reviewer':'x', 'basis':'x'} for s in plan('part8')['stages']]
