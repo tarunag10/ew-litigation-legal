@@ -1,6 +1,6 @@
 """Explicit migration of event assertions; never infers missing legal facts."""
 import copy
-from .deadline_record import EVENT_FIELDS, EVENT_TYPES
+from .deadline_record import EVENT_FIELDS, EVENT_TYPES, event_shape_errors
 
 
 def migrate_event(record):
@@ -21,6 +21,8 @@ def migrate_event(record):
         raise ValueError('invalid event type or status')
     if not isinstance(record.get('assumptions'), list) or not isinstance(record.get('conflicts'), list):
         raise ValueError('assumptions and conflicts required')
+    if event_shape_errors({k: v for k, v in record.items() if k != 'schema_version'}):
+        raise ValueError('invalid event fields')
     original = copy.deepcopy(record)
     migrated = copy.deepcopy(record)
     migrated['schema_version'] = 2

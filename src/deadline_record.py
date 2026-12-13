@@ -6,6 +6,40 @@ EVENT_TYPES = {'issue', 'service_step', 'deemed_service', 'receipt', 'filing', '
 EVENT_FIELDS = {'event_type', 'status', 'timestamp', 'time_zone', 'assumptions', 'method', 'reviewer', 'authority_ids', 'evidence', 'conflicts'}
 
 
+def event_shape_errors(record):
+    """Check supplied fields without treating absent optional facts as errors."""
+    if not isinstance(record, dict):
+        return ['event must be an object']
+    errors = []
+    if set(record) - EVENT_FIELDS:
+        errors.append('unknown event fields')
+    for field in ('timestamp', 'time_zone', 'method', 'reviewer'):
+        if field in record and (not isinstance(record[field], str) or not record[field].strip()):
+            errors.append('invalid event field: ' + field)
+    for field in ('assumptions', 'conflicts', 'authority_ids'):
+        if field in record:
+            values = record[field]
+            if (not isinstance(values, list) or not all(isinstance(x, str) and x.strip() for x in values)
+                    or len(values) != len(set(values))):
+                errors.append('invalid event list: ' + field)
+    if 'evidence' in record:
+        refs = record['evidence']
+        if not isinstance(refs, list):
+            errors.append('invalid event evidence')
+        else:
+            seen = set()
+            for ref in refs:
+                if (not isinstance(ref, dict) or set(ref) != {'document_id', 'locator', 'quote'} or
+                        not all(isinstance(ref[k], str) and ref[k].strip() for k in ref)):
+                    errors.append('invalid event evidence fields')
+                    continue
+                key = (ref['document_id'], ref['locator'], ref['quote'])
+                if key in seen:
+                    errors.append('duplicate event evidence')
+                seen.add(key)
+    return errors
+
+
 def validate(record, matter):
     errors, blockers = [], []
     try:
@@ -14,8 +48,7 @@ def validate(record, matter):
         blockers.extend(parent['blockers'])
         if not isinstance(record, dict) or not isinstance(matter, dict):
             raise ValueError
-        if set(record) - EVENT_FIELDS:
-            errors.append('unknown event fields')
+        errors.extend(event_shape_errors(record))
         if record.get('event_type') not in EVENT_TYPES:
             errors.append('invalid event type')
         if record.get('status') not in {'unknown', 'provisional', 'disputed', 'reviewed'}:

@@ -49,7 +49,8 @@
       "items": {
         "type": "string",
         "minLength": 1
-      }
+      },
+      "uniqueItems": true
     },
     "method": {
       "type": "string",
@@ -64,7 +65,8 @@
       "items": {
         "type": "string",
         "minLength": 1
-      }
+      },
+      "uniqueItems": true
     },
     "evidence": {
       "type": "array",
@@ -90,14 +92,16 @@
             "minLength": 1
           }
         }
-      }
+      },
+      "uniqueItems": true
     },
     "conflicts": {
       "type": "array",
       "items": {
         "type": "string",
         "minLength": 1
-      }
+      },
+      "uniqueItems": true
     }
   }
 }

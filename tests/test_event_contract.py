@@ -19,3 +19,21 @@ class EventContractTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 migrate_event(dict(EVENT, **change))
         self.assertFalse(validate_event_v2(dict(EVENT, schema_version=3), MATTER)['valid'])
+
+    def test_rejects_bad_nested_fields_without_mutating_input(self):
+        invalid = [
+            {'authority_ids':['A1', 'A1']},
+            {'authority_ids':[{'id':'A1'}]},
+            {'assumptions':['']},
+            {'conflicts':['same', 'same']},
+            {'evidence':[EVENT['evidence'][0], EVENT['evidence'][0]]},
+            {'evidence':[{'document_id':'D01', 'locator':'paragraph 1', 'quote':'ok', 'extra':True}]},
+            {'method':None},
+        ]
+        for change in invalid:
+            record = copy.deepcopy(dict(EVENT, **change))
+            before = copy.deepcopy(record)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                migrate_event(record)
+            self.assertEqual(record, before)
+            self.assertFalse(validate_event_v2(dict(record, schema_version=2), MATTER)['valid'])
