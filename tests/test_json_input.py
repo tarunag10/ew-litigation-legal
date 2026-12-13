@@ -4,7 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from src.json_input import MAX_BYTES, load_file
+from src.json_input import MAX_BYTES, MAX_DEPTH, load_file
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,6 +18,20 @@ class JsonInputTests(unittest.TestCase):
                     load_file(path)
             path.write_text('{"x":1}', encoding='utf-8')
             self.assertEqual(load_file(path), {'x':1})
+
+    def test_depth_limit_respects_strings_and_fails_before_decode(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'input.json'
+            path.write_text('[' * MAX_DEPTH + '0' + ']' * MAX_DEPTH)
+            self.assertIsInstance(load_file(path), list)
+            path.write_text('[' * (MAX_DEPTH + 1) + '0' + ']' * (MAX_DEPTH + 1))
+            with self.assertRaisesRegex(ValueError, 'depth limit'):
+                load_file(path)
+            run = subprocess.run([sys.executable, '-m', 'src.task_check', 'case-v2', str(path)], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 1)
+            self.assertNotIn('Traceback', run.stderr)
+            path.write_text(json.dumps({'text': '[{' * 100 + '\\"' + ']}' * 100}))
+            self.assertIn('[{', load_file(path)['text'])
 
     def test_matter_and_graph_clis_fail_on_duplicate_key(self):
         with tempfile.TemporaryDirectory() as directory:

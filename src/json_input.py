@@ -4,6 +4,7 @@ import math
 from pathlib import Path
 
 MAX_BYTES = 2 * 1024 * 1024
+MAX_DEPTH = 64
 
 
 def load_file(path):
@@ -29,7 +30,26 @@ def load_file(path):
     if len(data) > MAX_BYTES:
         raise ValueError('JSON file exceeds size limit')
     try:
-        return json.loads(data.decode('utf-8'), object_pairs_hook=unique_pairs,
+        text = data.decode('utf-8')
+        depth = 0
+        quoted = escaped = False
+        for char in text:
+            if quoted:
+                if escaped:
+                    escaped = False
+                elif char == '\\':
+                    escaped = True
+                elif char == '"':
+                    quoted = False
+            elif char == '"':
+                quoted = True
+            elif char in '[{':
+                depth += 1
+                if depth > MAX_DEPTH:
+                    raise ValueError('JSON nesting exceeds depth limit')
+            elif char in ']}':
+                depth -= 1
+        return json.loads(text, object_pairs_hook=unique_pairs,
                           parse_constant=reject_constant, parse_float=finite_float)
     except (UnicodeDecodeError, RecursionError) as exc:
         raise ValueError('invalid JSON encoding or nesting') from exc

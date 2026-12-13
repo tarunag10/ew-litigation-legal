@@ -67,6 +67,14 @@ class SchemaExamples(unittest.TestCase):
         self.assertTrue(validator('event-record.json').is_valid(event))
         self.assertEqual(validate_event(event, read('examples/matter-synthetic.json'))['status'], 'blocked')
 
+    def test_instruction_date_formats(self):
+        case = read('examples/case-v2-synthetic.json')
+        for field, value in (('urgent_dates', ['2027-02-30']), ('as_of_instant', '2027-01-01T00:00:00')):
+            bad = copy.deepcopy(case)
+            bad['instructions'][field] = value
+            self.assertFalse(validator('case-v2.json').is_valid(bad))
+            self.assertFalse(validate_case(bad)['valid'])
+
     def test_reference_errors_are_runtime_checks(self):
         case = read('examples/case-v2-synthetic.json')
         case['obligations'] = [{'id': 'O1', 'event_id': 'unknown', 'description': 'Review', 'status': 'unknown', 'due_date': None}]

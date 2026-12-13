@@ -48,6 +48,16 @@ class CaseContractTests(unittest.TestCase):
         case['extra'] = True
         self.assertFalse(validate(case)['valid'])
 
+    def test_instruction_dates_are_calendar_valid(self):
+        case = migrate_graph(GRAPH)['case']
+        case['instructions']['as_of_instant'] = '2027-01-01T00:00:00Z'
+        case['instructions']['urgent_dates'] = ['2027-02-01']
+        self.assertTrue(validate(case)['valid'])
+        for field, value in (('urgent_dates', ['2027-02-30']), ('urgent_dates', ['tomorrow']), ('as_of_instant', '2027-01-01 00:00:00+00:00')):
+            invalid = copy.deepcopy(case)
+            invalid['instructions'][field] = value
+            self.assertFalse(validate(invalid)['valid'])
+
     def test_cli_exit_and_fixture(self):
         import subprocess
         import sys

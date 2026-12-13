@@ -37,7 +37,8 @@
             "string",
             "null"
           ],
-          "minLength": 1
+          "minLength": 1,
+          "format": "date-time"
         },
         "court_list": {
           "type": [
@@ -92,7 +93,8 @@
           ],
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "format": "date"
           },
           "uniqueItems": true
         },

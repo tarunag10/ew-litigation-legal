@@ -2,6 +2,7 @@
 import copy
 from datetime import date
 from .case_graph import validate as validate_graph
+from .deadline_record import _valid_timestamp
 
 CONTEXT = ('as_of_instant', 'court_list', 'alternative_routes', 'party_capacity',
            'scope', 'client_objective', 'current_task', 'urgent_dates', 'decision_owner')
@@ -10,6 +11,13 @@ OBLIGATION_FIELDS = {'id', 'event_id', 'description', 'status', 'due_date'}
 
 def _text(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def _valid_date(value):
+    try:
+        return isinstance(value, str) and date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        return False
 
 
 def migrate_graph(graph):
@@ -44,14 +52,11 @@ def validate(record):
                     errors.append('invalid instruction: ' + key)
             elif not _text(value):
                 errors.append('invalid instruction: ' + key)
-        if instructions['as_of_instant'] is not None:
-            from datetime import datetime
-            try:
-                instant = datetime.fromisoformat(instructions['as_of_instant'])
-                if instant.tzinfo is None or instant.utcoffset() is None:
-                    raise ValueError
-            except (ValueError, TypeError):
-                errors.append('as_of_instant needs an offset')
+        if instructions['as_of_instant'] is not None and not _valid_timestamp(instructions['as_of_instant']):
+            errors.append('invalid as_of_instant')
+        dates = instructions['urgent_dates']
+        if dates is not None and (not isinstance(dates, list) or not all(_valid_date(value) for value in dates)):
+            errors.append('invalid urgent date')
     obligations = record['obligations']
     if not isinstance(obligations, list):
         errors.append('obligations must be an array')
@@ -76,12 +81,8 @@ def validate(record):
             if not isinstance(item['status'], str) or item['status'] not in {'unknown', 'provisional', 'disputed', 'reviewed'}:
                 errors.append('invalid obligation status: ' + ident)
             due = item['due_date']
-            if due is not None:
-                try:
-                    if not isinstance(due, str) or date.fromisoformat(due).isoformat() != due:
-                        raise ValueError
-                except ValueError:
-                    errors.append('invalid obligation date: ' + ident)
+            if due is not None and not _valid_date(due):
+                errors.append('invalid obligation date: ' + ident)
             # Caller-supplied status is not evidence of an authorised decision.
             blockers.append('obligation requires human review: ' + ident)
     return _result(errors, blockers)
