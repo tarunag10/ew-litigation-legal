@@ -93,7 +93,10 @@ class EvidenceAnchorTests(unittest.TestCase):
     def test_validated_service_step_is_still_human_review_required(self):
         event = copy.deepcopy(EVENT)
         event['event_type'] = 'service_step'
-        result = evidence_gated_service_date(event, MATTER, calendar_version=calendar_evidence.VERSION,
+        graph = copy.deepcopy(GRAPH)
+        graph['matter'] = copy.deepcopy(MATTER)
+        graph['events'][0].update(kind='service_step', date=event['timestamp'][:10], evidence=copy.deepcopy(event['evidence']))
+        result = evidence_gated_service_date(event, MATTER, graph=graph, event_id='E1', calendar_version=calendar_evidence.VERSION,
                                               checked_on=calendar_evidence.CHECKED_ON)
         self.assertEqual(result['status'], 'human_review_required')
         self.assertTrue(result['anchor_structurally_verified'])

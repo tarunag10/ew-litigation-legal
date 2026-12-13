@@ -3,6 +3,7 @@ import json
 import sys
 from datetime import date
 from .evidence_anchor import validate_anchor
+from .conflicts import compare_claims, finding_claims
 
 ROUTES = {"part8", "company-restoration", "company-charge", "unknown"}
 STATUSES = {"evidenced", "asserted", "missing", "unverified", "conflicting"}
@@ -109,6 +110,9 @@ def _validate(record):
         for aid in auths:
             if not isinstance(aid, str) or aid not in authorities:
                 errors.append("unknown authority: " + key)
+    claim_errors, claim_blockers = compare_claims(finding_claims(record))
+    errors.extend(claim_errors)
+    blockers.extend(claim_blockers)
     return {"valid": not errors, "status": "blocked" if errors or blockers else "ready_for_human_review", "errors": errors, "blockers": sorted(set(blockers)), "human_review_required": True}
 
 

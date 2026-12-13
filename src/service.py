@@ -56,7 +56,7 @@ def main():
         parser.error(str(e))
     print(json.dumps(result))
 
-def evidence_gated_service_date(event, matter, *, calendar_version, checked_on, conflicts=(), exceptional_closures=()):
+def evidence_gated_service_date(event, matter, *, graph=None, event_id=None, calendar_version, checked_on, conflicts=(), exceptional_closures=()):
     """Calculate only after the event validator has no errors or blockers.
 
     This does not establish legal relevance, service validity, or approval. The
@@ -68,6 +68,15 @@ def evidence_gated_service_date(event, matter, *, calendar_version, checked_on, 
         raise ValueError('service calculation requires a service step event')
     if not result['valid'] or result['status'] == 'blocked':
         raise ValueError('event evidence or other prerequisites require review')
+    from .case_graph import validate as validate_graph
+    if not isinstance(graph, dict) or graph.get('matter') != matter:
+        raise ValueError('matching case graph required for conflicting evidence review')
+    graph_result = validate_graph(graph)
+    if not graph_result['valid'] or graph_result['status'] == 'blocked':
+        raise ValueError('case graph evidence or conflicts require review')
+    matches = [e for e in graph.get('events', []) if isinstance(e, dict) and e.get('id') == event_id]
+    if len(matches) != 1 or matches[0].get('kind') != event['event_type'] or matches[0].get('date') != event['timestamp'][:10] or matches[0].get('evidence') != event.get('evidence'):
+        raise ValueError('case graph does not match service event evidence')
     step = date.fromisoformat(event['timestamp'][:10])
     output = provisional_service_date(step, calendar_version=calendar_version, checked_on=checked_on,
                                       conflicts=conflicts, exceptional_closures=exceptional_closures)
