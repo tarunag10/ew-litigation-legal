@@ -7,6 +7,26 @@ from .json_input import load_file
 from .matter import validate as validate_matter
 
 
+def task_result(result):
+    """Normalise legacy checker results; a separate decision is never inferred."""
+    valid = result.get('valid') is True
+    errors = result.get('errors', [])
+    blockers = result.get('blockers', [])
+    status = result.get('status')
+    if errors:
+        valid = False
+    if not valid or blockers or status == 'blocked':
+        status = 'blocked'
+    elif status in {'ready_for_human_review', 'provisional_human_review_required'}:
+        status = 'provisional_human_review_required'
+    else:
+        valid = False
+        status = 'blocked'
+        errors = list(errors) + ['unrecognised validator outcome']
+    return {'schema_version': 2, 'valid': valid, 'status': status, 'errors': errors,
+            'blockers': blockers, 'human_review_required': True, 'decision': None}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('kind', choices=('matter', 'case-graph', 'case-v2'))
@@ -14,18 +34,16 @@ def main():
     args = parser.parse_args()
     try:
         record = load_file(args.path)
+        result = {'matter': validate_matter, 'case-graph': validate_graph, 'case-v2': validate_case}[args.kind](record)
     except (OSError, ValueError):
-        print(json.dumps({'valid': False, 'status': 'blocked', 'errors': ['unable to read valid input'], 'human_review_required': True}))
-        return 1
-    result = {'matter': validate_matter, 'case-graph': validate_graph, 'case-v2': validate_case}[args.kind](record)
+        result = {'valid': False, 'status': 'blocked', 'errors': ['unable to read valid input'], 'blockers': []}
+    result = task_result(result)
     print(json.dumps(result, indent=2))
     if not result['valid']:
         return 1
     if result['status'] == 'blocked':
         return 2
-    if result['status'] in {'ready_for_human_review', 'provisional_human_review_required'}:
-        return 0
-    return 1
+    return 0
 
 
 if __name__ == '__main__':

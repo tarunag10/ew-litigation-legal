@@ -15,13 +15,29 @@ class TaskCheckTests(unittest.TestCase):
             def run(record):
                 path.write_text(json.dumps(record), encoding='utf-8')
                 return subprocess.run([sys.executable, '-m', 'src.task_check', 'matter', str(path)], cwd=ROOT, capture_output=True, text=True)
-            self.assertEqual(run(matter).returncode, 0)
+            provisional = run(matter)
+            self.assertEqual(provisional.returncode, 0)
+            self.assertEqual(json.loads(provisional.stdout)['schema_version'], 2)
+            self.assertIsNone(json.loads(provisional.stdout)['decision'])
+            self.assertEqual(json.loads(provisional.stdout)['status'], 'provisional_human_review_required')
             matter['documents'][0]['status'] = 'partial'
             blocked = run(matter)
             self.assertEqual(blocked.returncode, 2)
             self.assertTrue(json.loads(blocked.stdout)['valid'])
             matter['documents'][0]['id'] = ''
-            self.assertEqual(run(matter).returncode, 1)
+            invalid = run(matter)
+            self.assertEqual(invalid.returncode, 1)
+            self.assertEqual(json.loads(invalid.stdout)['status'], 'blocked')
+
+    def test_normalisation_fails_closed_on_inconsistent_results(self):
+        from src.task_check import task_result
+        outcome = task_result({'valid': True, 'status': 'ready_for_human_review', 'errors': [], 'blockers': ['missing']})
+        self.assertTrue(outcome['valid'])
+        self.assertEqual(outcome['status'], 'blocked')
+        outcome = task_result({'valid': True, 'status': 'ready_for_human_review', 'errors': ['bad'], 'blockers': []})
+        self.assertFalse(outcome['valid'])
+        outcome = task_result({'valid': True, 'status': 'unknown', 'errors': [], 'blockers': []})
+        self.assertFalse(outcome['valid'])
 
     def test_graph_and_malformed_input(self):
         result = subprocess.run([sys.executable, '-m', 'src.task_check', 'case-graph', 'examples/case-graph-synthetic.json'], cwd=ROOT, capture_output=True, text=True)

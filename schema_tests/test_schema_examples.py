@@ -12,6 +12,7 @@ from src.deadline_record import validate as validate_event
 from src.event_contract import migrate_event, validate_event_v2
 from src.team import CHECKS, ROLES, validate_handoffs
 from src.evidence_handoffs import validate as validate_evidence_handoffs
+from src.task_check import task_result
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -89,6 +90,21 @@ class SchemaExamples(unittest.TestCase):
             bad['instructions'][field] = value
             self.assertFalse(validator('case-v2.json').is_valid(bad))
             self.assertFalse(validate_case(bad)['valid'])
+
+    def test_task_results_for_provisional_blocked_and_invalid(self):
+        matter = read('examples/matter-synthetic.json')
+        from src.matter import validate
+        results = [task_result(validate(matter))]
+        matter['documents'][0]['status'] = 'partial'
+        results.append(task_result(validate(matter)))
+        matter['documents'][0]['id'] = ''
+        results.append(task_result(validate(matter)))
+        schema = validator('task-result-v2.json')
+        for result in results:
+            self.assertTrue(schema.is_valid(result), list(schema.iter_errors(result)))
+            self.assertIsNone(result['decision'])
+        self.assertEqual([result['status'] for result in results], ['provisional_human_review_required', 'blocked', 'blocked'])
+        self.assertEqual([result['valid'] for result in results], [True, True, False])
 
     def test_reference_errors_are_runtime_checks(self):
         case = read('examples/case-v2-synthetic.json')
