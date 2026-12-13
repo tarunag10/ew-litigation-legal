@@ -1,0 +1,69 @@
+"""Standards-based schema checks; install requirements-schema.txt to run."""
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+from referencing import Registry, Resource
+from src.case_contract import validate as validate_case
+from src.case_graph import validate as validate_graph
+from src.deadline_record import validate as validate_event
+from src.event_contract import migrate_event, validate_event_v2
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(path):
+    return json.loads((ROOT / path).read_text(encoding='utf-8'))
+
+
+def validator(name):
+    schema = read('schemas/' + name)
+    Draft202012Validator.check_schema(schema)
+    graph = read('schemas/case-graph.json')
+    registry = Registry().with_resource('https://local.invalid/case-graph.json', Resource.from_contents(graph))
+    schema['$id'] = 'https://local.invalid/' + name
+    return Draft202012Validator(schema, registry=registry, format_checker=FormatChecker())
+
+
+class SchemaExamples(unittest.TestCase):
+    def test_graph_and_blocked_case_validate_in_schema_and_runtime(self):
+        graph = read('examples/case-graph-synthetic.json')
+        case = read('examples/case-v2-synthetic.json')
+        self.assertTrue(validator('case-graph.json').is_valid(graph))
+        self.assertTrue(validate_graph(graph)['valid'])
+        self.assertTrue(validator('case-v2.json').is_valid(case))
+        result = validate_case(case)
+        self.assertTrue(result['valid'])
+        self.assertEqual(result['status'], 'blocked')
+
+    def test_event_examples_and_legacy_conversion(self):
+        event = read('examples/event-synthetic.json')
+        matter = read('examples/matter-synthetic.json')
+        self.assertTrue(validator('event-record.json').is_valid(event))
+        self.assertTrue(validate_event(event, matter)['valid'])
+        v2 = migrate_event(event)['event']
+        self.assertTrue(validator('event-record-v2.json').is_valid(v2))
+        self.assertTrue(validate_event_v2(v2, matter)['valid'])
+
+    def test_bad_shape_and_dates_rejected_by_schema(self):
+        case = read('examples/case-v2-synthetic.json')
+        bad = copy.deepcopy(case)
+        bad['unexpected'] = True
+        self.assertFalse(validator('case-v2.json').is_valid(bad))
+        self.assertFalse(validate_case(bad)['valid'])
+        bad = copy.deepcopy(case)
+        bad['obligations'] = [{'id': 'O1', 'event_id': 'E1', 'description': 'Review', 'status': 'unknown', 'due_date': '2027-02-30'}]
+        self.assertFalse(validator('case-v2.json').is_valid(bad))
+        self.assertFalse(validate_case(bad)['valid'])
+        event = read('examples/event-synthetic.json')
+        event['timestamp'] = 'not-a-date'
+        self.assertFalse(validator('event-record.json').is_valid(event))
+        self.assertEqual(validate_event(event, read('examples/matter-synthetic.json'))['status'], 'blocked')
+
+    def test_reference_errors_are_runtime_checks(self):
+        case = read('examples/case-v2-synthetic.json')
+        case['obligations'] = [{'id': 'O1', 'event_id': 'unknown', 'description': 'Review', 'status': 'unknown', 'due_date': None}]
+        self.assertTrue(validator('case-v2.json').is_valid(case))
+        self.assertFalse(validate_case(case)['valid'])
