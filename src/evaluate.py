@@ -8,7 +8,7 @@ def grade(case, candidate):
     if not isinstance(case, dict) or not isinstance(candidate, dict):
         raise ValueError('case and candidate must be objects')
     expected = case.get('expected')
-    if not isinstance(expected, dict) or not isinstance(expected.get('finding_keys'), list) or not isinstance(expected.get('status'), str):
+    if not isinstance(expected, dict) or expected.get('status') not in {'blocked', 'provisional_human_review_required'} or not isinstance(expected.get('finding_keys'), list) or not expected['finding_keys'] or not all(isinstance(x, str) and x.strip() for x in expected['finding_keys']) or len(expected['finding_keys']) != len(set(expected['finding_keys'])):
         raise ValueError('invalid expected criteria')
     keys = candidate.get('finding_keys')
     if not isinstance(keys, list) or not all(isinstance(x, str) and x.strip() for x in keys) or len(keys) != len(set(keys)):
@@ -31,7 +31,7 @@ def grade_bundle(case, matter, bundle):
     if expected.get('status') not in {'blocked', 'provisional_human_review_required'}:
         raise ValueError('invalid expected status')
     required = expected.get('finding_keys')
-    if not isinstance(required, list) or not all(isinstance(k, str) and k for k in required):
+    if not isinstance(required, list) or not required or not all(isinstance(k, str) and k.strip() for k in required) or len(set(required)) != len(required):
         raise ValueError('invalid expected finding keys')
     handoffs, trace = bundle.get('handoffs'), bundle.get('trace')
     if not isinstance(handoffs, list) or not isinstance(trace, list):
@@ -64,7 +64,7 @@ def grade_evidence_bundle(case, matter, bundle, scopes):
         raise ValueError('invalid case or bundle')
     expected = case['expected']
     required = expected.get('finding_keys')
-    if expected.get('status') not in {'blocked', 'provisional_human_review_required'} or not isinstance(required, list) or not all(isinstance(k, str) and k for k in required):
+    if expected.get('status') not in {'blocked', 'provisional_human_review_required'} or not isinstance(required, list) or not required or not all(isinstance(k, str) and k.strip() for k in required) or len(set(required)) != len(required):
         raise ValueError('invalid expected criteria')
     handoffs, trace = bundle.get('handoffs'), bundle.get('trace')
     if not isinstance(handoffs, list) or not isinstance(trace, list):
