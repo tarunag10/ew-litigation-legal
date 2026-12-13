@@ -15,7 +15,152 @@
       "const": 2
     },
     "graph": {
-      "$ref": "case-graph.json"
+      "allOf": [
+        {
+          "$ref": "case-graph.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {},
+            "matter": {
+              "type": "object",
+              "properties": {
+                "matter_id": {},
+                "jurisdiction": {},
+                "court": {},
+                "route": {},
+                "stage": {},
+                "as_of": {},
+                "documents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {},
+                      "version": {},
+                      "status": {},
+                      "text": {}
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "authorities": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {},
+                      "status": {},
+                      "checked_on": {},
+                      "url": {},
+                      "pinpoint": {}
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {},
+                      "kind": {},
+                      "status": {},
+                      "value": {},
+                      "severity": {},
+                      "urgency": {},
+                      "evidence": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "document_id": {},
+                            "locator": {},
+                            "quote": {}
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "authority_ids": {}
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "synthetic": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            },
+            "parties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {},
+                  "role": {}
+                },
+                "additionalProperties": false
+              }
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {},
+                  "kind": {},
+                  "status": {},
+                  "date": {},
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "document_id": {},
+                        "locator": {},
+                        "quote": {}
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {},
+                  "description": {},
+                  "owner": {},
+                  "status": {},
+                  "finding_keys": {},
+                  "reviewer": {},
+                  "basis": {}
+                },
+                "additionalProperties": false
+              }
+            },
+            "conflicts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {},
+                  "description": {},
+                  "event_ids": {}
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
     },
     "instructions": {
       "type": "object",

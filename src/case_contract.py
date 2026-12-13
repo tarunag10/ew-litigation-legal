@@ -20,11 +20,44 @@ def _valid_date(value):
         return False
 
 
+def _unknown_graph_fields(graph):
+    """Reject unrecognised v2 graph data without changing legacy v1 checks."""
+    errors = []
+    def check(value, fields, label):
+        if isinstance(value, dict) and set(value) - set(fields.split()):
+            errors.append('unknown ' + label + ' fields')
+    check(graph, 'version matter parties events actions conflicts', 'graph')
+    if not isinstance(graph, dict):
+        return errors
+    matter = graph.get('matter')
+    check(matter, 'matter_id jurisdiction court route stage as_of documents authorities findings synthetic', 'matter')
+    if isinstance(matter, dict):
+        if 'synthetic' in matter and type(matter['synthetic']) is not bool:
+            errors.append('invalid synthetic flag')
+        for field, allowed in (('documents', 'id version status text'), ('authorities', 'id status checked_on url pinpoint'), ('findings', 'key kind status value severity urgency evidence authority_ids')):
+            items = matter.get(field)
+            if isinstance(items, list):
+                for item in items:
+                    check(item, allowed, field)
+                    if field == 'findings' and isinstance(item, dict) and isinstance(item.get('evidence'), list):
+                        for anchor in item['evidence']:
+                            check(anchor, 'document_id locator quote', 'finding evidence')
+    for field, allowed in (('parties', 'id role'), ('events', 'id kind status date evidence'), ('actions', 'id description owner status finding_keys reviewer basis'), ('conflicts', 'id description event_ids')):
+        items = graph.get(field)
+        if isinstance(items, list):
+            for item in items:
+                check(item, allowed, field)
+                if field == 'events' and isinstance(item, dict) and isinstance(item.get('evidence'), list):
+                    for anchor in item['evidence']:
+                        check(anchor, 'document_id locator quote', 'event evidence')
+    return errors
+
+
 def migrate_graph(graph):
     """Preserve the v1 original; unavailable instruction fields remain unknown."""
     result = validate_graph(graph)
-    if not result['valid']:
-        raise ValueError('invalid legacy case graph')
+    if not result['valid'] or _unknown_graph_fields(graph):
+        raise ValueError('legacy graph needs review before v2 migration')
     return {'original': copy.deepcopy(graph), 'case': {
         'schema_version': 2, 'graph': copy.deepcopy(graph),
         'instructions': {key: None for key in CONTEXT}, 'obligations': []}}
@@ -39,6 +72,7 @@ def validate(record):
     graph = record['graph']
     graph_result = validate_graph(graph)
     errors.extend(graph_result['errors'])
+    errors.extend(_unknown_graph_fields(graph))
     blockers.extend(graph_result['blockers'])
     instructions = record['instructions']
     if not isinstance(instructions, dict) or set(instructions) != set(CONTEXT):

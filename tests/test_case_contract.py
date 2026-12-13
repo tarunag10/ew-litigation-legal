@@ -58,6 +58,21 @@ class CaseContractTests(unittest.TestCase):
             invalid['instructions'][field] = value
             self.assertFalse(validate(invalid)['valid'])
 
+    def test_v2_rejects_unknown_nested_fields_without_changing_v1(self):
+        from src.case_graph import validate as validate_legacy
+        for locate in (lambda g:g, lambda g:g['matter'], lambda g:g['matter']['documents'][0], lambda g:g['matter']['findings'][0], lambda g:g['matter']['findings'][0]['evidence'][0], lambda g:g['events'][0], lambda g:g['events'][0]['evidence'][0], lambda g:g['actions'][0]):
+            graph = copy.deepcopy(GRAPH)
+            locate(graph)['unexpected'] = 'ambiguous'
+            self.assertTrue(validate_legacy(graph)['valid'])
+            with self.assertRaises(ValueError):
+                migrate_graph(graph)
+            case = migrate_graph(GRAPH)['case']
+            case['graph'] = graph
+            self.assertFalse(validate(case)['valid'])
+        case = migrate_graph(GRAPH)['case']
+        case['graph']['matter']['synthetic'] = 'yes'
+        self.assertFalse(validate(case)['valid'])
+
     def test_cli_exit_and_fixture(self):
         import subprocess
         import sys

@@ -83,6 +83,14 @@ class SchemaExamples(unittest.TestCase):
                 self.assertFalse(validator(schema).is_valid(items[0]))
                 self.assertFalse(runtime(items)['valid'])
 
+    def test_v2_nested_unknown_fields_are_rejected(self):
+        case = read('examples/case-v2-synthetic.json')
+        for locate in (lambda c:c['graph'], lambda c:c['graph']['matter'], lambda c:c['graph']['matter']['documents'][0], lambda c:c['graph']['events'][0]['evidence'][0], lambda c:c['graph']['actions'][0]):
+            bad = copy.deepcopy(case)
+            locate(bad)['unexpected'] = True
+            self.assertFalse(validator('case-v2.json').is_valid(bad))
+            self.assertFalse(validate_case(bad)['valid'])
+
     def test_instruction_date_formats(self):
         case = read('examples/case-v2-synthetic.json')
         for field, value in (('urgent_dates', ['2027-02-30']), ('as_of_instant', '2027-01-01T00:00:00')):
