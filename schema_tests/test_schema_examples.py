@@ -13,6 +13,7 @@ from src.event_contract import migrate_event, validate_event_v2
 from src.team import CHECKS, ROLES, validate_handoffs
 from src.evidence_handoffs import validate as validate_evidence_handoffs
 from src.task_check import task_result
+from src.case_report import report
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,8 +25,9 @@ def read(path):
 def validator(name):
     schema = read('schemas/' + name)
     Draft202012Validator.check_schema(schema)
-    graph = read('schemas/case-graph.json')
-    registry = Registry().with_resource('https://local.invalid/case-graph.json', Resource.from_contents(graph))
+    registry = Registry()
+    for local_name in ('case-graph.json', 'task-result-v2.json'):
+        registry = registry.with_resource('https://local.invalid/' + local_name, Resource.from_contents(read('schemas/' + local_name)))
     schema['$id'] = 'https://local.invalid/' + name
     return Draft202012Validator(schema, registry=registry, format_checker=FormatChecker())
 
@@ -130,6 +132,12 @@ class SchemaExamples(unittest.TestCase):
             self.assertIsNone(result['decision'])
         self.assertEqual([result['status'] for result in results], ['provisional_human_review_required', 'blocked', 'blocked'])
         self.assertEqual([result['valid'] for result in results], [True, True, False])
+
+    def test_case_report_schema_preserves_blocked_result(self):
+        result = report(read('examples/case-v2-synthetic.json'))
+        self.assertTrue(validator('case-report-v2.json').is_valid(result))
+        self.assertEqual(result['result']['status'], 'blocked')
+        self.assertIsNone(result['result']['decision'])
 
     def test_reference_errors_are_runtime_checks(self):
         case = read('examples/case-v2-synthetic.json')
