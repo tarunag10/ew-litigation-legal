@@ -1,0 +1,11 @@
+{
+  "event_type": "hearing",
+  "status": "provisional",
+  "timestamp": "2027-01-15T10:00:00+00:00",
+  "time_zone": "Europe/London",
+  "assumptions": ["Fictional year requires confirmation"],
+  "method": "Fictional order",
+  "evidence": [{"document_id": "D01", "locator": "paragraph 1", "quote": "hearing listed for 15 January"}],
+  "authority_ids": [],
+  "conflicts": []
+}

@@ -7,3 +7,5 @@ Run `python3 -m unittest discover -s tests -v`. For fictional examples, run `pyt
 GitHub Actions runs the offline checks and the Lean model. For the proof scope and the boundary between software checks and legal interpretation, see `docs/FORMAL_MODEL.md`.
 
 `src.deadline_record.validate(record, matter)` checks an explicit event type, offset-bearing timestamp, recorded time zone, event basis, evidence anchor, authority references and reviewer assertion. Conflicting or incomplete inputs remain blocked. It does not calculate a deadline, check that an offset matches a time zone, establish service validity, verify an authority or authenticate a reviewer. It does not automatically apply an order or choose between competing dates.
+
+`schemas/event-record.json` describes the inputs read by `src.deadline_record.validate`. `schemas/deadline.json` describes a separate proposed deadline obligation and does not supply that validator's event format. `examples/event-synthetic.json` is intentionally provisional and requires review. Shape checks and the event validator do not establish legal applicability or compute an obligation's deadline.

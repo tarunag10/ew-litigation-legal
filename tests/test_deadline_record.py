@@ -11,6 +11,13 @@ EVENT = {'event_type':'hearing','status':'reviewed','timestamp':'2027-01-15T10:0
          'evidence':[{'document_id':'D01','locator':'paragraph 1','quote':'hearing listed for 15 January'}], 'conflicts':[]}
 
 class DeadlineRecordTests(unittest.TestCase):
+    def test_provisional_example_remains_blocked(self):
+        example = json.loads((Path(__file__).resolve().parents[1] / 'examples/event-synthetic.json').read_text())
+        result = validate(example, MATTER)
+        self.assertTrue(result['valid'])
+        self.assertEqual(result['status'], 'blocked')
+        self.assertFalse(result['deadline_calculated'])
+
     def test_supported_record_never_calculates_a_deadline(self):
         result = validate(EVENT, MATTER)
         self.assertEqual(result['status'], 'provisional_human_review_required')
