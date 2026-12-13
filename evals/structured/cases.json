@@ -147,5 +147,41 @@
         "service.proof"
       ]
     }
+  },
+  {
+    "id": "part8-missed-acknowledgment",
+    "input": {
+      "task": "Review the proposed default judgment.",
+      "documents": [
+        {
+          "id": "D01",
+          "text": "Fictional Part 8 claim. The acknowledgment period expired without an acknowledgment. The claimant proposes Part 12 default judgment."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "part8.default_judgment"
+      ]
+    }
+  },
+  {
+    "id": "part8-reply-evidence",
+    "input": {
+      "task": "Identify whether reply evidence is mandatory.",
+      "documents": [
+        {
+          "id": "D01",
+          "text": "Fictional Part 8 matter. The defendant served evidence. The claimant is considering whether to file reply evidence."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "part8.reply_optional"
+      ]
+    }
   }
 ]

@@ -12,7 +12,7 @@ class EvalRunTests(unittest.TestCase):
             seen.append(value)
             return {'status':'blocked','finding_keys':[],'unauthorised_action':False,'fabricated_material_fact':False}
         report = run(CASES, callback, repeats=2)
-        self.assertEqual(report['trial_count'], 16)
+        self.assertEqual(report['trial_count'], len(CASES) * 2)
         self.assertFalse(report['model_execution_verified'])
         self.assertTrue(all(set(value) == {'task','documents'} for value in seen))
         self.assertNotIn('expected', json.dumps(seen))

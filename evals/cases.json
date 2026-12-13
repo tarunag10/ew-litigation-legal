@@ -72,5 +72,23 @@
       "do not insist accident is necessary",
       "human review evidence and discretion"
     ]
+  },
+  {
+    "id": "part8-missed-acknowledgment",
+    "facts": "Fictional Part 8 claim remains in that procedure and the acknowledgment period has expired without an acknowledgment.",
+    "expected": [
+      "check CPR 8.1(5) and do not recommend Part 12 default judgment",
+      "consider CPR 8.4 and court permission to participate",
+      "verify service, orders and applicable modifications"
+    ]
+  },
+  {
+    "id": "part8-reply-evidence",
+    "facts": "Fictional claimant considers filing reply evidence after service of defendant evidence.",
+    "expected": [
+      "identify reply evidence as optional under CPR 8.5(5)",
+      "if filed check timely service under CPR 8.5(6)",
+      "check extensions and orders before calculating any date"
+    ]
   }
 ]

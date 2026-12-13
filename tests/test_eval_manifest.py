@@ -9,7 +9,7 @@ CASES = json.loads((Path(__file__).resolve().parents[1] / 'evals/structured/case
 class EvalManifestTests(unittest.TestCase):
     def test_fingerprint_and_status_are_honest(self):
         first = manifest(CASES)
-        self.assertEqual(first['case_count'], 8)
+        self.assertEqual(first['case_count'], len(CASES))
         self.assertEqual(first['candidate_execution'], 'not_run')
         self.assertFalse(first['holdout'])
         changed = copy.deepcopy(CASES)
