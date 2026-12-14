@@ -4,6 +4,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import re
 from .matter import validate as validate_matter
 from .evidence_anchor import validate_anchor
+from .rule_register import assess_authority
 
 EVENT_TYPES = {'issue', 'service_step', 'deemed_service', 'receipt', 'filing', 'response', 'hearing', 'order', 'delivery'}
 EVENT_FIELDS = {'event_type', 'status', 'timestamp', 'time_zone', 'assumptions', 'method', 'reviewer', 'authority_ids', 'evidence', 'conflicts'}
@@ -121,6 +122,9 @@ def validate(record, matter):
                     errors.append('unknown authority reference')
                 elif available[ident].get('status') != 'verified' or available[ident].get('checked_on') != matter.get('as_of'):
                     blockers.append('authority requires point-of-use verification')
+                if isinstance(ident, str) and ident in available:
+                    assessment = assess_authority(available[ident], matter, record.get('timestamp', '')[:10])
+                    blockers.extend('authority ' + ident + ': ' + b for b in assessment['blockers'])
         if not isinstance(record.get('reviewer'), str) or not record['reviewer'].strip():
             blockers.append('reviewer not recorded')
         if not isinstance(record.get('conflicts'), list) or not all(isinstance(x, str) and x.strip() for x in record['conflicts']):

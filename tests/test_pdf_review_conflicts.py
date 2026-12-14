@@ -156,7 +156,7 @@ class ConflictTests(unittest.TestCase):
         with self.assertRaises(ValueError): evidence_gated_service_date(event, MATTER, **args)
         graph = copy.deepcopy(GRAPH); graph['matter'] = copy.deepcopy(MATTER)
         graph['events'][0].update(kind='service_step', date=event['timestamp'][:10], evidence=copy.deepcopy(event['evidence']))
-        self.assertEqual(evidence_gated_service_date(event, MATTER, graph=graph, event_id='E1', **args)['status'], 'human_review_required')
+        with self.assertRaises(ValueError): evidence_gated_service_date(event, MATTER, graph=graph, event_id='E1', **args)
         graph['events'].append(dict(graph['events'][0], id='E2', date='2027-01-16'))
         with self.assertRaises(ValueError): evidence_gated_service_date(event, MATTER, graph=graph, event_id='E1', **args)
 

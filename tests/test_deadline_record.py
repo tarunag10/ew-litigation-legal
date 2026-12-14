@@ -33,7 +33,7 @@ class DeadlineRecordTests(unittest.TestCase):
 
     def test_supported_record_never_calculates_a_deadline(self):
         result = validate(EVENT, MATTER)
-        self.assertEqual(result['status'], 'provisional_human_review_required')
+        self.assertEqual(result['status'], 'blocked')
         self.assertFalse(result['deadline_calculated'])
     def test_conflict_missing_offset_and_unknown_anchor_block(self):
         record = copy.deepcopy(EVENT)
