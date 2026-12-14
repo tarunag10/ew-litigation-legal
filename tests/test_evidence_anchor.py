@@ -96,10 +96,10 @@ class EvidenceAnchorTests(unittest.TestCase):
         graph = copy.deepcopy(GRAPH)
         graph['matter'] = copy.deepcopy(MATTER)
         graph['events'][0].update(kind='service_step', date=event['timestamp'][:10], evidence=copy.deepcopy(event['evidence']))
-        result = evidence_gated_service_date(event, MATTER, graph=graph, event_id='E1', calendar_version=calendar_evidence.VERSION,
-                                              checked_on=calendar_evidence.CHECKED_ON)
-        self.assertEqual(result['status'], 'human_review_required')
-        self.assertTrue(result['anchor_structurally_verified'])
+        # Valid factual anchors cannot clear an unregistered rule version.
+        with self.assertRaises(ValueError):
+            evidence_gated_service_date(event, MATTER, graph=graph, event_id='E1', calendar_version=calendar_evidence.VERSION,
+                                        checked_on=calendar_evidence.CHECKED_ON)
 
     def test_pdf_without_extractable_text_stays_blocked(self):
         try:

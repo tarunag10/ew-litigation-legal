@@ -9,7 +9,7 @@ class EventContractTests(unittest.TestCase):
         result = migrate_event(source)
         self.assertEqual(result['original'], source)
         self.assertEqual(result['event']['schema_version'], 2)
-        self.assertEqual(validate_event_v2(result['event'], MATTER)['status'], 'provisional_human_review_required')
+        self.assertEqual(validate_event_v2(result['event'], MATTER)['status'], 'blocked')
         result['event']['evidence'][0]['quote'] = 'different'
         self.assertEqual(source, EVENT)
         self.assertFalse(validate_event_v2(result['event'], MATTER)['valid'])

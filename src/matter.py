@@ -4,6 +4,7 @@ import sys
 from datetime import date
 from .evidence_anchor import validate_anchor
 from .conflicts import compare_claims, finding_claims
+from .rule_register import assess_authority
 
 ROUTES = {"part8", "company-restoration", "company-charge", "unknown"}
 STATUSES = {"evidenced", "asserted", "missing", "unverified", "conflicting"}
@@ -110,6 +111,9 @@ def _validate(record):
         for aid in auths:
             if not isinstance(aid, str) or aid not in authorities:
                 errors.append("unknown authority: " + key)
+            elif kind == "legal":
+                assessment = assess_authority(authorities[aid], record, record.get("as_of"))
+                blockers.extend("finding " + key + ": " + b for b in assessment["blockers"])
     claim_errors, claim_blockers = compare_claims(finding_claims(record))
     errors.extend(claim_errors)
     blockers.extend(claim_blockers)
