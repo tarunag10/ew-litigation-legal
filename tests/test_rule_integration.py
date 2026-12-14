@@ -66,6 +66,20 @@ class AuthorityIntegrationTests(unittest.TestCase):
         self.auth['rule_version_id'] = 'unknown'
         self.assertIn('research.authority: unknown rule version', evidence_handoffs.validate(self.matter, handoffs(), SCOPES)['blockers'])
 
+    def test_deadline_uses_validated_london_date_at_timezone_boundary(self):
+        event = read('event-synthetic.json')
+        event.update(authority_ids=['A1'], timestamp='2026-01-01T00:30:00+09:00', time_zone='Asia/Tokyo')
+        result = deadline_record.validate(event, self.matter)
+        self.assertTrue(result['valid'])
+        self.assertTrue(result['uk_local_time']['timestamp'].startswith('2025-12-31'))
+        self.assertNotIn('version outside effective interval', ' '.join(result['blockers']))
+        event.update(timestamp='2026-01-01T09:00:00+09:00')
+        self.assertIn('version outside effective interval', ' '.join(deadline_record.validate(event, self.matter)['blockers']))
+        event.update(time_zone='Europe/London')
+        result = deadline_record.validate(event, self.matter)
+        self.assertFalse(result['valid'])
+        self.assertIn('event date unavailable', ' '.join(result['blockers']))
+
     def test_authority_version_must_match_url_and_pinpoint(self):
         finding = self.matter['findings'][0]
         finding.update(kind='legal', authority_ids=['A1'], event_date='2024-01-01')
