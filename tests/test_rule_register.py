@@ -40,5 +40,29 @@ class RuleRegisterTests(unittest.TestCase):
     def test_unregistered_host_and_unknown_version(self):
         self.row['url'] = 'https://example.com/authority'
         self.assertTrue(any('unregistered host' in x for x in audit(self.registry, SOURCES)))
-        self.row['url'] = 'https://www.justice.gov.uk/test'
+        self.row['url'] = SOURCES[[s['id'] for s in SOURCES].index(self.row['source_id'])]['url']
         self.assertIn('unknown rule version', assess(self.registry, SOURCES, 'missing', '2024-01-01', 'england-and-wales')['blockers'])
+
+    def test_malformed_identifiers_are_validation_errors(self):
+        for field in ('version_id', 'source_id'):
+            for value in ([], {}, None):
+                reg = copy.deepcopy(self.registry); reg['rules'][0][field] = value
+                self.assertTrue(audit(reg, SOURCES))
+                self.assertEqual(assess(reg, SOURCES, self.version, '2024-01-01', 'england-and-wales')['status'], 'blocked')
+        for value in ([], {}, None):
+            sources = copy.deepcopy(SOURCES); sources[0]['id'] = value
+            self.assertTrue(audit(self.registry, sources))
+
+    def test_registered_source_must_match_url(self):
+        self.assertEqual(audit(self.registry, SOURCES), [])
+        self.row['url'] = 'https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part07'
+        self.assertTrue(any('URL does not match' in e for e in audit(self.registry, SOURCES)))
+        self.row['url'] = 'https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part06?redirect=elsewhere'
+        self.assertTrue(any('URL does not match' in e for e in audit(self.registry, SOURCES)))
+
+    def test_availability_is_tristate(self):
+        unverified = assess(self.registry, SOURCES, self.version, '2024-01-01', 'england-and-wales')
+        self.assertIn('authority availability unverified at point of use', unverified['blockers'])
+        self.assertNotIn('authority unavailable at point of use', unverified['blockers'])
+        self.assertIn('authority unavailable at point of use', self.check(available=False)['blockers'])
+        self.assertNotIn('authority availability unverified at point of use', self.check()['blockers'])

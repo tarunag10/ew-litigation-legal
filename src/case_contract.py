@@ -34,7 +34,7 @@ def _unknown_graph_fields(graph):
     if isinstance(matter, dict):
         if 'synthetic' in matter and type(matter['synthetic']) is not bool:
             errors.append('invalid synthetic flag')
-        for field, allowed in (('documents', 'id version status text matter_id superseded text_sha256 locations_complete locations source_base64 source_sha256 source_format visual_reviews'), ('authorities', 'id status checked_on url pinpoint'), ('findings', 'key kind status value severity urgency evidence authority_ids claim_id claim_value')):
+        for field, allowed in (('documents', 'id version status text matter_id superseded text_sha256 locations_complete locations source_base64 source_sha256 source_format visual_reviews'), ('authorities', 'id status checked_on url pinpoint rule_version_id'), ('findings', 'key kind status value severity urgency evidence authority_ids claim_id claim_value event_date')):
             items = matter.get(field)
             if isinstance(items, list):
                 for item in items:

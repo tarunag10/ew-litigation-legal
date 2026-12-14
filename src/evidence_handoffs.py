@@ -1,6 +1,7 @@
 """Evidence-linked handoff checks; no execution, authenticity or legal approval."""
 from .matter import validate as validate_matter
 from .evidence_anchor import validate_anchor
+from .rule_register import assess_authority
 from .team import CHECKS, ROLES
 
 # Process checks may be described without a matter-document quote. The fact of
@@ -77,8 +78,13 @@ def validate(matter, handoffs, scopes):
                 for aid in auths:
                     if not isinstance(aid, str) or aid not in authorities:
                         errors.append('unknown authority: ' + name)
-                    elif authorities[aid].get('status') != 'verified' or authorities[aid].get('checked_on') != matter.get('as_of'):
-                        blockers.append('unverified authority: ' + name)
+                    else:
+                        if authorities[aid].get('status') != 'verified' or authorities[aid].get('checked_on') != matter.get('as_of'):
+                            blockers.append('unverified authority: ' + name)
+                        # Handoffs do not identify a legally relevant date; do not
+                        # substitute the research date or guess from finding keys.
+                        assessment = assess_authority(authorities[aid], matter, None)
+                        blockers.extend(name + ': ' + b for b in assessment['blockers'])
         return {'valid': not errors, 'status': 'blocked' if errors or blockers else 'provisional_human_review_required',
                 'errors': sorted(set(errors)), 'blockers': sorted(set(blockers)), 'human_review_required': True,
                 'execution_verified': False, 'independent_qa_verified': False}

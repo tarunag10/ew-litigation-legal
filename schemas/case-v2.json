@@ -241,6 +241,10 @@
                       "pinpoint": {
                         "type": "string",
                         "pattern": "\\S"
+                      },
+                      "rule_version_id": {
+                        "type": "string",
+                        "pattern": "\\S"
                       }
                     },
                     "additionalProperties": false,
@@ -350,6 +354,10 @@
                       "claim_value": {
                         "type": "string",
                         "minLength": 1
+                      },
+                      "event_date": {
+                        "type": "string",
+                        "format": "date"
                       }
                     },
                     "additionalProperties": false,

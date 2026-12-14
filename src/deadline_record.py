@@ -123,7 +123,8 @@ def validate(record, matter):
                 elif available[ident].get('status') != 'verified' or available[ident].get('checked_on') != matter.get('as_of'):
                     blockers.append('authority requires point-of-use verification')
                 if isinstance(ident, str) and ident in available:
-                    assessment = assess_authority(available[ident], matter, record.get('timestamp', '')[:10])
+                    event_date = record['timestamp'][:10] if _valid_timestamp(record.get('timestamp')) else None
+                    assessment = assess_authority(available[ident], matter, event_date)
                     blockers.extend('authority ' + ident + ': ' + b for b in assessment['blockers'])
         if not isinstance(record.get('reviewer'), str) or not record['reviewer'].strip():
             blockers.append('reviewer not recorded')

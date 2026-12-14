@@ -59,6 +59,8 @@ def _validate(record):
                 if not isinstance(item.get("text"), str):
                     errors.append("document text must be supplied explicitly: " + ident)
             else:
+                if 'rule_version_id' in item and (not isinstance(item['rule_version_id'], str) or not item['rule_version_id'].strip()):
+                    errors.append('invalid rule version id: ' + ident)
                 if item.get("status") not in {"verified", "unverified", "superseded"}:
                     errors.append("invalid authority status: " + ident)
                 if item.get("status") != "verified" or not _date(item.get("checked_on")) or item.get("checked_on") != record.get("as_of"):
@@ -88,6 +90,8 @@ def _validate(record):
             errors.append("invalid finding status or kind: " + key)
         if not isinstance(finding.get("value"), str) or not finding["value"].strip():
             errors.append("finding missing value: " + key)
+        if 'event_date' in finding and not _date(finding['event_date']):
+            errors.append('invalid finding event date: ' + key)
         if finding.get("severity") not in {"routine", "material", "critical"} or finding.get("urgency") not in {"normal", "urgent", "unknown"}:
             errors.append("invalid severity or urgency: " + key)
         if status != "evidenced" or finding.get("severity") == "critical" or finding.get("urgency") in {"urgent", "unknown"}:
@@ -112,7 +116,7 @@ def _validate(record):
             if not isinstance(aid, str) or aid not in authorities:
                 errors.append("unknown authority: " + key)
             elif kind == "legal":
-                assessment = assess_authority(authorities[aid], record, record.get("as_of"))
+                assessment = assess_authority(authorities[aid], record, finding.get('event_date'))
                 blockers.extend("finding " + key + ": " + b for b in assessment["blockers"])
     claim_errors, claim_blockers = compare_claims(finding_claims(record))
     errors.extend(claim_errors)

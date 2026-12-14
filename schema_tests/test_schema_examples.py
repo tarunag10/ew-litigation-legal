@@ -3,6 +3,7 @@ import copy
 import json
 import unittest
 from pathlib import Path
+import rfc3339_validator  # Required: jsonschema otherwise silently skips date-time validation.
 
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
@@ -33,6 +34,26 @@ def validator(name):
 
 
 class SchemaExamples(unittest.TestCase):
+    def test_rule_version_and_event_date_contract(self):
+        case = read('examples/case-v2-synthetic.json')
+        matter = case['graph']['matter']
+        matter['authorities'] = [{'id': 'A1', 'status': 'verified', 'checked_on': matter['as_of'],
+                                  'url': 'https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part06',
+                                  'pinpoint': '6.14', 'rule_version_id': 'cpr.6.14@undated'}]
+        finding = matter['findings'][0]
+        finding.update(kind='legal', authority_ids=['A1'], event_date='2024-01-01')
+        self.assertTrue(validator('case-v2.json').is_valid(case))
+        self.assertTrue(validate_case(case)['valid'])
+        self.assertNotIn('unknown rule version', ' '.join(validate_case(case)['blockers']))
+        for field, value in [('event_date', '2024-02-30'), ('event_date', None)]:
+            bad = copy.deepcopy(case); bad['graph']['matter']['findings'][0][field] = value
+            self.assertFalse(validator('case-v2.json').is_valid(bad))
+            self.assertFalse(validate_case(bad)['valid'])
+        for value in ['', [], None]:
+            bad = copy.deepcopy(case); bad['graph']['matter']['authorities'][0]['rule_version_id'] = value
+            self.assertFalse(validator('case-v2.json').is_valid(bad))
+            self.assertFalse(validate_case(bad)['valid'])
+
     def test_graph_and_blocked_case_validate_in_schema_and_runtime(self):
         graph = read('examples/case-graph-synthetic.json')
         case = read('examples/case-v2-synthetic.json')

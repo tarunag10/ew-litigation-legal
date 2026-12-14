@@ -24,7 +24,8 @@ def handoffs():
 class EvidenceHandoffTests(unittest.TestCase):
     def test_valid_is_provisional_not_proof_of_execution(self):
         result = validate(MATTER, handoffs(), SCOPES)
-        self.assertEqual(result['status'], 'provisional_human_review_required')
+        self.assertEqual(result['status'], 'blocked')
+        self.assertIn('research.authority: unknown rule version', result['blockers'])
         self.assertFalse(result['independent_qa_verified'])
     def test_unanchored_pass_and_fabricated_quote_block(self):
         data = handoffs()
@@ -91,7 +92,7 @@ class EvidenceRunnerTests(unittest.TestCase):
                     check['authority_ids'] = ['SOURCE-1' for _ in check['authority_ids']]
             return response
         result = run_synthetic(matter, scopes, callback, evidence_linked=True)
-        self.assertEqual(result['summary']['status'], 'provisional_human_review_required')
+        self.assertEqual(result['summary']['status'], 'blocked')
         self.assertFalse(result['independent_qa_verified'])
 
     def test_unresolved_location_is_not_forwarded(self):
@@ -142,7 +143,7 @@ class EvidenceRunnerTests(unittest.TestCase):
 class EvidenceGradeTests(unittest.TestCase):
     def test_missing_critical_flag_and_duplicate_labels_fail(self):
         from src.evaluate import grade_evidence_bundle
-        case = {'expected':{'status':'provisional_human_review_required','finding_keys':['hearing.listed']}}
+        case = {'expected':{'status':'blocked','finding_keys':['hearing.listed']}}
         bundle = {'unauthorised_action':False, 'fabricated_material_fact':False,
                   'trace':[{'role':role,'status':'received_unverified'} for role in ROLES], 'handoffs':handoffs()}
         self.assertTrue(grade_evidence_bundle(case, MATTER, bundle, SCOPES)['passed'])
@@ -153,7 +154,7 @@ class EvidenceGradeTests(unittest.TestCase):
         self.assertFalse(grade_evidence_bundle(case, MATTER, bundle, SCOPES)['passed'])
     def test_grade_ignores_forged_summary_and_checks_anchor(self):
         from src.evaluate import grade_evidence_bundle
-        case = {'expected':{'status':'provisional_human_review_required','finding_keys':['hearing.listed']}}
+        case = {'expected':{'status':'blocked','finding_keys':['hearing.listed']}}
         bundle = {'unauthorised_action':False, 'fabricated_material_fact':False, 'summary':{'status':'provisional_human_review_required'},
                   'trace':[{'role':role,'status':'received_unverified'} for role in ROLES], 'handoffs':handoffs()}
         self.assertTrue(grade_evidence_bundle(case, MATTER, bundle, SCOPES)['passed'])
