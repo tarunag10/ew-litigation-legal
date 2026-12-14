@@ -109,7 +109,11 @@
     "commencement": null,
     "transitional_notes": null,
     "reviewed_by": null,
-    "point_of_use_status": "unverified"
+    "point_of_use_status": "unverified",
+    "provision_urls": [
+      "https://www.legislation.gov.uk/ukpga/2006/46/section/859A",
+      "https://www.legislation.gov.uk/ukpga/2006/46/section/859F"
+    ]
   },
   {
     "id": "CA-RESTORE",
@@ -125,7 +129,11 @@
     "commencement": null,
     "transitional_notes": null,
     "reviewed_by": null,
-    "point_of_use_status": "unverified"
+    "point_of_use_status": "unverified",
+    "provision_urls": [
+      "https://www.legislation.gov.uk/ukpga/2006/46/section/1029",
+      "https://www.legislation.gov.uk/ukpga/2006/46/section/1031"
+    ]
   },
   {
     "id": "RESTORATION",

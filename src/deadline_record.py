@@ -123,7 +123,10 @@ def validate(record, matter):
                 elif available[ident].get('status') != 'verified' or available[ident].get('checked_on') != matter.get('as_of'):
                     blockers.append('authority requires point-of-use verification')
                 if isinstance(ident, str) and ident in available:
-                    assessment = assess_authority(available[ident], matter, record.get('timestamp', '')[:10])
+                    # Use the validated London calendar date. If the named zone
+                    # cannot be reconciled, temporal coverage remains unresolved.
+                    event_date = uk_local_time['timestamp'][:10] if uk_local_time else None
+                    assessment = assess_authority(available[ident], matter, event_date)
                     blockers.extend('authority ' + ident + ': ' + b for b in assessment['blockers'])
         if not isinstance(record.get('reviewer'), str) or not record['reviewer'].strip():
             blockers.append('reviewer not recorded')
