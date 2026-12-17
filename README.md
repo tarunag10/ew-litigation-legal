@@ -11,3 +11,5 @@ The source watcher monitors registered public pages and queues observations for 
 Published for viewing and research reference. All rights reserved; see [LICENSE](LICENSE), subject to applicable law, platform terms and third-party rights.
 
 PDF page review and comparison of explicitly identified conflicting claims are documented in [PDF visual review and conflicts](docs/PDF_VISUAL_REVIEW_AND_CONFLICTS.md). Review records are supplied attestations, not proof of reviewer identity, legal relevance or approval. Evidence-gated service calculations require the matching case graph and remain subject to human review.
+
+For [court bundle navigation checks](practice/BUNDLES.md), select first-sheet or main-content numbering under the applicable directions. The optional offline PDF checker inspects footer text, numeric index links and specified bookmark targets without altering the bundle.

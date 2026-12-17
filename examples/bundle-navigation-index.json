@@ -1,0 +1,8 @@
+{
+  "index_pages": 2,
+  "links": [
+    {"index_sheet": 1, "printed_pages": [3, 4]},
+    {"index_sheet": 2, "printed_pages": [5]}
+  ],
+  "bookmarks": {"Fictional statement": 5}
+}
