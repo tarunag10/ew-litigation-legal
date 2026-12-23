@@ -1,0 +1,14 @@
+{
+  "category": "C05",
+  "day": "2026-10-01",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "acknowledgment",
+    "trigger": "claim_served",
+    "jurisdiction_contested": false
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

@@ -138,3 +138,63 @@ class DecisionTests(unittest.TestCase):
                                       cwd=ROOT, text=True, capture_output=True)
                 self.assertEqual(proc.returncode, code, proc.stderr)
                 self.assertEqual(json.loads(proc.stdout)['status'], 'blocked')
+
+
+class HistoryTests(unittest.TestCase):
+    def setUp(self):
+        from src.authority_ledger import Ledger
+        from src.source_watch_engine import initial_state, advance
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.store = Ledger(Path(tmp.name) / 'history', create=True)
+        fixture = DecisionTests()
+        fixture.setUp()
+        self.scope = fixture.request
+        self.references = dict(register=fixture.register, sources=fixture.sources)
+        self.item = fixture.evidence['decision']
+        self.start = initial_state({'CPR6': fixture.row['url']}, {'CPR6': 'a'*64}, 'fixture')
+
+        def scan(value, day='2026-12-23'):
+            return advance(self.start, dict(fingerprints={'CPR6': value*64},
+                                            retrieval={'CPR6': 'ok'}), [], day)['state']
+        self.scan = scan
+
+    def resolve(self, state):
+        return self.store.resolve(self.scope, state, **self.references)
+
+    def test_revocation_does_not_resurrect_old_decisions(self):
+        import sqlite3
+        self.store.append(self.item)
+        self.assertEqual(self.resolve(self.scan('a'))['matching_version_id'], 'fictional-v1')
+        self.assertIn('observation_stale', self.resolve(self.scan('a', '2026-12-22'))['blockers'])
+        self.assertIn('source_unresolved', self.resolve(self.scan('b'))['blockers'])
+        self.store.append(dict(self.item, state='revoked', decision_id='D2'))
+        self.assertIsNone(self.resolve(self.scan('a'))['matching_version_id'])
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.store.append(self.item)
+        with self.assertRaises(ValueError):
+            self.store.append(dict(self.item, decision_id='D3', reviewed_on='2026-12-21'))
+
+    def test_corruption_and_malformed_rows(self):
+        from contextlib import closing
+        for change in [dict(state='revoked'), dict(reviewed_open_end=1), dict(extra='x')]:
+            with self.assertRaises(ValueError):
+                self.store.append(dict(self.item, **change))
+        self.store.append(self.item)
+        with closing(self.store.connect()) as db, db:
+            db.execute("UPDATE history SET chain='invalid'")
+        with self.assertRaises(ValueError):
+            self.resolve(self.scan('a'))
+
+    def test_private_dependency_impact(self):
+        from src.authority_ledger import impact
+        case = load_file(ROOT / 'examples/workspace-case-synthetic.json')
+        matter = case['graph']['matter']
+        row = load_file(REGISTER)['rules'][0]
+        matter['authorities'].append(dict(id='T1', status='verified', checked_on=matter['as_of'],
+                                          rule_version_id=row['version_id'], url=row['url'], pinpoint='6.14'))
+        matter['findings'][0]['authority_ids'] = ['T1']
+        self.assertEqual(impact(case, self.scan('a', matter['as_of']))['requires_recheck'], [])
+        report = impact(case, self.scan('b', matter['as_of']))
+        self.assertEqual([r['subject_type'] for r in report['requires_recheck']], ['action','authority','finding'])
+        self.assertNotIn('hearing listed', json.dumps(report))

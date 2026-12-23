@@ -5,89 +5,64 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  issues: write
+  actions: read
 concurrency:
   group: litigation-source-watch
   cancel-in-progress: false
 jobs:
   source-watch:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - name: Restore previous technical fingerprints
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: source-snapshots/baseline.json
-          key: litigation-source-visible-v2-${{ github.run_id }}
-          restore-keys: litigation-source-visible-v2-
-      - name: Fetch and compare registered public sources
-        run: |
-          mkdir -p source-snapshots
-          if ! test -s source-snapshots/baseline.json && test -s knowledge/source-baseline-recovery.json; then
-            cp knowledge/source-baseline-recovery.json source-snapshots/baseline.json
-          fi
-          test -s source-snapshots/baseline.json || { echo 'Source baseline unavailable: restore from a retained report before monitoring'; exit 1; }
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          from datetime import datetime, timezone
-          from src.source_watch import apply_review_decisions, compare, fetch_registered, retained_baseline, validate_watch_inputs
-          from src.source_registry import audit
-          from src.source_review_queue import build_queue
-          root = Path('source-snapshots')
-          previous = json.loads((root / 'baseline.json').read_text())
-          registry = json.loads(Path('sources.json').read_text())
-          ids = json.loads(Path('knowledge/source-watch.json').read_text())['source_ids']
-          decisions = json.loads(Path('knowledge/source-review-decisions.json').read_text())
-          enrolments = json.loads(Path('knowledge/source-enrolments.json').read_text())
-          as_of = datetime.now(timezone.utc).date().isoformat()
-          if not audit(registry, as_of)['valid']:
-              raise ValueError('invalid source registry')
-          if not set(ids) <= {item['id'] for item in registry}:
-              raise ValueError('watch list contains an unknown source')
-          validate_watch_inputs(previous, ids, decisions, enrolments, as_of)
-          fetched = fetch_registered(ids, allow_network=True, include_status=True)
-          current = fetched['fingerprints']
-          previous = apply_review_decisions(previous, current, decisions, as_of, enrolments)
-          report = compare(previous, current)
-          queue = build_queue(report, registry, fetched['retrieval'])
-          (root / 'observed.json').write_text(json.dumps(fetched, indent=2) + '\n')
-          (root / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
-          (root / 'review-queue.json').write_text(json.dumps(queue, indent=2) + '\n')
-          (root / 'baseline.json').write_text(json.dumps(retained_baseline(previous, current), indent=2) + '\n')
-          print('Sources:', len(ids), 'Human review or retry:', len(queue))
-          for row in queue:
-              print(row['source_id'], row['status'], row['retrieval_status'])
-          PY
-      - name: Maintain public-source review issue on main
-        if: always() && github.ref == 'refs/heads/main' && hashFiles('source-snapshots/review-queue.json') != ''
+      - name: Restore the previous main run, including pending observations
         env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python -m src.github_review_issue source-snapshots/review-queue.json
-      - name: Fail when a review or retrieval retry is required
-        if: always() && hashFiles('source-snapshots/review-queue.json') != ''
+          GH_TOKEN: ${{ github.token }}
+        run: python -m src.source_watch_restore
+      - name: Monitor public sources and deadline references
         run: |
-          python - <<'PY'
-          import json
-          with open('source-snapshots/review-queue.json') as f:
-              queue = json.load(f)
-          if queue:
-              raise SystemExit('Source review or retry required; no legal conclusions were changed')
-          PY
-      - name: Save retained technical baseline
-        if: always() && hashFiles('source-snapshots/report.json') != ''
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: source-snapshots/baseline.json
-          key: litigation-source-visible-v2-${{ github.run_id }}
-      - name: Retain technical reports
-        if: always()
+          python -m src.source_watch_engine --output source-snapshots --allow-network || test "$?" = 2
+          python -m src.source_watch_engine --output source-snapshots/clocks --clocks --allow-network || test "$?" = 2
+      - name: Retain replayable technical evidence before issue publication
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: public-source-watch
-          path: source-snapshots/*.json
-          if-no-files-found: warn
+          path: source-snapshots/
+          if-no-files-found: error
+          overwrite: true
+  publish:
+    needs: source-watch
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Publish the public review queue and flag unresolved observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name public-source-watch --dir source-snapshots
+          python3 - <<'PY'
+          from src.json_input import load_file
+          from src.github_review_issue import sync
+          import os
+          queue = load_file('source-snapshots/review-queue.json')
+          clocks = load_file('source-snapshots/clocks/review-queue.json')
+          if queue:
+              sync(queue, os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_TOKEN'], allow_create=False)
+          if queue or clocks:
+              raise SystemExit('Public source observations require human review or retry')
+          PY

@@ -1,0 +1,15 @@
+{
+  "category": "C03",
+  "day": "2027-03-25",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "deemed_claim",
+    "trigger": "relevant_step",
+    "document_class": "claim_form",
+    "territory": "england-and-wales"
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

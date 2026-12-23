@@ -1,0 +1,15 @@
+{
+  "category": "C09",
+  "day": "2026-10-01",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "relevant_period",
+    "trigger": "offer_made",
+    "specified_days": 21,
+    "trial": "not_listed"
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

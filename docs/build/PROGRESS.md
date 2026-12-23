@@ -12,3 +12,7 @@ Baseline 6191bb5, 23 December 2026. Check the implementing commit and CI before 
 | B08 | src/service_matrix.py checks supplied recipient inventories. The workspace packet combines current controls | Complete recipient discovery, operative order analysis, all service methods and eligibility |
 
 Start the next session at B03 for durable issue records. B04, B06 and B08 are partial prototypes. Do not mark them completed in the selector. Keep B05 and B09 dependent on the reviewed authority work. See the [walkthrough](../WORKSPACE_PILOT.md) and [queue](01-delivery.md).
+
+## Authority and clock increment
+
+B04 adds a local diagnostic ledger and case impact projection. B05 adds replayable monitoring of separate general and clock registries with digest-bound recovery. B09 adds bounded previews across C01–C16 and a Lean comparison bridge. See [scope and adverse cases](../DEADLINE_ENGINE.md). Keep these tickets open for authenticated review, dated proposition evidence, live recovery validation, clause and recipient binding, comprehensive exceptions and approved legal oracles. No acceptance or matter-specific clearance is implied.

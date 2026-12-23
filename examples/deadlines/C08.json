@@ -1,0 +1,16 @@
+{
+  "category": "C08",
+  "day": "2026-10-01",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "witness",
+    "trigger": "order_served",
+    "days": 14,
+    "direction": "forward",
+    "exclude_event": false
+  },
+  "orders": "operative",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

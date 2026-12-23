@@ -1,0 +1,228 @@
+[
+  {
+    "id": "CPR2",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02",
+    "categories": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11"
+    ]
+  },
+  {
+    "id": "CPR3",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part03",
+    "categories": [
+      "C10"
+    ]
+  },
+  {
+    "id": "CPR6",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part06",
+    "categories": [
+      "C03",
+      "C04"
+    ]
+  },
+  {
+    "id": "CPR7",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part07",
+    "categories": [
+      "C02",
+      "C03"
+    ]
+  },
+  {
+    "id": "CPR8",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part08",
+    "categories": [
+      "C05"
+    ]
+  },
+  {
+    "id": "CPR10",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part10",
+    "categories": [
+      "C06"
+    ]
+  },
+  {
+    "id": "CPR15",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part15",
+    "categories": [
+      "C06"
+    ]
+  },
+  {
+    "id": "CPR20",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part20",
+    "categories": [
+      "C06"
+    ]
+  },
+  {
+    "id": "CPR23",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part23",
+    "categories": [
+      "C07"
+    ]
+  },
+  {
+    "id": "CPR36",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36",
+    "categories": [
+      "C09"
+    ]
+  },
+  {
+    "id": "CPR47",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-47-procedure-for-detailed-assessment",
+    "categories": [
+      "C10"
+    ]
+  },
+  {
+    "id": "CPR52",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part52",
+    "categories": [
+      "C11"
+    ]
+  },
+  {
+    "id": "EW-HOLIDAYS",
+    "url": "https://www.gov.uk/bank-holidays",
+    "categories": [
+      "C01",
+      "C03",
+      "C04",
+      "C07",
+      "C08"
+    ]
+  },
+  {
+    "id": "CLOCK-C12-859A",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/859A",
+    "categories": [
+      "C12"
+    ]
+  },
+  {
+    "id": "CLOCK-C12-859B",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/859B",
+    "categories": [
+      "C12"
+    ]
+  },
+  {
+    "id": "CLOCK-C12-859E",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/859E",
+    "categories": [
+      "C12"
+    ]
+  },
+  {
+    "id": "CLOCK-C12-859F",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/859F",
+    "categories": [
+      "C12"
+    ]
+  },
+  {
+    "id": "CLOCK-C13-1024",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/1024",
+    "categories": [
+      "C13"
+    ]
+  },
+  {
+    "id": "CLOCK-C13-1030",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/1030",
+    "categories": [
+      "C13"
+    ]
+  },
+  {
+    "id": "CLOCK-C14-5",
+    "url": "https://www.legislation.gov.uk/ukpga/1980/58/section/5",
+    "categories": [
+      "C14"
+    ]
+  },
+  {
+    "id": "CLOCK-C14-2",
+    "url": "https://www.legislation.gov.uk/ukpga/1980/58/section/2",
+    "categories": [
+      "C14"
+    ]
+  },
+  {
+    "id": "CLOCK-C14-8",
+    "url": "https://www.legislation.gov.uk/ukpga/1980/58/section/8",
+    "categories": [
+      "C14"
+    ]
+  },
+  {
+    "id": "CLOCK-C15-29A",
+    "url": "https://www.legislation.gov.uk/ukpga/Eliz2/2-3/56/section/29A",
+    "categories": [
+      "C15"
+    ]
+  },
+  {
+    "id": "CLOCK-C15-29B",
+    "url": "https://www.legislation.gov.uk/ukpga/Eliz2/2-3/56/section/29B",
+    "categories": [
+      "C15"
+    ]
+  },
+  {
+    "id": "CLOCK-C15-25",
+    "url": "https://www.legislation.gov.uk/ukpga/Eliz2/2-3/56/section/25",
+    "categories": [
+      "C15"
+    ]
+  },
+  {
+    "id": "CLOCK-C15-26",
+    "url": "https://www.legislation.gov.uk/ukpga/Eliz2/2-3/56/section/26",
+    "categories": [
+      "C15"
+    ]
+  },
+  {
+    "id": "CLOCK-C16-CPR54",
+    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part54",
+    "categories": [
+      "C16"
+    ]
+  },
+  {
+    "id": "CLOCK-C16-IR10-4",
+    "url": "https://www.legislation.gov.uk/uksi/2016/1024/rule/10.4/2026-07-16/data.html",
+    "categories": [
+      "C16"
+    ]
+  },
+  {
+    "id": "CLOCK-C16-123",
+    "url": "https://www.legislation.gov.uk/ukpga/1986/45/section/123",
+    "categories": [
+      "C16"
+    ]
+  },
+  {
+    "id": "CLOCK-C16-268",
+    "url": "https://www.legislation.gov.uk/ukpga/1986/45/section/268",
+    "categories": [
+      "C16"
+    ]
+  }
+]
