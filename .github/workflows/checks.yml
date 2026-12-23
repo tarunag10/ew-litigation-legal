@@ -36,6 +36,7 @@ jobs:
           python docs/build/check_plan.py
           python -m src.legal_eval controls
           python -m src.clock_eval
+          python -m src.docket_eval
           python -m src.citation_eval
       - name: Exercise desktop case review on a virtual display
         if: matrix.python-version == '3.12'

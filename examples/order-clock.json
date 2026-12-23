@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "matter_id": "SYN-001",
+  "recipient": "R1",
+  "capacity": "respondent",
+  "obligation_id": "EVIDENCE",
+  "order_id": "ORD2",
+  "clause_id": "C4",
+  "time_zone": "Europe/London",
+  "office": null,
+  "exceptions": [],
+  "prior_dependency_sha256": null
+}

@@ -34,6 +34,19 @@ def validator(name):
 
 
 class SchemaExamples(unittest.TestCase):
+    def test_matrix_and_order_examples(self):
+        schema = validator('service-matrix-v3.json')
+        row = read('examples/workspace-matrix-v3.json')
+        schema.validate(row)
+        row.pop('inventory')
+        self.assertFalse(schema.is_valid(row))
+        v2 = validator('case-v2.json')
+        case = read('examples/order-case.json')
+        v2.validate(case)
+        case['graph']['matter']['route']='part7'
+        v2.validate(case)
+        self.assertTrue(validate_case(case)['valid'])
+
     def test_exhibit_schema_and_integrity(self):
         from src.workspace import intake
         case = read('examples/workspace-case-synthetic.json')

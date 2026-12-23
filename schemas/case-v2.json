@@ -53,6 +53,7 @@
                 },
                 "route": {
                   "enum": [
+                    "part7",
                     "part8",
                     "company-restoration",
                     "company-charge",

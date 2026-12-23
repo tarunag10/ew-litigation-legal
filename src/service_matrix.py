@@ -1,5 +1,7 @@
-"""Offline v2 evidence inventory. No service, legal approval or date calculation."""
+"""Offline v2 and v3 evidence inventory. No service, legal approval or date calculation."""
 import argparse
+import base64
+from hashlib import sha256
 import json
 from datetime import timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -173,10 +175,178 @@ def _review(case, matrix):
     return _result(errors, blockers, rows)
 
 
+def _inventory(matrix, matter, parties, docs, errors, gaps):
+    """Reconcile the supplied party roster independently of any attempt."""
+    observed, expected = set(), {}
+    entries = matrix['inventory']
+    _require(isinstance(entries,list) and len(entries)<=500)
+    for entry in entries:
+        _fields(entry,'recipient capacity required exclusion')
+        who = entry['recipient']
+        _require(who in parties and who not in observed and _text(entry['capacity']))
+        observed.add(who)
+        if parties[who]!=entry['capacity']:
+            gaps.append(who+': capacity differs from case')
+        packs = entry['required']
+        _require(isinstance(packs,list) and len(packs)<=500)
+        if not packs:
+            scope = dict(record='excluded',matter_id=matter['matter_id'],recipient=who,
+                         capacity=entry['capacity'],court=matter['court'],route=matter['route'],
+                         as_of=matter['as_of'])
+            _anchor(entry['exclusion'],who+': exclusion evidence',docs,matter['matter_id'],errors,gaps,scope)
+        else:
+            _require(entry['exclusion'] is None)
+        for pack in packs:
+            _fields(pack,'id primary annexes documents')
+            q,primary,annexes,versions = (pack[k] for k in ('id','primary','annexes','documents'))
+            _require(_text(q) and q not in expected and len(expected)<500 and _text(primary))
+            _require(isinstance(annexes,list) and all(map(_text,annexes))
+                     and len(set(annexes))==len(annexes) and primary not in annexes)
+            _require(isinstance(versions,dict) and 1<=len(versions)<=100
+                     and all(_text(k) and _text(v) for k,v in versions.items()))
+            if set(versions)!={primary,*annexes}:
+                gaps.append(q+': inconsistent primary or annex inventory')
+            expected[q] = (who,entry['capacity'],pack)
+    gaps.extend(who+': party not reconciled' for who in sorted(parties.keys()-observed))
+    return expected
+
+
+def _source_integrity(doc, mid):
+    """Check pack bytes separately from the scope attestation and its source."""
+    encoded = doc.get('source_base64')
+    if (doc.get('matter_id')!=mid or doc.get('locations_complete') is not True
+            or not isinstance(encoded,str) or not 0<len(encoded)<=13_333_336):
+        return False
+    try:
+        raw = base64.b64decode(encoded,validate=True)
+    except ValueError:
+        return False
+    if not raw or len(raw)>10_000_000 or sha256(raw).hexdigest()!=doc.get('source_sha256'):
+        return False
+    text = doc['text'].encode()
+    if sha256(text).hexdigest()!=doc.get('text_sha256'):
+        return False
+    if doc.get('source_format')=='text':
+        return raw==text and bool(doc['text'].strip())
+    if doc.get('source_format')!='pdf' or not raw.startswith(b'%PDF-'):
+        return False
+    # Reuse the intake worker's size, CPU, page and time bounds. An asserted
+    # coverage flag or a PDF header cannot establish that this copy is readable.
+    from .workspace.extract import extract
+    try:
+        pages,gaps,_,_,_ = extract(raw,'pdf',False)
+    except ValueError:
+        return False
+    expected = [{'locator':'page '+str(i),'text':page,'coverage':'complete'}
+                for i,page in enumerate(pages,1)]
+    return (all(page.strip() for page in pages) and set(gaps)<={'visual_review'}
+            and '\f'.join(pages)==doc['text'] and doc.get('locations')==expected)
+
+
+def _strict(case, matrix):
+    _fields(matrix,'schema_version matter_id snapshot_sha256 requirements attempts inventory checks')
+    _require(type(matrix['schema_version']) is int and matrix['schema_version']==3)
+    # Reuse every v2 check on the unchanged matrix fields, including case binding.
+    base = {k:matrix[k] for k in ('matter_id','snapshot_sha256','requirements','attempts')}
+    result = _review(case,dict(base,schema_version=2))
+    if not result['rows']:
+        return dict(result,matrix_version=3,inventory_gaps=['case or matrix unavailable'])
+    graph = case['graph']
+    matter = graph['matter']
+    mid = matter['matter_id']
+    parties = {p['id']:p['role'] for p in graph['parties']}
+    docs = {d['id']:d for d in matter['documents']}
+    errors,blockers,gaps = result['errors'],result['blockers'],[]
+    expected = _inventory(matrix,matter,parties,docs,errors,gaps)
+    required,attempts = _index(matrix['requirements']),_index(matrix['attempts'])
+    _fields(matrix['checks'],'requirements attempts')
+    checks,records = _index(matrix['checks']['requirements']),_index(matrix['checks']['attempts'])
+    _require(checks.keys()<=required.keys() and records.keys()<=attempts.keys())
+    for q in sorted(expected.keys()-required.keys()):
+        gaps.append(expected[q][0]+': missing requirement '+q)
+    integrity = {}
+    for row in result['rows']:
+        q,a = row['requirement_id'],row['attempt_id']
+        req = required[q]
+        bad,missing = row['errors'],row['blockers']
+        detail,record = checks.get(q),records.get(a)
+        attempt = attempts.get(a)
+        row.update(source_timestamp=attempt['timestamp'] if attempt else None,
+                   time_zone=attempt['time_zone'] if attempt else None,london_receipt=None,step_kind=None)
+        if q not in expected:
+            missing.append('requirement absent from expected roster')
+        else:
+            who,capacity,pack = expected[q]
+            if (who,capacity)!=(req['recipient'],req['capacity']):
+                missing.append('recipient or capacity differs from expected roster')
+            if (pack['documents']!=req['documents']
+                    or set(req['documents'])!={pack['primary'],*pack['annexes']}):
+                missing.append('primary or annex versions differ from expected inventory')
+        if not detail:
+            missing.append('requirement checks missing')
+        if attempt and not record:
+            missing.append('attempt checks missing')
+        binding = None
+        if detail:
+            _fields(detail,'id representative address_changed address_review acceptance consent issued_copy')
+            _require(detail['representative'] is None or _text(detail['representative']))
+            _require(detail['address_changed'] is None or type(detail['address_changed']) is bool)
+            if detail['address_changed'] is not False:
+                missing.append('changed or unresolved address')
+            if detail['representative']=='unknown':
+                missing.append('representative unresolved')
+            hashes = {key:docs.get(key,{}).get('source_sha256') for key in req['documents']}
+            for key in hashes:
+                if key not in integrity:
+                    integrity[key] = _source_integrity(docs.get(key,{}),mid)
+                if not integrity[key]:
+                    missing.append('document source or coverage unknown: '+key)
+            scope = {k:req[k] for k in SCOPE}
+            scope.update(matter_id=mid,requirement_id=q,documents=req['documents'])
+            binding = digest(dict(scope=scope,pack=expected[q][2] if q in expected else None,hashes=hashes,
+                                  court=matter['court'],route=matter['route'],orders=req['orders'],
+                                  representative=detail['representative']))
+            for field,needed in [('address_review',True),('acceptance',detail['representative'] is not None),
+                                 ('consent',req['method']=='email'),('issued_copy',req['document_class']=='claim_form')]:
+                if needed or detail[field] is not None:
+                    _anchor(detail[field],field,docs,mid,bad,missing,dict(record=field,scope_sha256=binding))
+        if record:
+            _fields(record,'id step_kind contents received received_zone')
+            kind = record['step_kind']
+            _require(kind is None or _text(kind))
+            row['step_kind'] = kind
+            if not kind or kind!={'post':'first_class_posted','personal':'delivered','email':'sent'}.get(req['method']):
+                missing.append('method-specific step unresolved')
+            step = dict(attempt_id=a,timestamp=attempt['timestamp'],time_zone=attempt['time_zone'],
+                        scope_sha256=binding,step_kind=kind)
+            _anchor(record['contents'],'contents',docs,mid,bad,missing,dict(step,record='contents'))
+            if any(x is not None for x in (attempt['receipt'],record['received'],record['received_zone'])):
+                receipt = dict(timestamp=record['received'],time_zone=record['received_zone'])
+                timing = []
+                row['london_receipt'] = _time(receipt,case['instructions']['as_of_instant'],timing)
+                missing.extend('receipt: '+message for message in timing)
+                if row['london_receipt'] and row['london_step']:
+                    if _parse_timestamp(record['received'])<_parse_timestamp(attempt['timestamp']):
+                        missing.append('receipt predates step')
+                _anchor(attempt['receipt'],'receipt scope',docs,mid,bad,missing,
+                        dict(step,record='receipt',received=record['received'],received_zone=record['received_zone']))
+        if missing or bad:
+            row['inventory']='incomplete'
+        prefix = q+('/'+a if a else '')+': '
+        errors.extend(prefix+x for x in bad)
+        blockers.extend(prefix+x for x in missing)
+        row['errors'],row['blockers'] = sorted(set(bad)),sorted(set(missing))
+    blockers.extend(gaps)
+    return dict(_result(errors,blockers,result['rows']),matrix_version=3,inventory_gaps=sorted(set(gaps)))
+
+
 def validate(case, matrix):
     """Validate an expected inventory independently of the submitted attempts."""
     try:
-        return _review(case, matrix)
+        if matrix.get('schema_version')==3:
+            return _strict(case,matrix)
+        return dict(_review(case,matrix),matrix_version=2,
+                    inventory_gaps=['legacy inventory lacks independent roster and pack reconciliation'])
     except (KeyError, TypeError, ValueError, OverflowError, RecursionError, AttributeError):
         return _result(['invalid case or service matrix fields or references'], [], [])
 

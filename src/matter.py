@@ -7,7 +7,7 @@ from .evidence_anchor import validate_anchor
 from .conflicts import compare_claims, finding_claims
 from .rule_register import assess_authority
 
-ROUTES = {"part8", "company-restoration", "company-charge", "unknown"}
+ROUTES = {"part7", "part8", "company-restoration", "company-charge", "unknown"}
 STATUSES = {"evidenced", "asserted", "missing", "unverified", "conflicting"}
 KINDS = {"fact", "legal", "issue", "recommendation"}
 

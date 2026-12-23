@@ -35,4 +35,10 @@ Engineering scope includes assignment, conflicting writes, local recheck and reo
 
 See [ten intake checks and the replacement exercise](../EVIDENCE_INTAKE.md). The workspace CLI and Evidence view share the v2 snapshot and vault. The extractor, manifest, scoped references and local review records are exercised in tests/test_intake.py, tests/test_vault.py and schema_tests/test_schema_examples.py. The previous baseline ran 303 unit tests with eight local optional skips. Run guide 01 and verify the mixed scan test under Python 3.12 with the PDF dependencies and English Tesseract.
 
-Open work includes separate large-object storage and garbage collection, signed review of complete coverage, managed access, retention and safe deletion. The next B08 task is operative order comparison by recipient and obligation. No operational or practitioner acceptance is recorded.
+Open work includes separate large-object storage and garbage collection, signed review of complete coverage, managed access, retention and safe deletion. See B08 below for the subsequent comparison work. No operational or practitioner acceptance is recorded.
+
+## B08 and C01–C10 after 92e9062
+
+The [docket walkthrough](../DOCKET.md) joins the v3 service inventory, scoped order comparison and fixed-time C08 checks with the other nine clocks. New entry points include src.order_review, src.order_clock, src.docket and the workspace docket command. The v2 service matrix remains available for diagnostics. See tests/test_service_v3.py, tests/test_order_review.py, tests/test_order_clock.py, tests/test_docket.py and schema tests. Run guide 01 plus python3 -m src.docket_eval. Baseline 319 tests with nine local optional skips. The 60 new public integration controls use recorded fictional expectations.
+
+Remaining work includes non-party discovery, broader methods and specialist exceptions, independent proposition and consent decisions, relative order interpretation, expanded calendar coverage, trusted identities and production verification. The next case integrations are C11–C16, keeping existing specialist restrictions. No legal or production approval is recorded.
