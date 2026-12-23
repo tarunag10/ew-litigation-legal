@@ -20,3 +20,7 @@ B04 adds a local diagnostic ledger and case impact projection. B05 adds replayab
 ## Evaluation and read-only workspace
 
 B10 provides a [native and terminal viewer](../STANDALONE.md). B13 provides [offline evaluation exchange](../LEGAL_EVAL.md), clock and citation regressions, and reviewer reconciliation. Outstanding work includes authenticated review, private holdout, actual model traces, full workflow execution, accessible user testing and production data controls.
+
+## Practice products and protected storage
+
+From ba0d820, B11–B15 add supervised W01–W19 checks, discovery worksheets, plain text and Word working copies and cross-product regression tests. B06/B16 add an opt-in POSIX vault, migration and verified recovery. See the [combined walkthrough](../PRACTICE_WORKFLOWS.md) and [recovery drill](../PROTECTED_WORKSPACE.md). Keep official field mapping, legal validation, signed distribution, managed credentials, independent review and production release open.

@@ -39,3 +39,7 @@ Run `python3 -m src.deadlines examples/deadlines/C03.json` for a blocked arithme
 ## Standalone review and evaluation
 
 Open the [local fictional workspace](docs/STANDALONE.md) in a desktop window or terminal. Run the [blinded evaluation workflow](docs/LEGAL_EVAL.md) for 19 workflow families, paired evidence checks, source-bound citation exercises and procedural clock regressions. Candidate execution and independent review remain separate.
+
+## Supervised practice tools
+
+Start with [19 practice workflows and the combined Word preview](docs/PRACTICE_WORKFLOWS.md). See the [55 form worksheets](docs/FORM_WORKFLOW.md), [60 drafting templates](docs/DRAFT_WORKFLOW.md) and [encrypted workspace and recovery drill](docs/PROTECTED_WORKSPACE.md). These local tools use fictional exercises. Legal review, publisher edition checks and all external actions remain with authorised people.

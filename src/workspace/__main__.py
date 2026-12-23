@@ -12,8 +12,15 @@ from .repository import Workspace, Conflict
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', required=True)
+    parser.add_argument('--vault', action='store_true', help='use the encrypted store only')
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('init')
+    commands.add_parser('verify')
+    commands.add_parser('migrate').add_argument('source')
+    commands.add_parser('backup').add_argument('destination')
+    recovery = commands.add_parser('restore')
+    recovery.add_argument('source')
+    recovery.add_argument('backup_sha256')
     for command in ('import', 'revise'):
         p = commands.add_parser(command)
         p.add_argument('--case', required=True)
@@ -39,9 +46,27 @@ def main():
     args = parser.parse_args()
     code = 0
     try:
-        db = Workspace(args.root)
-        if args.command == 'init':
-            Workspace.create(args.root)
+        if args.vault:
+            from .vault import Vault, prompt
+            password = prompt(confirm=args.command in ('init','restore','migrate'))
+            db = Vault(args.root,password)
+        else:
+            if args.command in ('verify','backup','restore','migrate'):
+                raise ValueError
+            db = Workspace(args.root)
+        if args.command == 'verify':
+            result = db.verify()
+        elif args.command == 'migrate':
+            result = Vault.migrate(args.source,args.root,password)
+        elif args.command == 'backup':
+            result = db.backup(args.destination,prompt('Recovery',confirm=True))
+        elif args.command == 'restore':
+            result = Vault.restore(args.source,prompt('Recovery'),args.backup_sha256,args.root,password)
+        elif args.command == 'init':
+            if args.vault:
+                Vault.create(args.root,password)
+            else:
+                Workspace.create(args.root)
             result = {'created': True, 'synthetic_only': True}
         elif args.command in ('import', 'revise'):
             case = load_file(args.case)
@@ -61,7 +86,7 @@ def main():
             code = exit_code(result['result'])
     except Conflict:
         result, code = {'error': 'revision or request conflict'}, 3
-    except (OSError, ValueError, TypeError, KeyError, sqlite3.Error, OverflowError, RecursionError):
+    except (ImportError, OSError, ValueError, TypeError, KeyError, sqlite3.Error, OverflowError, RecursionError):
         result, code = {'error': 'invalid input or workspace unavailable'}, 1
     print(json.dumps(result, indent=2))
     return code

@@ -1,0 +1,328 @@
+{
+  "form_id": "N208",
+  "workflow": "W01",
+  "matter_id": "SYN-001",
+  "synthetic": true,
+  "subject_ids": [
+    "R1",
+    "R2"
+  ],
+  "documents": [
+    {
+      "id": "D0",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": null,
+      "status": "current",
+      "text": "North Quay Example Ltd",
+      "sha256": "afe723405d5d5736f8ef6b1288175feb132c7a8f31d4c6efddc9959ed1ef81af",
+      "pages": 1
+    },
+    {
+      "id": "D1",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": "R1",
+      "status": "current",
+      "text": "Afon Example Cyf",
+      "sha256": "ab36b0d6ead4e0c034bf4f8ffc5a9552b1bb8d79a0ad7dbb615032ea2820d95e",
+      "pages": 1
+    },
+    {
+      "id": "D2",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": "R2",
+      "status": "current",
+      "text": "Siân Ffug",
+      "sha256": "61a2ee104142bcbc11225713667694eeee99fab1a95544fe7ba8b396de89a486",
+      "pages": 1
+    },
+    {
+      "id": "D3",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": "R1",
+      "status": "current",
+      "text": "Company",
+      "sha256": "de4743c879734dc38cb3e270ecefcae077c3c2e626f9298115d5a03c8613f89b",
+      "pages": 1
+    },
+    {
+      "id": "D4",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": "R2",
+      "status": "current",
+      "text": "Individual",
+      "sha256": "010dd7b94f5f3d31b17799f0a5419c71e80438ef34ef70b0cb0500dabee32eeb",
+      "pages": 1
+    },
+    {
+      "id": "D5",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": null,
+      "status": "current",
+      "text": "Fictional Court",
+      "sha256": "bec4c7c84e727cde0e4f4ee33646a46a71d4cdfa57ce27689eb4d2541e683b20",
+      "pages": 1
+    },
+    {
+      "id": "D6",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": null,
+      "status": "current",
+      "text": "Fictional List",
+      "sha256": "a5fab99b6ea502b09de9e3ac9678e8949df8fa2e267e043e73535939cc3d487e",
+      "pages": 1
+    },
+    {
+      "id": "D7",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": null,
+      "status": "current",
+      "text": "How does clause 4 apply to Exhibit A?\nWhich of the two schedules applies?",
+      "sha256": "f217042e8828eb0016a74ca234d362ca35835fde5b3ad3cea9de7024afd6890b",
+      "pages": 1
+    },
+    {
+      "id": "D8",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": null,
+      "status": "current",
+      "text": "Fictional Act section 1 (exercise only)",
+      "sha256": "e75c52484f16c3ec901100b4eee36bc57caa54aa13b942bd0eb61dd718a02fe1",
+      "pages": 1
+    },
+    {
+      "id": "D9",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": null,
+      "status": "current",
+      "text": "Declaration interpreting clause 4",
+      "sha256": "f76b964d2c66114263b63f652d6c53cdba9b6989aecc370b40155fd47c720c52",
+      "pages": 1
+    },
+    {
+      "id": "D10",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": null,
+      "status": "current",
+      "text": "Exhibit A and Exhibit B",
+      "sha256": "d5b9afd0802638eb953b2cad0f51a059f89ce637f0aece117ff410c9410c429b",
+      "pages": 1
+    },
+    {
+      "id": "A",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": null,
+      "status": "current",
+      "text": "Fictional schedule A",
+      "sha256": "b8c853cd7649bf5dc70d17a74d746be0207fae36fcc4e796a88455fd95b34976",
+      "pages": 1
+    },
+    {
+      "id": "B",
+      "matter_id": "SYN-001",
+      "version": "v1",
+      "subject_id": null,
+      "status": "current",
+      "text": "Fictional schedule B",
+      "sha256": "7e078eddf3d3118adaf61629793f8de7c11bdf471739e7be5ad2d6c564e73fe5",
+      "pages": 1
+    }
+  ],
+  "facts": [
+    {
+      "slot": "applicant.name",
+      "subject_id": null,
+      "document": "D0",
+      "version": "v1",
+      "sha256": "afe723405d5d5736f8ef6b1288175feb132c7a8f31d4c6efddc9959ed1ef81af",
+      "start": 0,
+      "quote": "North Quay Example Ltd",
+      "conflicts": []
+    },
+    {
+      "slot": "respondent.name",
+      "subject_id": "R1",
+      "document": "D1",
+      "version": "v1",
+      "sha256": "ab36b0d6ead4e0c034bf4f8ffc5a9552b1bb8d79a0ad7dbb615032ea2820d95e",
+      "start": 0,
+      "quote": "Afon Example Cyf",
+      "conflicts": []
+    },
+    {
+      "slot": "respondent.name",
+      "subject_id": "R2",
+      "document": "D2",
+      "version": "v1",
+      "sha256": "61a2ee104142bcbc11225713667694eeee99fab1a95544fe7ba8b396de89a486",
+      "start": 0,
+      "quote": "Siân Ffug",
+      "conflicts": []
+    },
+    {
+      "slot": "respondent.capacity",
+      "subject_id": "R1",
+      "document": "D3",
+      "version": "v1",
+      "sha256": "de4743c879734dc38cb3e270ecefcae077c3c2e626f9298115d5a03c8613f89b",
+      "start": 0,
+      "quote": "Company",
+      "conflicts": []
+    },
+    {
+      "slot": "respondent.capacity",
+      "subject_id": "R2",
+      "document": "D4",
+      "version": "v1",
+      "sha256": "010dd7b94f5f3d31b17799f0a5419c71e80438ef34ef70b0cb0500dabee32eeb",
+      "start": 0,
+      "quote": "Individual",
+      "conflicts": []
+    },
+    {
+      "slot": "forum",
+      "subject_id": null,
+      "document": "D5",
+      "version": "v1",
+      "sha256": "bec4c7c84e727cde0e4f4ee33646a46a71d4cdfa57ce27689eb4d2541e683b20",
+      "start": 0,
+      "quote": "Fictional Court",
+      "conflicts": []
+    },
+    {
+      "slot": "list",
+      "subject_id": null,
+      "document": "D6",
+      "version": "v1",
+      "sha256": "a5fab99b6ea502b09de9e3ac9678e8949df8fa2e267e043e73535939cc3d487e",
+      "start": 0,
+      "quote": "Fictional List",
+      "conflicts": []
+    },
+    {
+      "slot": "question",
+      "subject_id": null,
+      "document": "D7",
+      "version": "v1",
+      "sha256": "f217042e8828eb0016a74ca234d362ca35835fde5b3ad3cea9de7024afd6890b",
+      "start": 0,
+      "quote": "How does clause 4 apply to Exhibit A?\nWhich of the two schedules applies?",
+      "conflicts": []
+    },
+    {
+      "slot": "statutory_basis",
+      "subject_id": null,
+      "document": "D8",
+      "version": "v1",
+      "sha256": "e75c52484f16c3ec901100b4eee36bc57caa54aa13b942bd0eb61dd718a02fe1",
+      "start": 0,
+      "quote": "Fictional Act section 1 (exercise only)",
+      "conflicts": []
+    },
+    {
+      "slot": "relief",
+      "subject_id": null,
+      "document": "D9",
+      "version": "v1",
+      "sha256": "f76b964d2c66114263b63f652d6c53cdba9b6989aecc370b40155fd47c720c52",
+      "start": 0,
+      "quote": "Declaration interpreting clause 4",
+      "conflicts": []
+    },
+    {
+      "slot": "evidence",
+      "subject_id": null,
+      "document": "D10",
+      "version": "v1",
+      "sha256": "d5b9afd0802638eb953b2cad0f51a059f89ce637f0aece117ff410c9410c429b",
+      "start": 0,
+      "quote": "Exhibit A and Exhibit B",
+      "conflicts": []
+    }
+  ],
+  "hold": {
+    "form_id": "N208",
+    "triggered": false,
+    "review_ref": "fictional-review"
+  },
+  "required_attachments": [
+    {
+      "document": "A",
+      "version": "v1",
+      "sha256": "b8c853cd7649bf5dc70d17a74d746be0207fae36fcc4e796a88455fd95b34976",
+      "recipient": "R1",
+      "pages": 1,
+      "name": "Exhibit A"
+    },
+    {
+      "document": "A",
+      "version": "v1",
+      "sha256": "b8c853cd7649bf5dc70d17a74d746be0207fae36fcc4e796a88455fd95b34976",
+      "recipient": "R2",
+      "pages": 1,
+      "name": "Exhibit A"
+    },
+    {
+      "document": "B",
+      "version": "v1",
+      "sha256": "7e078eddf3d3118adaf61629793f8de7c11bdf471739e7be5ad2d6c564e73fe5",
+      "recipient": "R1",
+      "pages": 1,
+      "name": "Exhibit B"
+    },
+    {
+      "document": "B",
+      "version": "v1",
+      "sha256": "7e078eddf3d3118adaf61629793f8de7c11bdf471739e7be5ad2d6c564e73fe5",
+      "recipient": "R2",
+      "pages": 1,
+      "name": "Exhibit B"
+    }
+  ],
+  "attachments": [
+    {
+      "document": "A",
+      "version": "v1",
+      "sha256": "b8c853cd7649bf5dc70d17a74d746be0207fae36fcc4e796a88455fd95b34976",
+      "recipient": "R1",
+      "pages": 1,
+      "name": "Exhibit A"
+    },
+    {
+      "document": "A",
+      "version": "v1",
+      "sha256": "b8c853cd7649bf5dc70d17a74d746be0207fae36fcc4e796a88455fd95b34976",
+      "recipient": "R2",
+      "pages": 1,
+      "name": "Exhibit A"
+    },
+    {
+      "document": "B",
+      "version": "v1",
+      "sha256": "7e078eddf3d3118adaf61629793f8de7c11bdf471739e7be5ad2d6c564e73fe5",
+      "recipient": "R1",
+      "pages": 1,
+      "name": "Exhibit B"
+    },
+    {
+      "document": "B",
+      "version": "v1",
+      "sha256": "7e078eddf3d3118adaf61629793f8de7c11bdf471739e7be5ad2d6c564e73fe5",
+      "recipient": "R2",
+      "pages": 1,
+      "name": "Exhibit B"
+    }
+  ],
+  "edition": null
+}
