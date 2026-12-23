@@ -28,7 +28,7 @@ def main():
         if command == 'revise':
             p.add_argument('id')
             p.add_argument('--base', required=True, type=int)
-    for command in ('show', 'check', 'compare', 'packet'):
+    for command in ('show', 'check', 'compare', 'packet', 'issues', 'track'):
         p = commands.add_parser(command)
         p.add_argument('id')
         if command == 'compare':
@@ -36,6 +36,8 @@ def main():
             p.add_argument('--to', dest='after', type=int, required=True)
         else:
             p.add_argument('--revision', required=True, type=int)
+        if command == 'track':
+            p.add_argument('--event',required=True)
         if command == 'packet':
             p.add_argument('--matrix', required=True)
             p.add_argument('--authority', required=True)
@@ -73,6 +75,11 @@ def main():
             if args.command == 'revise' and (args.base < 1 or case['graph']['matter']['matter_id'] != args.id):
                 raise ValueError
             result = db.save(case, base=getattr(args, 'base', 0), request_id=args.request_id)
+        elif args.command == 'issues':
+            result = db.issues(args.id,args.revision)
+            code = 2 if result['status']=='blocked' else 0
+        elif args.command == 'track':
+            result = db.track(args.id,args.revision,load_file(args.event))
         elif args.command == 'packet':
             result = packet(db, args.id, args.revision, load_file(args.stages),
                             load_file(args.matrix), load_file(args.authority))

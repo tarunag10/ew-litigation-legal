@@ -28,7 +28,11 @@ def packet(workspace, matter_id, revision, stages, matrix, authority):
             if dates != {authority['event_date']}:
                 blockers.append('authority date does not match all recorded London steps')
     blockers.append('confirm authority relevance for every recipient and event')
-    body = {'schema_version': 1, 'kind': 'service-review-packet', 'revision': revision,
+    queue = workspace.issues(matter_id,revision)
+    if queue['pending']:
+        blockers.append('review outstanding workspace issues')
+    body = {'issue_queue_sha256': digest(queue), 'pending_reviews': queue['pending'],
+            'schema_version': 1, 'kind': 'service-review-packet', 'revision': revision,
             'snapshot_sha256': task['snapshot_sha256'], 'matrix_sha256': digest(matrix),
             'authority_request_sha256': digest(authority), 'task_report': task, 'service': service,
             'authority': law, 'previous_changes': changes, 'errors': sorted(set(errors)),

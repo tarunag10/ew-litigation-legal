@@ -10,6 +10,7 @@ import warnings
 
 from ..json_input import load_bytes, MAX_BYTES
 from ..review_service import canonical_bytes, digest, report
+from . import issues
 from .repository import Workspace, _SCHEMA, _private, _root
 
 LIVE = b'EWL-V1-L'
@@ -102,6 +103,7 @@ def records(db):
         check(db.execute('SELECT count(*) FROM '+table).fetchone()[0] == count)
     buffer = bytearray()
     for mid, head in sorted(heads.items()):
+        has_events = False
         for n in range(1,head+1):
             case = Workspace._read(db,mid,n)
             audit = report(case)
@@ -111,11 +113,18 @@ def records(db):
                              (mid,n)).fetchone()
             check(row and row[0] == (n-1 or None) and row[2] == digest([n-1,audit['snapshot_sha256']]))
             check(datetime.fromisoformat(row[4]).tzinfo is not None)
-            meta = canonical_bytes([n,row[1],row[3],row[4],audit['report_sha256']])
+            header = [n,row[1],row[3],row[4],audit['report_sha256']]
+            actions = issues.events(db,mid,n)
+            if actions:
+                header.append(actions)
+                has_events = True
+            meta = canonical_bytes(header)
             body = canonical_bytes(case)
-            check(len(meta) <= 2048 and len(body) <= MAX_BYTES)
+            check(len(meta) <= MAX_BYTES and len(body) <= MAX_BYTES)
             buffer.extend(meta + b'\n' + body + b'\n')
             check(len(buffer) <= LIMIT)
+        if has_events:
+            issues.project(db,mid,head)
     return bytes(buffer)
 
 
@@ -131,7 +140,9 @@ def database(data):
         check(lines.pop() == b'' and len(lines)%2 == 0)
         with db:
             for i in range(0,len(lines),2):
-                n, request, status, created, _ = load_bytes(lines[i])
+                header = load_bytes(lines[i])
+                check(isinstance(header,list) and len(header) in (5,6))
+                n, request, status, created, _ = header[:5]
                 check(type(n) is int and n > 0)
                 raw = lines[i+1]
                 case = load_bytes(raw)
@@ -143,6 +154,10 @@ def database(data):
                 db.execute('INSERT INTO revision VALUES (?,?,?,?,?)',(mid,n,n-1 or None,raw,checksum))
                 db.execute('INSERT INTO journal VALUES (?,?,?,?,?,?)',
                            (mid,request,n,digest([n-1,checksum]),status,created))
+                if len(header)==6:
+                    check(isinstance(header[5],list) and 0<len(header[5])<=issues.LIMIT)
+                    for seq,event in enumerate(header[5],1):
+                        issues.insert(db,mid,n,seq,event)
         check(records(db) == data)
         yield db
 

@@ -99,3 +99,25 @@ class VaultTests(unittest.TestCase):
         self.assertEqual(migrated.read(self.mid,1),self.case)
         self.assertEqual(migrated.save(self.case,base=0,request_id='old')['revision'],1)
         self.assertEqual(source.path.read_bytes(),original)
+
+    def test_issue_history_survives_migration_edit_and_recovery(self):
+        source = vault.Workspace.create(self.other)
+        source.save(self.case,base=0,request_id='old')
+        item = source.issues(self.mid,1)['issues'][0]
+        request = dict(issue_id=item['issue_id'],expected=item['version'],actor='First',
+                       action='assign',reason='Fictional scope review',owner_id='PrivateReviewOwner',
+                       review_by='2026-12-28',next_action='Request instructions')
+        receipt = source.track(self.mid,1,request)
+        vault.Vault.migrate(self.other,self.copy,PASSWORD)
+        store = vault.Vault(self.copy,PASSWORD)
+        self.assertEqual(store.issues(self.mid,1),source.issues(self.mid,1))
+        store.track(self.mid,1,dict(request,expected=receipt['issue']['version'],actor='Second'))
+        store.save(self.case,base=1,request_id='new')
+        backup = self.folder/'backup'
+        target = self.folder/'target'
+        info = store.backup(backup,RECOVERY)
+        self.assertNotIn(b'PrivateReviewOwner',(backup/'backup.ewl').read_bytes())
+        vault.Vault.restore(backup,RECOVERY,info['backup_sha256'],target,NEW)
+        result = vault.Vault(target,NEW).issues(self.mid,2)
+        self.assertEqual(result,store.issues(self.mid,2))
+        self.assertEqual([e['actor'] for e in result['history']],['First','Second'])
