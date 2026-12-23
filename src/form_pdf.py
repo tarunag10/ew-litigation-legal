@@ -156,11 +156,18 @@ def registry():
     return load_bytes(raw)
 
 
-def populate(request, raw):
+def populate(request, raw, *, workflows=None, previous=None):
     from .review_service import digest
     code = request['form_id']
     spec = registry()[code]
     data = project(request, spec)
+    if workflows is not None or previous is not None:
+        from .practice_pack import preview
+        require(previous and workflows and 'pdf_fields' in request)
+        pack = preview(request, workflows, previous=previous)
+        require(pack['status']=='provisional_human_review_required'
+                and pack['preview']['pdf_projection']==data
+                and pack['preview']['pdf_map_sha256']==digest(spec))
     values = {}
     for key, value in data.items():
         page, name, rect = spec['fields'][key]
@@ -173,6 +180,8 @@ def populate(request, raw):
                   populated=sorted(data), unused_mappings=sorted(spec['fields'].keys()-data.keys()),
                   status='partial_synthetic_draft', filing_authorised=False,
                   review='Check all entries, remaining boxes, declarations and attachments manually.')
+    if previous is not None:
+        report['pack_sha256'] = previous
     return output, report
 
 
@@ -237,6 +246,8 @@ def main():
     fill = sub.add_parser('fill',help='Offline draft using a local blank and synthetic worksheet')
     fill.add_argument('request')
     fill.add_argument('blank')
+    fill.add_argument('--workflow',nargs='+')
+    fill.add_argument('--previous')
     for command in (fetch,fill):
         command.add_argument('--destination',required=True)
     args = parser.parse_args()
@@ -254,8 +265,13 @@ def main():
             report = dict(file=name,sha256=checksum(raw),url=spec['url'])
         else:
             request = load_file(args.request)
+            workflows = None
+            if args.workflow:
+                require(len(args.workflow)<=32)
+                workflows = [load_file(path) for path in args.workflow]
             with Path(args.blank).open('rb') as stream:
-                output, report = populate(request,stream.read(LIMIT+1))
+                output, report = populate(request,stream.read(LIMIT+1),
+                                          workflows=workflows,previous=args.previous)
             report['file'] = report['form_id']+'-review.pdf'
             save(args.destination,report['file'],output)
         print(json.dumps(report,indent=2))

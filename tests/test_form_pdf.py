@@ -87,3 +87,29 @@ class OfficialDraftTests(TestCase):
                 pdf.render(raw,spec,{'court':(0,box,value)})
         with self.assertRaises(ValueError):
             pdf.render(raw,spec,{'court':(0,[21,50,170,80],'Example')})
+
+    def test_review_bound_to_values_and_edition(self):
+        from test_practice_workflow import fixture
+        from src.practice_pack import preview
+        from src.practice_workflow import plan, binding
+        from src.review_service import digest
+        request = pdf.example('N244')
+        route = request['workflow']
+        workflow = fixture(route,product='N244')
+        review = next(r for r in workflow['reviews'] if r['check_id'].endswith('.product_selection'))
+        doc = next(d for d in workflow['documents'] if d['check_id']==review['check_id'])
+        review['basis'] += ' product-sha256=' + digest(request)
+        review['binding'] = binding(workflow,review,doc,plan(route))
+        pack = preview(request,[workflow])
+        self.assertIn('application',pack['preview']['pdf_projection'])
+        previous = pack['pack_sha256']
+        with patch.object(pdf,'render',return_value=b'draft') as renderer:
+            _,report = pdf.populate(request,b'blank',workflows=[workflow],previous=previous)
+            self.assertEqual(report['pack_sha256'],previous)
+            for old,flows in [(previous,[]),('stale',[workflow]),(None,[workflow])]:
+                with self.assertRaises(ValueError):
+                    pdf.populate(request,b'blank',workflows=flows,previous=old)
+            request['pdf_fields'].pop('court')
+            with self.assertRaises(ValueError):
+                pdf.populate(request,b'blank',workflows=[workflow],previous=previous)
+            renderer.assert_called_once()

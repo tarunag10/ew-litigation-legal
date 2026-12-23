@@ -23,4 +23,4 @@ B10 provides a [native and terminal viewer](../STANDALONE.md). B13 provides [off
 
 ## Practice products and protected storage
 
-From ba0d820, B11–B15 add supervised W01–W19 checks, discovery worksheets, plain text and Word working copies and cross-product regression tests. B06/B16 add an opt-in POSIX vault, migration and verified recovery. See the [combined walkthrough](../PRACTICE_WORKFLOWS.md) and [recovery drill](../PROTECTED_WORKSPACE.md). Keep official field mapping, legal validation, signed distribution, managed credentials, independent review and production release open.
+From ba0d820, B11–B15 add supervised W01–W19 checks, discovery worksheets, plain text and Word working copies and cross-product regression tests. B06/B16 add an opt-in POSIX vault, migration and verified recovery. See the [combined walkthrough](../PRACTICE_WORKFLOWS.md) and [recovery drill](../PROTECTED_WORKSPACE.md). [PDF draft checks](../OFFICIAL_PDF.md) cover 181 fields across 54 pinned attachments. Keep remaining field mapping, legal validation, signed distribution, managed credentials, independent review and production release open.

@@ -1,14 +1,16 @@
 name: Public form inspection
 on:
+  schedule:
+    - cron: '27 6 * * 2'
   workflow_dispatch:
   pull_request:
     branches: [main]
-    paths: ['.github/workflows/form-audit.yml', 'src/form_pdf.py', 'src/form_audit.py', 'knowledge/forms/pdf.json', 'examples/form-N208.json']
+    paths: ['.github/workflows/form-audit.yml', 'src/form_pdf.py', 'src/form_workflow.py', 'src/practice_pack.py', 'requirements-pdf-test.txt', 'src/form_audit.py', 'knowledge/forms/pdf.json', 'examples/form-N208.json']
 permissions:
   contents: read
 jobs:
   inspect:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
