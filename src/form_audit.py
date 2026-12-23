@@ -62,22 +62,29 @@ def inspect(raw):
                     fields=fields,count=len(reader.get_fields() or {}),permissions=doc.permissions)
 
 
+def exercise(item):
+    from .form_pdf import render
+    from traceback import extract_tb
+    code,spec = item
+    try:
+        raw = fetch(spec['url'],ASSET)
+        values = {name:(page,rect,'Test '+str(i)) for i,(page,name,rect) in enumerate(spec['fields'].values())}
+        render(raw,spec,values)
+        return [code,'ok',len(values)]
+    except Exception as e:
+        return [code,type(e).__name__,[(line.name,line.lineno) for line in extract_tb(e.__traceback__)[-3:]]]
+
+
 def main():
+    from concurrent.futures import ThreadPoolExecutor
+    from .form_pdf import MAP, load_file
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--allow-network',action='store_true',required=True)
     parser.parse_args()
-    for code,row in catalogue().items():
-        result={'code':code}
-        try:
-            urls=attachments(fetch(row['url'],PUBLIC))
-            result['urls']=urls
-            if urls:
-                time.sleep(.5)
-                result.update(inspect(fetch(urls[0],ASSET)))
-        except Exception as exc:
-            result['error']=str(exc.code) if isinstance(exc,HTTPError) else type(exc).__name__
-        print('FORMDATA '+json.dumps(result,ensure_ascii=True,separators=(',',':')),flush=True)
-        time.sleep(.5)
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        for result in pool.map(exercise,load_file(MAP).items()):
+            print('CHECKDATA '+json.dumps(result),flush=True)
 
 
 if __name__=='__main__':
