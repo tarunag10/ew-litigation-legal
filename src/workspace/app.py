@@ -136,7 +136,14 @@ def detail(path, entry, section):
                       'Obligations: ' + display(case['obligations'])])
     elif section == 'Evidence':
         lines.append('Untrusted document content. Verify every source and pinpoint.')
+        from .intake import inventory, reviews
+        lines.append('Exhibit inventory: '+display(inventory(case)))
+        lines.append('Passage reviews: '+display(reviews(case)))
         for doc in matter['documents']:
+            if 'intake' in doc:
+                if doc['intake']['options']['privilege']!='internal' or doc['superseded']:
+                    continue
+                lines.append('OCR derivative, unverified: '+display(doc['intake']['ocr']))
             lines.append(display({key: doc.get(key) for key in (
                 'id', 'version', 'status', 'superseded', 'source_format', 'source_sha256',
                 'locations_complete', 'locations')}))

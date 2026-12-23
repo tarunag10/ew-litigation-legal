@@ -61,6 +61,11 @@ def _index(case, edges):
                 node = ('event', row['id'])
                 edges[node].add(group)
                 edges[group].add(node)
+    for entry in case.get('exhibit_reviews',[]):
+        node = ('exhibit_review',digest(entry))
+        records[node] = node[1]
+        for anchor in entry['anchors']:
+            edges['document',anchor['document_id']].add(node)
     return records
 
 
@@ -97,7 +102,7 @@ def compare(before, after):
     # Conservatively invalidate prior reviews on these global changes.
     global_changes = {node for node in changed if node[0] in ('party', 'context', 'instruction')}
     reviewable = {node for node in old.keys() & new.keys()
-                  if node[0] in ('finding', 'event', 'action', 'conflict', 'obligation')}
+                  if node[0] in ('finding', 'event', 'action', 'conflict', 'obligation', 'exhibit_review')}
     if global_changes:
         edges[min(global_changes)].update(reviewable)
     roots = _affected(changed, edges)

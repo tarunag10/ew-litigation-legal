@@ -52,7 +52,16 @@ def _structural(case):
         yield 'document.missing','context','documents','Obtain original evidence'
     if matter['route']=='unknown':
         yield 'route.unknown','context','route','Request a route assessment'
+    if case.get('exhibit_reviews'):
+        from .intake import reviews
+        for row in reviews(case):
+            if row['state'] in ('uncertain','conflict','stale'):
+                yield 'exhibit.'+row['state'],'review',row['id'],'Compare original passages and recheck versions'
     for doc in matter['documents']:
+        if 'intake' in doc:
+            if not doc['superseded']:
+                yield 'exhibit.coverage','document',doc['id'],'Inspect original, coverage and derivative gaps'
+            continue
         if doc['status']!='available':
             yield 'document.incomplete','document',doc['id'],'Obtain a complete original'
     for authority in matter['authorities']:

@@ -64,6 +64,9 @@ def _validate(record):
                 continue
             target[ident] = item
             if field == "documents":
+                if 'intake' in item:
+                    from .workspace.intake import validate as validate_intake
+                    validate_intake(item,record['matter_id'])
                 if item.get("status") not in {"available", "partial", "missing", "unreadable"}:
                     errors.append("invalid document status: " + ident)
                 if not isinstance(item.get("version"), str) or not item["version"].strip():
