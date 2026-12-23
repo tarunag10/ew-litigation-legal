@@ -39,7 +39,18 @@ def preview(product, workflows, *, previous=None):
                 return result
         if form and product.get('edition') is not None and product['edition']['as_of'] != first['as_of']:
             raise ValueError
-        output = form_workflow.prepare(product) if form else draft_workflow.render(product)
+        if form and ('pdf_fields' in product or 'pdf_territory' in product):
+            from .form_pdf import project, registry
+            spec = registry()[code]
+            territory = product.get('pdf_territory')
+            if territory and territory.lower().replace(' ', '-') != first['territory']:
+                raise ValueError
+            fields = project(product, spec)
+            output = form_workflow.prepare({k:v for k,v in product.items()
+                                            if k not in ('pdf_fields','pdf_territory')})
+            output.update(pdf_projection=fields, pdf_map_sha256=digest(spec))
+        else:
+            output = form_workflow.prepare(product) if form else draft_workflow.render(product)
         if output['status'] != 'provisional_human_review_required':
             result['blockers'] = ['product_blocked', *output['blockers']]
             return result

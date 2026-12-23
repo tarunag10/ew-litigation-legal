@@ -42,4 +42,4 @@ Open the [local fictional workspace](docs/STANDALONE.md) in a desktop window or 
 
 ## Supervised practice tools
 
-Start with [19 practice workflows and the combined Word preview](docs/PRACTICE_WORKFLOWS.md). See the [55 form worksheets](docs/FORM_WORKFLOW.md), [60 drafting templates](docs/DRAFT_WORKFLOW.md) and [encrypted workspace and recovery drill](docs/PROTECTED_WORKSPACE.md). These local tools use fictional exercises. Legal review, publisher edition checks and all external actions remain with authorised people.
+Start with [19 practice workflows and the combined Word preview](docs/PRACTICE_WORKFLOWS.md). See the [55 form worksheets](docs/FORM_WORKFLOW.md), [54 official PDF draft examples](docs/OFFICIAL_PDF.md), [60 drafting templates](docs/DRAFT_WORKFLOW.md) and [encrypted workspace and recovery drill](docs/PROTECTED_WORKSPACE.md). These local tools use fictional exercises. Legal review, publisher edition checks and all external actions remain with authorised people.
