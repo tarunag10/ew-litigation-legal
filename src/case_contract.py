@@ -35,7 +35,7 @@ def _unknown_graph_fields(graph):
     if isinstance(matter, dict):
         if 'synthetic' in matter and type(matter['synthetic']) is not bool:
             errors.append('invalid synthetic flag')
-        for field, allowed in (('documents', 'id version status text matter_id superseded text_sha256 locations_complete locations source_base64 source_sha256 source_format visual_reviews'), ('authorities', 'id status checked_on url pinpoint rule_version_id'), ('findings', 'key kind status value severity urgency evidence authority_ids claim_id claim_value event_date')):
+        for field, allowed in (('documents', 'id version status text matter_id superseded text_sha256 locations_complete locations source_base64 source_sha256 source_format visual_reviews intake'), ('authorities', 'id status checked_on url pinpoint rule_version_id'), ('findings', 'key kind status value severity urgency evidence authority_ids claim_id claim_value event_date')):
             items = matter.get(field)
             if isinstance(items, list):
                 for item in items:
@@ -100,7 +100,7 @@ def migrate_graph(graph):
 
 def validate(record):
     errors, blockers = [], []
-    if not isinstance(record, dict) or set(record) != {'schema_version', 'graph', 'instructions', 'obligations'}:
+    if not isinstance(record, dict) or set(record)-{'exhibit_reviews'} != {'schema_version', 'graph', 'instructions', 'obligations'}:
         return _result(['invalid case fields'], [])
     if type(record['schema_version']) is not int or record['schema_version'] != 2:
         return _result(['unsupported case version'], [])
@@ -110,6 +110,14 @@ def validate(record):
     errors.extend(_unknown_graph_fields(graph))
     errors.extend(_duplicate_graph_references(graph))
     blockers.extend(graph_result['blockers'])
+    if 'exhibit_reviews' in record and not errors:
+        from .workspace.intake import reviews
+        try:
+            for item in reviews(record):
+                if item['state'] in ('uncertain','conflict','stale'):
+                    blockers.append('exhibit review required: '+item['id'])
+        except (KeyError,TypeError,ValueError,AttributeError,IndexError):
+            errors.append('invalid exhibit review')
     instructions = record['instructions']
     if not isinstance(instructions, dict) or set(instructions) != set(CONTEXT):
         errors.append('invalid instruction fields')

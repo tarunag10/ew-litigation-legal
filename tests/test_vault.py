@@ -121,3 +121,22 @@ class VaultTests(unittest.TestCase):
         result = vault.Vault(target,NEW).issues(self.mid,2)
         self.assertEqual(result,store.issues(self.mid,2))
         self.assertEqual([e['actor'] for e in result['history']],['First','Second'])
+
+    def test_originals_and_anchored_review_survive_recovery(self):
+        from src.workspace import intake
+        self.v.save(self.case,base=0,request_id='seed')
+        original = self.folder/'order.txt'
+        original.write_bytes(b'Confidential fictional order')
+        intake.ingest(self.v,self.mid,1,'add',original,dict(document_id='X',version='one',
+                      privilege='internal',origin='Fictional order',received='2026-12-23',expected=1))
+        anchors = intake.search(self.v.read(self.mid,2),'fictional order')['hits']
+        self.assertEqual(len(anchors),1)
+        review = dict(actor='Reviewer',reason='Example',outcome='uncertain',anchors=anchors,supersedes=None)
+        intake.annotate(self.v,self.mid,2,'annotate',review)
+        saved = self.v.backup(self.copy,RECOVERY)
+        original.unlink()
+        self.assertNotIn(b'Confidential fictional order',(self.copy/'backup.ewl').read_bytes())
+        vault.Vault.restore(self.copy,RECOVERY,saved['backup_sha256'],self.other,NEW)
+        restored = vault.Vault(self.other,NEW).read(self.mid,3)
+        self.assertEqual(intake.reviews(restored)[0]['state'],'uncertain')
+        self.assertEqual(intake.resolve(restored,anchors[0])['excerpt'],'Confidential fictional order')

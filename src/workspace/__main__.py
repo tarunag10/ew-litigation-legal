@@ -6,6 +6,7 @@ import sqlite3
 from ..json_input import load_file
 from ..review_service import scoped_report, exit_code, report
 from .packet import packet
+from . import intake
 from .repository import Workspace, Conflict
 
 
@@ -21,6 +22,18 @@ def main():
     recovery = commands.add_parser('restore')
     recovery.add_argument('source')
     recovery.add_argument('backup_sha256')
+    for command in ('ingest','annotate','inventory','search','resolve'):
+        p = commands.add_parser(command)
+        p.add_argument('id')
+        if command in ('ingest','annotate'):
+            p.add_argument('--base',required=True,type=int)
+            p.add_argument('--request-id',required=True)
+            if command=='ingest':
+                p.add_argument('--source',required=True)
+        else:
+            p.add_argument('--revision',required=True,type=int)
+        if command!='inventory':
+            p.add_argument('--input',required=True,help='private JSON request')
     for command in ('import', 'revise'):
         p = commands.add_parser(command)
         p.add_argument('--case', required=True)
@@ -75,6 +88,18 @@ def main():
             if args.command == 'revise' and (args.base < 1 or case['graph']['matter']['matter_id'] != args.id):
                 raise ValueError
             result = db.save(case, base=getattr(args, 'base', 0), request_id=args.request_id)
+        elif args.command=='ingest':
+            result = intake.ingest(db,args.id,args.base,args.request_id,args.source,load_file(args.input))
+        elif args.command=='annotate':
+            result = intake.annotate(db,args.id,args.base,args.request_id,load_file(args.input))
+        elif args.command in ('inventory','search','resolve'):
+            case = db.read(args.id,args.revision)
+            if args.command=='inventory':
+                result = dict(exhibits=intake.inventory(case),reviews=intake.reviews(case))
+            elif args.command=='search':
+                result = intake.search(case,load_file(args.input)['query'])
+            else:
+                result = intake.resolve(case,load_file(args.input))
         elif args.command == 'issues':
             result = db.issues(args.id,args.revision)
             code = 2 if result['status']=='blocked' else 0

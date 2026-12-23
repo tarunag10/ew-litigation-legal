@@ -89,6 +89,9 @@ class Workspace:
                 yield db
 
     def save(self, case, *, base, request_id):
+        return self._commit(case,base=base,request_id=request_id)
+
+    def _commit(self, case, *, base, request_id, intake_id=None):
         if (type(base) is not int or base < 0 or not isinstance(request_id, str)
                 or not re.fullmatch(r'[A-Za-z0-9_.-]{1,100}', request_id)):
             raise ValueError('invalid write parameters')
@@ -114,8 +117,15 @@ class Workspace:
             changed = db.execute('UPDATE matter SET head=head+1 WHERE id=? AND head=?', (mid, base))
             if changed.rowcount != 1:
                 raise Conflict('revision mismatch')
+            from .intake import documents, preserve
+            prior_ids = set()
             if base:
-                self._read(db, mid, base)
+                before = self._read(db,mid,base)
+                preserve(before,snapshot)
+                prior_ids = {d['id'] for d in documents(before) if 'intake' in d}
+            new_ids = {d['id'] for d in documents(snapshot) if 'intake' in d} - prior_ids
+            if new_ids != (set() if intake_id is None else {intake_id}):
+                raise ValueError('use the exhibit intake command')
             number = base + 1
             db.execute('INSERT INTO revision VALUES (?,?,?,?,?)', (mid, number, base or None, data, checksum))
             db.execute('INSERT INTO journal VALUES (?,?,?,?,?,?)',
@@ -137,6 +147,8 @@ class Workspace:
         if (case['graph']['matter']['matter_id'] != mid
                 or case['graph']['matter'].get('synthetic') is not True):
             raise ValueError('wrong matter')
+        from .intake import inventory
+        inventory(case)
         return case
 
     def read(self, mid, number):

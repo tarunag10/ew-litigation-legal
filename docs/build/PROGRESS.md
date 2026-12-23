@@ -11,7 +11,7 @@ Baseline 6191bb5, 23 December 2026. Check the implementing commit and CI before 
 | B06 | src/workspace provides a fictional SQLite revision and journal pilot | Migrations, external artifacts, authentication, protected backups and retention |
 | B08 | src/service_matrix.py checks supplied recipient inventories. The workspace packet combines current controls | Complete recipient discovery, operative order analysis, all service methods and eligibility |
 
-Continue with B07 for original exhibits and page provenance. B04, B06 and B08 are partial prototypes. Do not mark them completed in the selector. Keep B05 and B09 dependent on the reviewed authority work. See the [walkthrough](../WORKSPACE_PILOT.md) and [queue](01-delivery.md).
+See the B07 increment below for original exhibits and page provenance. B04, B06 and B08 are partial prototypes. Do not mark them completed in the selector. Keep B05 and B09 dependent on the reviewed authority work. See the [walkthrough](../WORKSPACE_PILOT.md) and [queue](01-delivery.md).
 
 ## Authority and clock increment
 
@@ -30,3 +30,9 @@ From ba0d820, B11–B15 add supervised W01–W19 checks, discovery worksheets, p
 The [workspace walkthrough](../WORKSPACE_PILOT.md#issue-ownership-and-rechecks) covers the CLI, Issues view and encrypted recovery. src/workspace/issues.py reconstructs the queue from revisions and recorded actions. The repository, reader, packet and vault use the same projection. Check tests/test_issue_history.py and tests/test_vault.py, then run the full test discovery and plan check in guide 01. The baseline ran 295 tests with eight optional local PDF skips. This increment adds eight regressions.
 
 Engineering scope includes assignment, conflicting writes, local recheck and reopening, subject retirement, historical replay and recovery. No independent reviewer is recorded. Keep authenticated identity, a persisted reverse dependency index, full blocker coverage, wider performance testing and operational acceptance open. B07 is the next storage task.
+
+## B07 after 2fd0636
+
+See [ten intake checks and the replacement exercise](../EVIDENCE_INTAKE.md). The workspace CLI and Evidence view share the v2 snapshot and vault. The extractor, manifest, scoped references and local review records are exercised in tests/test_intake.py, tests/test_vault.py and schema_tests/test_schema_examples.py. The previous baseline ran 303 unit tests with eight local optional skips. Run guide 01 and verify the mixed scan test under Python 3.12 with the PDF dependencies and English Tesseract.
+
+Open work includes separate large-object storage and garbage collection, signed review of complete coverage, managed access, retention and safe deletion. The next B08 task is operative order comparison by recipient and obligation. No operational or practitioner acceptance is recorded.
