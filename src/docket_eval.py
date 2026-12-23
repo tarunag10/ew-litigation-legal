@@ -14,6 +14,8 @@ EXPECTED = {
     'C05':['2026-10-15'], 'C06':['2026-10-29'], 'C07':['2026-09-28'],
     'C08':['2027-01-15','2027-01-08','2027-01-15'],
     'C09':['2026-10-22'], 'C10':['2026-09-09'],
+    'C11':['2026-10-22'], 'C12':['2026-10-22'], 'C13':['2032-10-01'],
+    'C14':['2032-10-01'], 'C15':['2026-09-30'], 'C16':['2027-01-01'],
 }
 
 
@@ -46,7 +48,7 @@ def controls(code,fixture):
 def run():
     corpus = fixtures()
     checksum = digest([corpus,EXPECTED])
-    if checksum!='f378b3f9b54a430859c0549646e876218bc51aa226ce9f9a931398898f8ba8d3':
+    if checksum!='c60f97c0b14dcbe8393e0a0a8758efd527364830a863d25925b1eac4018f8569':
         raise ValueError('unreviewed docket corpus')
     failed,checks = [],0
     for code,fixture in corpus.items():

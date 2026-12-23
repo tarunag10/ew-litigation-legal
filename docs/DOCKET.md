@@ -1,6 +1,6 @@
 # Supervised order and deadline review
 
-B08 compares the supplied [service matrix](SERVICE_MATRIX.md) and [order register](ORDER_REVIEW.md) with a fictional case. The next ten clock items in [guide 03](build/03-engine.md) now have one case-bound review command. It reuses the arithmetic in [the deadline engine](DEADLINE_ENGINE.md). No candidate is an approved diary entry or an input for a later clock.
+B08 compares the supplied [service matrix](SERVICE_MATRIX.md) and [order register](ORDER_REVIEW.md) with a fictional case. The sixteen clock items in [guide 03](build/03-engine.md) now have one case-bound review command. It reuses the arithmetic in [the deadline engine](DEADLINE_ENGINE.md). No candidate is an approved diary entry or an input for a later clock.
 
 ## Try a partial variation
 
@@ -9,7 +9,7 @@ python3 -m src.docket examples/order-case.json examples/order-docket.json
 python3 -m src.docket_eval
 ```
 
-The first command exits 2 intentionally. It reports three separate London instants. R1's revised evidence direction is 15 January 2027 at 16:00. R2's evidence remains due in the exercise on 8 January at 16:00. The hearing remains on 15 January at 10:00. Look at clause IDs in the traces. Neither the date alone nor file upload order identifies the act to be reviewed. The second command runs 60 fictional controls and exits 0 when they pass.
+The first command exits 2 intentionally. It reports three separate London instants. R1's revised evidence direction is 15 January 2027 at 16:00. R2's evidence remains due in the exercise on 8 January at 16:00. The hearing remains on 15 January at 10:00. Look at clause IDs in the traces. Neither the date alone nor file upload order identifies the act to be reviewed. The second command runs 96 fictional controls and exits 0 when they pass.
 
 For an existing [workspace](WORKSPACE_PILOT.md) use a private folder outside the checkout. These commands start a new synthetic exercise.
 
@@ -38,6 +38,14 @@ A plan requires schema_version 1, matter_id, snapshot_sha256 from src.review_ser
 | C08 | One exact [fixed-time direction](ORDER_CLOCK.md) per recipient and obligation. This path uses 2027 coverage and checks filing office intervals. Relative or ambiguous wording needs review. |
 | C09 | Separate offer event and explicit facts, including trial proximity where required. |
 | C10 | Costs trigger and variant-specific conditions. Directions affecting filing or service require comparison. |
+| C11 | Distinguish the decision, sealed notice, permission notification and filing events. A court-directed period needs separate review. |
+| C12 | Use company-charge. Check the creation or series event. The preview cannot establish successful delivery or cure a rejection. |
+| C13 | Use company-restoration. Separate court, administrative and refusal variants. Confirm eligibility, assets and exceptions independently. |
+| C14 | Use separate obligation IDs for each cause and trigger. The earliest supplied illustration is withheld when a candidate is unavailable or a recorded accrual event is missing from the jobs. Check omitted causes independently. |
+| C15 | Supply the territory and notice facts. A future termination date or proposed start can be a reference event. Check occupation and landlord identity independently. |
+| C16 | The case court field must exactly match the forum code, such as administrative_court. Escalate immediately even if a date is returned. |
+
+C11 and C14–16 use part7 or part8 as the underlying case context in this pilot. These codes cannot establish a specialist procedure. The [specialist engine](SPECIALIST_CLOCKS.md) still checks the request variant. Except for the C14 comparison, multiple events of the same trigger kind require manual reconciliation. An active direction for the same recipient prevents the specialist preview until reviewed. See the six additional inputs in evals/docket/C11.json through C16.json.
 
 For C03 and C04 the matrix generates one row per requirement and attempt, including a missing-attempt row. No date is derived from the receipt. Unreconciled inventory, missing proof, a disputed attempt, multiple attempts on one requirement or a conflicting service direction prevent the relevant calculation. Do not treat a positive evidence check as proof that an address is lawful or that consent actually covers all attachments. Read the [Part 6 rules](https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part06), [PD6A](https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part06/pd_part06a) and [Part 7](https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part07) for the applicable time and procedure.
 

@@ -30,11 +30,11 @@ Urgent dates remain open for review. Past, today and upcoming refer to the suppl
 
 ## Local revision pilot
 
-Run the [fictional workspace walkthrough](docs/WORKSPACE_PILOT.md) to save a case, review each recipient, compare revisions and check the supporting authority. The pilot stores plaintext fictional records only. [Review changes](docs/REVIEW_CHANGES.md), [service evidence](docs/SERVICE_MATRIX.md) and [authority diagnostics](docs/AUTHORITY_DECISIONS.md) also run independently.
+Run the [fictional workspace walkthrough](docs/WORKSPACE_PILOT.md) to save a case, review each recipient, compare revisions and check the supporting authority. Storage defaults to plaintext. For fictional exercises see [encrypted originals and signed reviews](docs/REVIEW_OPERATIONS.md). [Review changes](docs/REVIEW_CHANGES.md), [service evidence](docs/SERVICE_MATRIX.md) and [authority diagnostics](docs/AUTHORITY_DECISIONS.md) also run independently.
 
 ## Authority and procedural clocks
 
-Run [case-bound order and deadline review](docs/DOCKET.md) for C01–C10, with [recipient evidence](docs/SERVICE_MATRIX.md) and [clause comparisons](docs/ORDER_REVIEW.md).
+Run [case-bound order and deadline review](docs/DOCKET.md) for C01–C16, with [recipient evidence](docs/SERVICE_MATRIX.md) and [clause comparisons](docs/ORDER_REVIEW.md).
 
 Run `python3 -m src.deadlines examples/deadlines/C03.json` for a blocked arithmetic preview. See the [16 calculation categories and private review history](docs/DEADLINE_ENGINE.md), [monitoring and recovery](docs/WATCH_ENGINE.md) and [Lean proof scope](docs/CLOCK_PROOFS.md). No preview authorises action.
 

@@ -14,15 +14,15 @@ FORMATS = {'.txt':'text','.pdf':'pdf','.docx':'docx','.eml':'eml'}
 MAX_SOURCE = 1_048_576
 
 
-def source(path):
+def source(path, *, limit=MAX_SOURCE):
     path = Path(path).absolute()
     require(not any(p.is_symlink() for p in (path,*path.parents) if str(p) not in ('/tmp','/var')))
     require(stat.S_ISREG(path.lstat().st_mode))
     fd = os.open(path,os.O_RDONLY | getattr(os,'O_NOFOLLOW',0) | getattr(os,'O_NONBLOCK',0))
     with os.fdopen(fd,'rb') as stream:
         info = os.fstat(fd)
-        require(stat.S_ISREG(info.st_mode) and info.st_nlink==1 and 0<info.st_size<=MAX_SOURCE)
-        raw = stream.read(MAX_SOURCE+1)
+        require(stat.S_ISREG(info.st_mode) and info.st_nlink==1 and 0<info.st_size<=limit)
+        raw = stream.read(limit+1)
         require(len(raw)==info.st_size)
     return raw
 

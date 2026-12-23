@@ -51,3 +51,27 @@ class DesktopTests(TestCase):
 
             with mock.patch.object(tk.Tk, 'mainloop', exercise):
                 desktop(store.path)
+
+    def test_edit(self):
+        with tempfile.TemporaryDirectory() as parent:
+            store = Workspace.create(Path(parent)/'sample')
+            store.save(load_file(EXAMPLE),base=0,request_id='fixture')
+
+            def exercise(window):
+                try:
+                    window.update()
+                    widgets = list(children(window))
+                    cases, = [w for w in widgets if isinstance(w,tk.Listbox)]
+                    cases.selection_set(0)
+                    buttons = {w.cget('text'):w for w in widgets if isinstance(w,ttk.Button)}
+                    with mock.patch('tkinter.simpledialog.askstring',side_effect=['scope','Review appeal']), \
+                            mock.patch('tkinter.messagebox.askyesno',return_value=True):
+                        buttons['Edit intake'].invoke()
+                    entry, = portfolio(store.path)
+                    self.assertEqual(entry.number,2)
+                    self.assertEqual(store.read(entry.mid,2)['instructions']['scope'],'Review appeal')
+                finally:
+                    window.destroy()
+
+            with mock.patch.object(tk.Tk,'mainloop',exercise):
+                desktop(store.path,editing=True)
