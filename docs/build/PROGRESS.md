@@ -1,0 +1,14 @@
+# Engineering progress
+
+Baseline 6191bb5, 23 December 2026. Check the implementing commit and CI before resuming. No practitioner approval or live matter use is recorded.
+
+| Group | Delivered in this increment | Remaining scope |
+|---|---|---|
+| B01 | tests/test_entrypoint_parity.py covers v2 results, stages, past urgency, valid callbacks, broken anchors and invalid versions | Preserve the controls as new consumers are added |
+| B02 | src/review_service.py supplies shared reviews, case reports and separately bound stage reports for the CLI and workspace | Recheck parity on each new adapter |
+| B03 | src/review_changes.py compares two valid snapshots and traces stale dependencies | Persistent issue ownership, decision history and full revalidation across revisions |
+| B04 | src/authority_decision.py provides offline version diagnostics and synthetic decision tests | Independent evidence provider, practitioner decision ledger, live source verification and impact projection |
+| B06 | src/workspace provides a fictional SQLite revision and journal pilot | Migrations, external artifacts, authentication, protected backups and retention |
+| B08 | src/service_matrix.py checks supplied recipient inventories. The workspace packet combines current controls | Complete recipient discovery, operative order analysis, all service methods and eligibility |
+
+Start the next session at B03 for durable issue records. B04, B06 and B08 are partial prototypes. Do not mark them completed in the selector. Keep B05 and B09 dependent on the reviewed authority work. See the [walkthrough](../WORKSPACE_PILOT.md) and [queue](01-delivery.md).
