@@ -35,3 +35,7 @@ Run the [fictional workspace walkthrough](docs/WORKSPACE_PILOT.md) to save a cas
 ## Authority and procedural clocks
 
 Run `python3 -m src.deadlines examples/deadlines/C03.json` for a blocked arithmetic preview. See the [16 calculation categories and private review history](docs/DEADLINE_ENGINE.md), [monitoring and recovery](docs/WATCH_ENGINE.md) and [Lean proof scope](docs/CLOCK_PROOFS.md). No preview authorises action.
+
+## Standalone review and evaluation
+
+Open the [local fictional workspace](docs/STANDALONE.md) in a desktop window or terminal. Run the [blinded evaluation workflow](docs/LEGAL_EVAL.md) for 19 workflow families, paired evidence checks, source-bound citation exercises and procedural clock regressions. Candidate execution and independent review remain separate.

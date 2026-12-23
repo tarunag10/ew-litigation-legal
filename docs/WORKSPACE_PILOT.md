@@ -1,6 +1,6 @@
 # Local litigation review pilot
 
-The command line supports fictional cases only. It requires Python 3.10–3.12 with SQLite and London time-zone data. Use a new folder in a private location outside the checkout. The pilot has no graphical interface, encryption at rest, authentication, backup service or independent reviewer. The synthetic flag is a caller assertion. Keep real files and client information out of this pilot.
+The command line supports fictional cases only. It requires Python 3.10–3.12 with SQLite and London time-zone data. Use a new folder in a private location outside the checkout. See the [standalone viewer](STANDALONE.md) for local review. The pilot has no encryption at rest, authentication, backup service or independent reviewer. The synthetic flag is a caller assertion. Keep real files and client information out of this pilot.
 
 ## Try the two-recipient case
 
