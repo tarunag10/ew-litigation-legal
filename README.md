@@ -34,6 +34,8 @@ Run the [fictional workspace walkthrough](docs/WORKSPACE_PILOT.md) to save a cas
 
 ## Authority and procedural clocks
 
+Run [case-bound order and deadline review](docs/DOCKET.md) for C01–C10, with [recipient evidence](docs/SERVICE_MATRIX.md) and [clause comparisons](docs/ORDER_REVIEW.md).
+
 Run `python3 -m src.deadlines examples/deadlines/C03.json` for a blocked arithmetic preview. See the [16 calculation categories and private review history](docs/DEADLINE_ENGINE.md), [monitoring and recovery](docs/WATCH_ENGINE.md) and [Lean proof scope](docs/CLOCK_PROOFS.md). No preview authorises action.
 
 ## Standalone review and evaluation

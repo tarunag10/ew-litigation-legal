@@ -22,6 +22,13 @@ def main():
     recovery = commands.add_parser('restore')
     recovery.add_argument('source')
     recovery.add_argument('backup_sha256')
+    docket = commands.add_parser('docket',help='Review deadlines on an immutable fictional revision')
+    docket.add_argument('id')
+    docket.add_argument('--revision',required=True,type=int)
+    docket.add_argument('--plan',required=True)
+    docket.add_argument('--prior-revision',type=int)
+    docket.add_argument('--prior-plan')
+    docket.add_argument('--watch')
     for command in ('ingest','annotate','inventory','search','resolve'):
         p = commands.add_parser(command)
         p.add_argument('id')
@@ -88,6 +95,21 @@ def main():
             if args.command == 'revise' and (args.base < 1 or case['graph']['matter']['matter_id'] != args.id):
                 raise ValueError
             result = db.save(case, base=getattr(args, 'base', 0), request_id=args.request_id)
+        elif args.command=='docket':
+            from ..docket import run, changes
+            from ..deadlines import sources
+            from ..source_watch_engine import load_state
+            watch = load_state(args.watch,{r['id']:r['url'] for r in sources()}) if args.watch else None
+            if (args.prior_revision is None)!=(args.prior_plan is None):
+                raise ValueError
+            result = run(db.read(args.id,args.revision),load_file(args.plan),watch=watch)
+            if args.prior_revision is not None:
+                if not 1<=args.prior_revision<args.revision:
+                    raise ValueError
+                old = run(db.read(args.id,args.prior_revision),load_file(args.prior_plan),watch=watch)
+                result = dict(current=result,prior_sha256=old['docket_sha256'],changes=changes(old,result),
+                              valid=True,status='blocked',decision=None,deadline_certified=False)
+            code = 2 if result['valid'] else 1
         elif args.command=='ingest':
             result = intake.ingest(db,args.id,args.base,args.request_id,args.source,load_file(args.input))
         elif args.command=='annotate':
