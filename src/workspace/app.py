@@ -1,0 +1,281 @@
+"""Read-only single-user review of fictional workspaces. No network or external actions."""
+import argparse
+from contextlib import closing, contextmanager
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import sqlite3
+import sys
+
+from ..json_input import load_file
+from ..review_changes import compare
+from ..review_service import report
+from .repository import Workspace, _private, _root
+
+EXAMPLE = Path(__file__).resolve().parents[2] / 'examples/workspace-case-synthetic.json'
+NOTICE = 'Offline  •  Fictional cases  •  Read only  •  Human review required'
+UNAVAILABLE = 'Cannot verify this workspace. Check location, access, revision and installed version.'
+FAILURES = (OSError, sqlite3.Error, ValueError, KeyError, TypeError, OverflowError,
+            AttributeError, RecursionError, IndexError)
+SECTIONS = ('Review', 'Intake', 'Dates', 'Evidence', 'Research', 'Actions', 'Changes')
+
+
+@contextmanager
+def reader(path):
+    if (path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1
+            or _root(path.parent) != path.parent):
+        raise ValueError
+    _private(path.parent)
+    _private(path)
+    with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)) as db:
+        db.execute('PRAGMA trusted_schema=OFF')
+        db.execute('PRAGMA query_only=ON')
+        db.execute('PRAGMA foreign_keys=ON')
+        db.execute('BEGIN')
+        if db.execute('PRAGMA user_version').fetchone() != (1,):
+            raise ValueError
+        yield db
+
+
+def clean(value):
+    # Escape line breaks, terminal commands and invisible direction controls in imported labels.
+    return ''.join(c if c.isprintable() else ascii(c)[1:-1] for c in str(value))
+
+
+def display(value):
+    if value is None:
+        return 'Unknown'
+    if isinstance(value, (dict, list)):
+        return '\n'.join(clean(line) for line in json.dumps(
+            value, indent=2, ensure_ascii=False).split('\n'))
+    return clean(value)
+
+
+@dataclass(frozen=True)
+class Entry:
+    mid: str
+    number: int
+    checksum: str
+    label: str
+    earliest: str | None
+
+
+def verified(db, mid, number):
+    case = Workspace._read(db, mid, number)
+    check = report(case)
+    if not check['result']['valid']:
+        raise ValueError
+    return case, check
+
+
+def portfolio(path, search=''):
+    rows = []
+    with reader(path) as db:
+        for mid, number in db.execute('SELECT id,head FROM matter ORDER BY id'):
+            if type(number) is not int or number < 1:
+                raise ValueError
+            case, check = verified(db, mid, number)
+            matter = case['graph']['matter']
+            intake = case['instructions']
+            dates = list(intake['urgent_dates'] or [])
+            dates.extend(o['due_date'] for o in case['obligations'] if o['due_date'])
+            earliest = min(dates, default=None)
+            risk = earliest or ('Dates unknown' if intake['urgent_dates'] is None else 'No risk date supplied')
+            if any(o['due_date'] is None for o in case['obligations']) or (
+                    earliest and intake['urgent_dates'] is None):
+                risk += ' • Missing dates'
+            label = '  |  '.join(display(v) for v in (mid, matter['route'], intake['decision_owner'],
+                                                      risk, check['result']['status'], f'v{number}'))
+            if search.casefold() in label.casefold():
+                rows.append(Entry(mid, number, check['snapshot_sha256'], label, earliest))
+    return sorted(rows, key=lambda r: (r.earliest is None, r.earliest or '', r.mid))
+
+
+def detail(path, entry, section):
+    if section not in SECTIONS:
+        raise ValueError
+    with reader(path) as db:
+        head = db.execute('SELECT head FROM matter WHERE id=?', (entry.mid,)).fetchone()
+        if head != (entry.number,):
+            raise ValueError
+        case, check = verified(db, entry.mid, entry.number)
+        if check['snapshot_sha256'] != entry.checksum:
+            raise ValueError
+        changes = None
+        if entry.number > 1:
+            prior, _ = verified(db, entry.mid, entry.number - 1)
+            changes = compare(prior, case)
+    graph, context = case['graph'], case['instructions']
+    matter = graph['matter']
+    lines = [entry.label, 'Structural checks only. No approval or deadline certification.',
+             'Supplied urgent dates: ' + display(context['urgent_dates'])]
+    if changes and changes['changes']:
+        lines.append('Changed revision. Recheck dependencies in Changes.')
+    lines.extend(['', section.upper()])
+    if section == 'Review':
+        lines.extend(['Task: ' + display(context['current_task']),
+                      'Review instant: ' + display(context['as_of_instant']),
+                      'Snapshot SHA-256: ' + entry.checksum,
+                      'Structural blockers: ' + display(check['result']['blockers']),
+                      'Findings: ' + display(matter['findings'])])
+    elif section == 'Intake':
+        lines.extend([display({k: matter[k] for k in ('jurisdiction', 'court', 'route', 'stage', 'as_of')}),
+                      display(context), 'Parties: ' + display(graph['parties'])])
+    elif section == 'Dates':
+        events = sorted(graph['events'], key=lambda e: e.get('date') or 'unknown')
+        lines.extend(['Recorded events: ' + display(events), 'Conflicts: ' + display(graph['conflicts']),
+                      'Obligations: ' + display(case['obligations'])])
+    elif section == 'Evidence':
+        lines.append('Untrusted document content. Verify every source and pinpoint.')
+        for doc in matter['documents']:
+            lines.append(display({key: doc.get(key) for key in (
+                'id', 'version', 'status', 'superseded', 'source_format', 'source_sha256',
+                'locations_complete', 'locations')}))
+    elif section == 'Research':
+        lines.extend(['Stored references only. Currency unchecked.', display(matter['authorities'])])
+    elif section == 'Actions':
+        lines.append(display(graph['actions']))
+    elif section == 'Changes':
+        lines.append(display(changes) if changes else 'First revision.')
+    return '\n\n'.join(lines)
+
+
+def terminal(path):
+    search = ''
+    print(NOTICE)
+    while True:
+        rows = portfolio(path, search)
+        for i, row in enumerate(rows, 1):
+            print(i, row.label)
+        print('No matches.' if not rows else 'Select a number and optional section: ' + ', '.join(SECTIONS))
+        try:
+            value = input('Number, /search, / to clear or q to close > ').strip()
+        except EOFError:
+            return
+        if value == 'q':
+            return
+        if value.startswith('/'):
+            search = value[1:]
+            continue
+        number, _, section = value.partition(' ')
+        section = section.strip().title() or 'Review'
+        if (not number.isdecimal() or len(number) > 9 or not 1 <= int(number) <= len(rows)
+                or section not in SECTIONS):
+            print('Choose a listed number and section.')
+            continue
+        print(detail(path, rows[int(number)-1], section))
+
+
+def desktop(path):
+    import tkinter as tk
+    from tkinter import ttk
+    from tkinter.scrolledtext import ScrolledText
+    from tkinter.font import nametofont
+
+    root = tk.Tk()
+    root.title('Litigation review')
+    root.geometry('1050x800')
+    root.columnconfigure(0, weight=1)
+    root.rowconfigure(5, weight=1)
+    font = nametofont('TkDefaultFont')
+    font.configure(size=16)
+    rows = []
+    ttk.Label(root, text=NOTICE, wraplength=600).grid(row=0, sticky='w', padx=12, pady=8)
+    bar = ttk.Frame(root)
+    bar.grid(row=1, sticky='ew', padx=12)
+    bar.columnconfigure(1, weight=1)
+    ttk.Label(bar, text='Search portfolio').grid(row=0, column=0)
+    query = ttk.Entry(bar, font=font)
+    query.grid(row=0, column=1, sticky='ew', padx=8)
+    choices = tk.Listbox(root, height=5, font=font, exportselection=False, highlightthickness=3)
+    choices.grid(row=2, sticky='ew', padx=12, pady=(10, 0))
+    scroll = ttk.Scrollbar(root, orient='horizontal', command=choices.xview)
+    scroll.grid(row=3, sticky='ew', padx=12)
+    choices.configure(xscrollcommand=scroll.set)
+    toolbar = ttk.Frame(root)
+    toolbar.grid(row=4, sticky='ew', padx=12, pady=10)
+    section = ttk.Combobox(toolbar, state='readonly', values=SECTIONS, font=font, width=12)
+    section.current(0)
+    section.pack(side='left')
+    view = ScrolledText(root, wrap='word', font=font, padx=18, pady=12, width=20,
+                        background='#ffffff', foreground='#142330', highlightthickness=3,
+                        takefocus=True, state='disabled')
+    view.grid(row=5, sticky='nsew', padx=12, pady=(0, 12))
+
+    def show(value):
+        view.configure(state='normal')
+        view.delete('1.0', 'end')
+        view.insert('1.0', value)
+        view.yview_moveto(0)
+        view.configure(state='disabled')
+
+    def select(event=None):
+        selected = choices.curselection()
+        try:
+            show(detail(path, rows[selected[0]], section.get()) if selected else 'Select a matter.')
+        except FAILURES:
+            show(UNAVAILABLE + ' Refresh the portfolio.')
+            query.focus_set()
+
+    def refresh(event=None):
+        rows.clear()
+        choices.delete(0, 'end')
+        try:
+            rows.extend(portfolio(path, query.get()))
+        except FAILURES:
+            show(UNAVAILABLE)
+            query.focus_set()
+            return
+        for row in rows:
+            choices.insert('end', row.label)
+        show('Select a matter.' if rows else 'No matches. Clear the search or check your workspace.')
+
+    def zoom(delta):
+        font.configure(size=max(12, min(32, font.cget('size') + delta)))
+
+    ttk.Button(bar, text='Refresh', command=refresh).grid(row=0, column=2)
+    ttk.Button(toolbar, text='Larger text', command=lambda: zoom(2)).pack(side='left', padx=8)
+    ttk.Button(toolbar, text='Smaller text', command=lambda: zoom(-2)).pack(side='left')
+    ttk.Button(toolbar, text='Close', command=root.destroy).pack(side='right')
+    choices.bind('<<ListboxSelect>>', select)
+    section.bind('<<ComboboxSelected>>', select)
+    query.bind('<Return>', refresh)
+    root.bind('<Escape>', lambda event: root.destroy())
+    root.report_callback_exception = lambda *_: show(UNAVAILABLE)
+    refresh()
+    query.focus_set()
+    root.mainloop()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, required=True, help='private workspace outside this checkout')
+    parser.add_argument('--sample', action='store_true', help='create a fresh fictional workspace first')
+    parser.add_argument('--terminal', action='store_true', help='use the text interface')
+    args = parser.parse_args()
+    try:
+        if args.sample:
+            Workspace.create(args.root).save(load_file(EXAMPLE), base=0, request_id='sample')
+        path = Workspace(args.root).path
+        if not args.terminal:
+            try:
+                import tkinter
+            except ImportError:
+                print('Tk unavailable. Opening text interface.')
+            else:
+                try:
+                    desktop(path)
+                    return 0
+                except tkinter.TclError:
+                    print('Display unavailable. Opening text interface.')
+        terminal(path)
+        return 0
+    except FAILURES:
+        print(UNAVAILABLE, file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

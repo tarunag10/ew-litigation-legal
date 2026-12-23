@@ -16,3 +16,7 @@ Start the next session at B03 for durable issue records. B04, B06 and B08 are pa
 ## Authority and clock increment
 
 B04 adds a local diagnostic ledger and case impact projection. B05 adds replayable monitoring of separate general and clock registries with digest-bound recovery. B09 adds bounded previews across C01–C16 and a Lean comparison bridge. See [scope and adverse cases](../DEADLINE_ENGINE.md). Keep these tickets open for authenticated review, dated proposition evidence, live recovery validation, clause and recipient binding, comprehensive exceptions and approved legal oracles. No acceptance or matter-specific clearance is implied.
+
+## Evaluation and read-only workspace
+
+B10 provides a [native and terminal viewer](../STANDALONE.md). B13 provides [offline evaluation exchange](../LEGAL_EVAL.md), clock and citation regressions, and reviewer reconciliation. Outstanding work includes authenticated review, private holdout, actual model traces, full workflow execution, accessible user testing and production data controls.

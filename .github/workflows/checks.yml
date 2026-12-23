@@ -23,3 +23,12 @@ jobs:
       - run: python -m src.matter examples/matter-synthetic.json
       - run: python -m src.workflow part8
       - run: python -m src.team part8
+      - name: Public litigation evaluation controls
+        run: |
+          python docs/build/check_plan.py
+          python -m src.legal_eval controls
+          python -m src.clock_eval
+          python -m src.citation_eval
+      - name: Exercise desktop case review on a virtual display
+        if: matrix.python-version == '3.12'
+        run: xvfb-run -a python -m unittest discover -s app_tests -v
