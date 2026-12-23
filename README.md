@@ -12,6 +12,10 @@ Published for viewing and research reference. All rights reserved; see [LICENSE]
 
 PDF page review and comparison of explicitly identified conflicting claims are documented in [PDF visual review and conflicts](docs/PDF_VISUAL_REVIEW_AND_CONFLICTS.md). Review records are supplied attestations, not proof of reviewer identity, legal relevance or approval. Evidence-gated service calculations require the matching case graph and remain subject to human review.
 
+## Development
+
+Start with the [implementation plan and build queue](docs/IMPLEMENTATION_PLAN.md#build-queue-for-the-next-implementation). Run `python3 docs/build/check_plan.py` to check the proposed catalogue, paired evaluation controls and fictional intake walkthrough. Planned capabilities are tracked separately from implemented commands.
+
 ## Check one task against a case
 
 Run from the repository root with Python 3.10 to 3.12 and London time-zone data available.
