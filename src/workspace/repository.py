@@ -147,3 +147,14 @@ class Workspace:
 
     def compare(self, mid, before, after):
         return compare(self.read(mid, before), self.read(mid, after))
+
+    def issues(self, mid, number):
+        from .issues import project
+        with self._open() as db:
+            db.execute('BEGIN')
+            return project(db,mid,number)
+
+    def track(self, mid, number, request):
+        from .issues import record
+        with self._open() as db:
+            return record(db,mid,number,request)

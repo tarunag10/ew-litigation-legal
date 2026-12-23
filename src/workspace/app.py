@@ -17,7 +17,7 @@ NOTICE = 'Offline  •  Fictional cases  •  Read only  •  Human review requi
 UNAVAILABLE = 'Cannot verify this workspace. Check location, access, revision and installed version.'
 FAILURES = (ImportError, OSError, sqlite3.Error, ValueError, KeyError, TypeError, OverflowError,
             AttributeError, RecursionError, IndexError)
-SECTIONS = ('Review', 'Intake', 'Dates', 'Evidence', 'Research', 'Actions', 'Changes')
+SECTIONS = ('Review', 'Intake', 'Dates', 'Evidence', 'Research', 'Actions', 'Changes', 'Issues')
 
 
 @contextmanager
@@ -107,6 +107,9 @@ def detail(path, entry, section):
         case, check = verified(db, entry.mid, entry.number)
         if check['snapshot_sha256'] != entry.checksum:
             raise ValueError
+        if section=='Issues':
+            from .issues import project
+            queue = project(db,entry.mid,entry.number)
         changes = None
         if entry.number > 1:
             prior, _ = verified(db, entry.mid, entry.number - 1)
@@ -141,6 +144,14 @@ def detail(path, entry, section):
         lines.extend(['Stored references only. Currency unchecked.', display(matter['authorities'])])
     elif section == 'Actions':
         lines.append(display(graph['actions']))
+    elif section == 'Issues':
+        lines.append(f"Pending reviews: {queue['pending']}. Local entries do not grant approval.")
+        for item in queue['issues']:
+            lines.append(' | '.join(display(item[k]) for k in
+                         ('state','subject_type','subject_id','owner_id','review_by','next_action')))
+            if 'dependency' in item:
+                lines.append('Changed dependency: '+display(item['dependency']))
+        lines.append('Recorded actions: '+display(queue['history']))
     elif section == 'Changes':
         lines.append(display(changes) if changes else 'First revision.')
     return '\n\n'.join(lines)
