@@ -8,6 +8,13 @@ MAX_DEPTH = 64
 
 
 def load_file(path):
+    with Path(path).open('rb') as source:
+        data = source.read(MAX_BYTES + 1)
+    return load_bytes(data)
+
+
+def load_bytes(data):
+    """Apply identical bounds and JSON checks to stored snapshots."""
     def unique_pairs(pairs):
         result = {}
         for key, value in pairs:
@@ -25,8 +32,6 @@ def load_file(path):
             raise ValueError('non-finite JSON number')
         return number
 
-    with Path(path).open('rb') as source:
-        data = source.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise ValueError('JSON file exceeds size limit')
     try:

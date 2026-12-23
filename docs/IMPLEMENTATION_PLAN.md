@@ -6,6 +6,8 @@
 
 ## Build queue for the next implementation
 
+Read [engineering progress](build/PROGRESS.md) before selecting a ticket. The initial implementation below is the historical starting point. Use the [workspace pilot](WORKSPACE_PILOT.md) to verify current capabilities.
+
 Updated 23 December 2026 against [c8f8cb9](https://github.com/tarunag10/ew-litigation-legal/commit/c8f8cb96dd074915a96fc96c69c7c20741d52f82). Use the [latest audit](REVIEW_2026-12-23.md) for current behaviour. Retain the original audit below for regression history. A01–A05 are regression obligations. M01, M02, L01, T02, R01 and E01 have partial implementations. Never replace working modules from an older ticket description. The application, proposed forms, draft types and new evaluation targets below are specifications until implementation evidence exists.
 
 **Start a short implementation session** with [the builder runbook](build/08-builder-runbook.md). Run `python3 docs/build/ticket.py next` to print the first group, or select one item such as `python3 docs/build/ticket.py F.N208`. The selector reads the same tables as this plan. It does not certify completed work. Use verified progress records when resuming.

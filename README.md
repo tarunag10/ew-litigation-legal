@@ -27,3 +27,7 @@ python3 -m src.task_check case-v2 examples/case-v2-synthetic.json --task intake 
 The example intentionally exits 2. Its intake evidence is present but nine instructions are unknown. Supply both options together for intake, route, service or full review. The stage file is an array of stage records. Without these options the command checks only the case. Exit 1 indicates invalid input, 2 indicates a valid blocked record and 0 still requires human review. Keep case files, paths and output private.
 
 Urgent dates remain open for review. Past, today and upcoming refer to the supplied review instant in London. A different matter snapshot date also blocks. These labels do not establish whether a time limit has expired. See the [December audit and priorities](docs/REVIEW_2026-12-23.md).
+
+## Local revision pilot
+
+Run the [fictional workspace walkthrough](docs/WORKSPACE_PILOT.md) to save a case, review each recipient, compare revisions and check the supporting authority. The pilot stores plaintext fictional records only. [Review changes](docs/REVIEW_CHANGES.md), [service evidence](docs/SERVICE_MATRIX.md) and [authority diagnostics](docs/AUTHORITY_DECISIONS.md) also run independently.
