@@ -15,13 +15,19 @@ from .repository import Workspace, _private, _root
 EXAMPLE = Path(__file__).resolve().parents[2] / 'examples/workspace-case-synthetic.json'
 NOTICE = 'Offline  •  Fictional cases  •  Read only  •  Human review required'
 UNAVAILABLE = 'Cannot verify this workspace. Check location, access, revision and installed version.'
-FAILURES = (OSError, sqlite3.Error, ValueError, KeyError, TypeError, OverflowError,
+FAILURES = (ImportError, OSError, sqlite3.Error, ValueError, KeyError, TypeError, OverflowError,
             AttributeError, RecursionError, IndexError)
 SECTIONS = ('Review', 'Intake', 'Dates', 'Evidence', 'Research', 'Actions', 'Changes')
 
 
 @contextmanager
 def reader(path):
+    from .vault import Vault
+    if isinstance(path, Vault):
+        with path._open() as db:
+            db.execute('PRAGMA query_only=ON')
+            yield db
+        return
     if (path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1
             or _root(path.parent) != path.parent):
         raise ValueError
@@ -244,6 +250,19 @@ def desktop(path):
     root.report_callback_exception = lambda *_: show(UNAVAILABLE)
     refresh()
     query.focus_set()
+    # End the encrypted session on inactivity. Unlock again in a fresh process.
+    if not isinstance(path, Path):
+        timer = None
+
+        def touch(event=None):
+            nonlocal timer
+            if timer is not None:
+                root.after_cancel(timer)
+            timer = root.after(300000, root.destroy)
+
+        for event in ('<KeyPress>', '<ButtonPress>', '<MouseWheel>'):
+            root.bind_all(event, touch, add='+')
+        touch()
     root.mainloop()
 
 
@@ -252,11 +271,20 @@ def main():
     parser.add_argument('--root', type=Path, required=True, help='private workspace outside this checkout')
     parser.add_argument('--sample', action='store_true', help='create a fresh fictional workspace first')
     parser.add_argument('--terminal', action='store_true', help='use the text interface')
+    parser.add_argument('--vault', action='store_true', help='require an encrypted workspace')
     args = parser.parse_args()
     try:
-        if args.sample:
-            Workspace.create(args.root).save(load_file(EXAMPLE), base=0, request_id='sample')
-        path = Workspace(args.root).path
+        if args.vault:
+            from .vault import Vault, prompt
+            password = prompt(confirm=args.sample)
+            path = Vault.create(args.root,password) if args.sample else Vault(args.root,password)
+            if args.sample:
+                path.save(load_file(EXAMPLE), base=0, request_id='sample')
+            path.verify()
+        else:
+            if args.sample:
+                Workspace.create(args.root).save(load_file(EXAMPLE), base=0, request_id='sample')
+            path = Workspace(args.root).path
         if not args.terminal:
             try:
                 import tkinter

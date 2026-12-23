@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unverified form edition evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "form_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "workflow": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "territory": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "court": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "list": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "stage": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "format": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "portal_alternative": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "edition": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "edition_evidence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective_to": {
+      "type": "string",
+      "format": "date"
+    },
+    "retrieved_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "attachment_url": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "attachment_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "layout_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rights": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "reviewer_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "review_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "superseded_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "reviewed_link",
+        "mapped_for_preview",
+        "approved_for_draft",
+        "stale",
+        "withdrawn"
+      ]
+    }
+  },
+  "required": [
+    "form_id",
+    "publisher",
+    "url",
+    "workflow",
+    "territory",
+    "language",
+    "court",
+    "list",
+    "actor",
+    "stage",
+    "purpose",
+    "format",
+    "portal_alternative",
+    "edition",
+    "edition_evidence",
+    "effective_from",
+    "effective_to",
+    "retrieved_on",
+    "attachment_url",
+    "attachment_sha256",
+    "layout_sha256",
+    "rights",
+    "reviewer_ref",
+    "review_until",
+    "superseded_by",
+    "status"
+  ]
+}
