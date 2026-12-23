@@ -190,10 +190,48 @@ def save(destination, name, raw):
         raise
 
 
+def example(code):
+    """Create a fully anchored fictional exercise for every mapped field."""
+    from .form_workflow import slots
+    profile = catalogue()[code]
+    spec = registry()[code]
+    if code=='N208':
+        return load_file(MAP.parents[2]/'examples/form-N208.json')
+    docs, facts, captions = [], [], {}
+    subjects = ['R1']
+    request = dict(form_id=code, workflow=profile['workflows'][0], matter_id='SYN-001',
+                   synthetic=True, subject_ids=subjects, documents=docs, facts=facts,
+                   hold=dict(form_id=code,triggered=False,review_ref='SYN-REVIEW'),
+                   required_attachments=[], attachments=[], edition=None, pdf_fields=captions)
+    if code in ('N5','N119'):
+        request['pdf_territory']='England'
+
+    def anchor(value,subject):
+        doc = dict(id='D'+str(len(docs)),matter_id=request['matter_id'],version='v1',
+                   status='current',subject_id=subject,text=value,sha256=checksum(value.encode()),pages=1)
+        docs.append(doc)
+        return dict(document=doc['id'],version='v1',sha256=doc['sha256'],start=0,quote=value,conflicts=[])
+
+    for i,(slot,subject) in enumerate(slots(profile,subjects)):
+        value = '2027-01-20' if slot=='date' else 'Test '+str(i+1)
+        facts.append(dict(slot=slot,subject_id=subject,**anchor(value,subject)))
+    if code=='N215':
+        ref = next(f for f in facts if f['slot']=='exact_documents')
+        row = {key:ref[key] for key in ('document','version','sha256')}
+        row.update(recipient='R1',pages=1,name=ref['quote'])
+        request.update(required_attachments=[row],attachments=[dict(row)])
+    direct = automatic(code,[dict(slot=f['slot'],value=f['quote']) for f in facts])
+    for key in spec['fields']:
+        if key not in direct:
+            captions[key] = anchor('Test '+str(len(docs)+1),None)
+    return request
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command',required=True)
     sub.add_parser('list')
+    sub.add_parser('example').add_argument('code')
     fetch = sub.add_parser('fetch',help='Check publisher link and download public blank only')
     fetch.add_argument('code')
     fill = sub.add_parser('fill',help='Offline draft using a local blank and synthetic worksheet')
@@ -205,6 +243,8 @@ def main():
     try:
         if args.command=='list':
             report = {code:list(spec['fields']) for code,spec in registry().items()}
+        elif args.command=='example':
+            report = example(args.code)
         elif args.command=='fetch':
             from .form_audit import blank
             spec = registry()[args.code]

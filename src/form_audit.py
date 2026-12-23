@@ -56,16 +56,15 @@ def blank(code,spec):
 
 
 def exercise(item):
-    from .form_pdf import render, populate, load_file, MAP
+    from .form_pdf import example, populate
     from traceback import extract_tb
     code,spec = item
     try:
         raw = blank(code,spec)
-        values = {name:(page,rect,'Test '+str(i)) for i,(page,name,rect) in enumerate(spec['fields'].values())}
-        render(raw,spec,values)
-        if code=='N208':
-            populate(load_file(MAP.parents[2]/'examples/form-N208.json'),raw)
-        return [code,'ok',len(values)]
+        _, report = populate(example(code),raw)
+        if report['unused_mappings']:
+            raise ValueError('incomplete exercise')
+        return [code,'ok',len(report['populated'])]
     except Exception as e:
         return [code,type(e).__name__,[(line.name,line.lineno) for line in extract_tb(e.__traceback__)[-3:]]]
 
