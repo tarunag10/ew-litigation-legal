@@ -98,7 +98,10 @@ def apply_review_decisions(previous, current, decisions, as_of, enrolments=()):
     return result
 
 
-def fingerprint_content(body):
+MAX_HEADING_SECTIONS = 128
+
+
+def fingerprint_content(body, *, sections=None):
     """Hash visible HTML text and links, or raw bytes for non-HTML.
 
     Dynamic scripts and presentation markup are excluded. This can miss
@@ -122,6 +125,7 @@ def fingerprint_content(body):
             self.stack, self.suppressed, self.main_depth = [], 0, 0
             self.all_parts, self.main_parts = [], []
             self.found_main = False
+            self.all_headings, self.main_headings = [], []
         def add(self, value):
             value = ' '.join(value.split())
             if value and not self.suppressed:
@@ -140,6 +144,11 @@ def fingerprint_content(body):
             if is_main:
                 self.found_main = True
                 self.main_depth += 1
+            if sections is not None and not self.suppressed and tag in {'h1','h2','h3','h4','h5','h6'}:
+                if len(self.all_headings) < MAX_HEADING_SECTIONS:
+                    self.all_headings.append(len(self.all_parts))
+                if self.main_depth and len(self.main_headings) < MAX_HEADING_SECTIONS:
+                    self.main_headings.append(len(self.main_parts))
             if tag == 'a' and not self.suppressed:
                 href = attributes.get('href') or ''
                 parsed = urlsplit(href)
@@ -165,11 +174,17 @@ def fingerprint_content(body):
     parts = parser.main_parts if parser.found_main else parser.all_parts
     if not parts:
         raise ValueError('empty_html_content')
+    if sections is not None:
+        headings = parser.main_headings if parser.found_main else parser.all_headings
+        bounds = [0, *headings, len(parts)]
+        for start, end in zip(bounds, bounds[1:]):
+            chunk = '\n'.join(parts[start:end]).encode('utf-8')
+            sections.append(hashlib.sha256(b'heading-v1\n' + chunk).hexdigest())
     canonical = ('visible-html-v1\n' + '\n'.join(parts)).encode('utf-8')
     return hashlib.sha256(canonical).hexdigest()
 
 
-def fetch_registered(source_ids, allow_network=False, opener=None, pause=None, include_status=False):
+def fetch_registered(source_ids, allow_network=False, opener=None, pause=None, include_status=False, *, registry=None, include_sections=False):
     """Fetch bounded public registry URLs only with explicit opt-in.
 
     This does not verify that the contents are law, current or authentic. The
@@ -191,8 +206,11 @@ def fetch_registered(source_ids, allow_network=False, opener=None, pause=None, i
         raise ValueError('network access must be explicitly enabled')
     if not isinstance(source_ids, list) or not 1 <= len(source_ids) <= 32 or not all(isinstance(x, str) and x for x in source_ids) or len(set(source_ids)) != len(source_ids):
         raise ValueError('supply one to 32 unique source ids')
-    registry = json.loads((Path(__file__).resolve().parent.parent / 'sources.json').read_text(encoding='utf-8'))
+    if registry is None:
+        registry = json.loads((Path(__file__).resolve().parent.parent / 'sources.json').read_text(encoding='utf-8'))
     by_id = {item['id']: item for item in registry}
+    if len(by_id) != len(registry):
+        raise ValueError('duplicate registry id')
     allowed_hosts = {'www.justice.gov.uk', 'www.legislation.gov.uk', 'www.gov.uk', 'assets.publishing.service.gov.uk'}
     # Preflight every URL before making a request.
     requests = []
@@ -207,7 +225,7 @@ def fetch_registered(source_ids, allow_network=False, opener=None, pause=None, i
         requests.append((source_id, url))
     client = opener or build_opener(ProxyHandler({}), NoRedirect())
     delay = pause or time.sleep
-    observed, retrieval = {}, {}
+    observed, retrieval, locations = {}, {}, {}
     for index, (source_id, url) in enumerate(requests):
         if index:
             delay(1)
@@ -219,7 +237,20 @@ def fetch_registered(source_ids, allow_network=False, opener=None, pause=None, i
                 body = response.read(1048577)
                 if len(body) > 1048576:
                     raise ValueError('too_large')
-                observed[source_id] = fingerprint_content(body)
+                headers = getattr(response, 'headers', None)
+                media = headers.get_content_type() if hasattr(headers, 'get_content_type') else None
+                if isinstance(media, str) and media not in {
+                        'text/html', 'application/xhtml+xml', 'application/pdf', 'text/plain',
+                        'application/xml', 'text/xml', 'application/json'}:
+                    raise ValueError('unexpected_response')
+                if not body.strip() or any(token in body[:4096].lower() for token in (
+                        b'<title>just a moment', b'<title>access denied', b'<title>captcha',
+                        b'<title>verify you are human', b'<title>request blocked')):
+                    raise ValueError('unexpected_response')
+                sections = [] if include_sections else None
+                observed[source_id] = fingerprint_content(body, sections=sections)
+                if sections:
+                    locations[source_id] = sections
                 retrieval[source_id] = 'ok'
         except HTTPError as exc:
             observed[source_id] = None
@@ -234,7 +265,12 @@ def fetch_registered(source_ids, allow_network=False, opener=None, pause=None, i
             # Do not log exception strings, which might contain sensitive paths.
             observed[source_id] = None
             retrieval[source_id] = 'retrieval_error'
-    return {'fingerprints': observed, 'retrieval': retrieval} if include_status else observed
+    if include_status:
+        result = {'fingerprints': observed, 'retrieval': retrieval}
+        if include_sections:
+            result['sections'] = locations
+        return result
+    return observed
 
 
 if __name__ == '__main__':

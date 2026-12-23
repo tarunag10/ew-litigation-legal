@@ -31,7 +31,15 @@ def section(queue, previous_rows=()):
             raise ValueError('invalid public source URL')
         if item.get('status') not in {'changed_review_required', 'fetch_failed', 'not_checked'}:
             raise ValueError('invalid queue status')
-        rows.append('| [' + _safe(item['source_id'], 96) + '](' + url + ') | ' + _safe(item['status'], 60) + ' | ' + _safe(item.get('retrieval_status'), 60) + ' |')
+        digest = item.get('observed') or item.get('last_success')
+        if digest is not None and (not isinstance(digest, str) or not re.fullmatch('[a-f0-9]{64}', digest)):
+            raise ValueError('invalid source digest')
+        label = item['status']
+        if item.get('reason') in ('baseline_missing', 'reverted_review_required'):
+            label = item['reason']
+        if digest:
+            label += ' ' + digest[:16]
+        rows.append('| [' + _safe(item['source_id'], 96) + '](' + url + ') | ' + _safe(label, 60) + ' | ' + _safe(item.get('retrieval_status'), 60) + ' |')
     for prior in previous_rows:
         if prior not in rows:
             rows.append(prior)
@@ -70,7 +78,7 @@ def plan(queue, existing):
     return {'method':'PATCH','suffix':'issues/' + str(number),'data':{'body':updated}}
 
 
-def sync(queue, repo, token, opener=None):
+def sync(queue, repo, token, opener=None, *, allow_create=True):
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo or '') or not token:
         raise ValueError('repository and token required')
     class NoRedirect(HTTPRedirectHandler):
@@ -96,6 +104,8 @@ def sync(queue, repo, token, opener=None):
     else:
         raise ValueError('too many open issues for safe deduplication')
     action = plan(queue, existing)
+    if action and action['method'] == 'POST' and not allow_create:
+        return {'action': 'needs_existing_issue'}
     if action:
         api(action['method'], action['suffix'], action['data'])
     return {'action':action['method'] if action else 'none'}

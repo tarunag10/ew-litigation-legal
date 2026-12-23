@@ -43,9 +43,10 @@ def _read_evidence(version_id, binding_sha256):
     return None
 
 
-def _review(row, binding, as_of, reasons):
+def _review(row, binding, as_of, reasons, provider):
     try:
-        proof = _read_evidence(row['version_id'], binding)
+        proof = (_read_evidence(row['version_id'], binding) if provider is None
+                 else provider(row['source_id'], binding))
     except Exception:
         # Provider exceptions may include privileged identifiers.
         proof = None
@@ -79,7 +80,7 @@ def _review(row, binding, as_of, reasons):
     return decision if not reasons else None
 
 
-def _candidate(request, row, source):
+def _candidate(request, row, source, provider):
     reasons = set()
     day, as_of = request['event_date'], request['as_of']
     start, end = row.get('effective_from'), row.get('effective_to')
@@ -107,7 +108,7 @@ def _candidate(request, row, source):
     if source['authority_type'] not in ('rule', 'statute', 'practice_direction') or source['status'] != 'reviewed_text':
         reasons.add('source_classification_unresolved')
     binding = binding_digest(request, row, source)
-    decision = _review(row, binding, as_of, reasons) if possible else None
+    decision = _review(row, binding, as_of, reasons, provider) if possible else None
     if end is None and not decision:
         reasons.add('effective_end_unknown')
     return dict(version_id=row['version_id'], source_id=row['source_id'], pinpoint=row['pinpoint'],
@@ -137,7 +138,7 @@ def _report(errors=(), candidates=()):
                 decision=None, practitioner_approved=False, deadline_calculated=False)
 
 
-def resolve_authority(request, *, register=None, sources=None):
+def resolve_authority(request, *, register=None, sources=None, provider=None):
     """Evaluate a closed scope against reference data, without accepting caller trust assertions."""
     if (not isinstance(request, dict) or set(request) != SCOPE
             or not all(_known(v) for v in request.values())
@@ -153,7 +154,7 @@ def resolve_authority(request, *, register=None, sources=None):
                 or not source_registry.audit(sources, request['as_of'])['valid']):
             return _report(['invalid_reference_data'])
         by_id = {item['id']: item for item in sources}
-        candidates = [_candidate(request, row, by_id[row['source_id']]) for row in register['rules']
+        candidates = [_candidate(request, row, by_id[row['source_id']], provider) for row in register['rules']
                       if row['rule_id'] == request['rule_id']]
         return _report(candidates=sorted(candidates, key=lambda item: item['version_id']))
     except (OSError, TypeError, KeyError, ValueError, AttributeError, RecursionError, OverflowError):

@@ -1,0 +1,16 @@
+{
+  "category": "C13",
+  "day": "2026-10-01",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "court_restoration",
+    "trigger": "dissolution",
+    "standing_confirmed": true,
+    "personal_injury": false,
+    "refusal_route": false
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}
