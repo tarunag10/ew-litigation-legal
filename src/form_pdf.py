@@ -64,8 +64,8 @@ def verify(raw, output, changes):
 
 
 def render(raw, spec, values):
+    require(0 < len(raw) <= LIMIT and checksum(raw)==spec["sha256"])
     import pymupdf as fitz
-    require(0 < len(raw) <= LIMIT and checksum(raw)==spec['sha256'])
     changes = {}
     with fitz.open(stream=raw,filetype='pdf') as pdf:
         require(not pdf.needs_pass and len(pdf)==spec['pages'] and pdf.is_form_pdf)
@@ -94,3 +94,138 @@ def render(raw, spec, values):
         output = pdf.tobytes()
     verify(raw,output,changes)
     return output
+
+
+def automatic(code, rows):
+    """Only unambiguous worksheet projections. Caption facts are never inferred from party position."""
+    def lines(*slots):
+        return '\n'.join(r['value'] for slot in slots for r in rows if r['slot']==slot)
+
+    if code=='N208':
+        return dict(court=lines('forum'), claimant=lines('applicant.name'),
+                    defendant=lines('respondent.name'),
+                    details=lines('question','statutory_basis','relief','evidence'))
+    if code=='N210':
+        return dict(claim_number=lines('issued_reference'),respondent=lines('respondent'))
+    if code=='N215':
+        return dict(exact_documents=lines('exact_documents'),recipient=lines('recipient'))
+    if code=='N1':
+        return dict(claimant=lines('claimants'),defendant=lines('defendants'))
+    if code=='N244':
+        return dict(application=lines('order_sought','reasons'))
+    if code=='N293A':
+        return dict(court=lines('court'))
+    return {}
+
+
+def project(request, spec):
+    """Additional court captions use the same checked document versions and exact quotes."""
+    from .form_workflow import inventory, text
+    req = dict(request)
+    captions = req.pop('pdf_fields',{})
+    territory = req.pop("pdf_territory", None)
+    require(territory in (None, "England", "Wales", "England and Wales"))
+    if req["form_id"] in ("N5", "N119"):
+        require(territory == "England")
+    worksheet = prepare(req)
+    require(worksheet['status']=='provisional_human_review_required')
+    if req['edition'] is not None:
+        edition = req['edition']['observed']
+        require(edition["language"] == "en" and (not territory or edition["territory"] == territory))
+        require(edition['attachment_sha256']==spec['sha256'] and edition['attachment_url']==spec['url'])
+    docs = inventory(req)
+    data = automatic(req['form_id'], worksheet['worksheet'])
+    require(isinstance(captions,dict) and not (captions.keys() & data.keys()))
+    for slot, ref in captions.items():
+        require(slot in spec['fields'] and isinstance(ref,dict) and
+                set(ref)=={'document','version','sha256','start','quote','conflicts'})
+        doc = docs[ref['document']]
+        require(ref['version']==doc['version'] and ref['sha256']==doc['sha256']
+                and ref['conflicts']==[] and doc['subject_id'] is None
+                and type(ref['start']) is int and ref['start']>=0 and text(ref['quote'])
+                and doc['text'].startswith(ref['quote'],ref['start']))
+        data[slot]=ref['quote']
+    require(data and data.keys() <= spec['fields'].keys())
+    return data
+
+
+def registry():
+    from .json_input import load_bytes
+    raw = MAP.read_bytes()
+    require(checksum(raw)=='caa1de82155c913ea60d1f0ab45c300aeb7c1dfd2a9b329fcfefb08c573462ae')
+    return load_bytes(raw)
+
+
+def populate(request, raw):
+    from .review_service import digest
+    code = request['form_id']
+    spec = registry()[code]
+    data = project(request, spec)
+    values = {}
+    for key, value in data.items():
+        page, name, rect = spec['fields'][key]
+        values[name] = (page, rect, value)
+    require(len(values)==len(data))
+    output = render(raw, spec, values)
+    report = dict(form_id=code, source=catalogue()[code]['url'], attachment=spec['url'],
+                  attribution='Contains public sector information licensed under the Open Government Licence v3.0.',
+                  blank_sha256=checksum(raw), draft_sha256=checksum(output), request_sha256=digest(request),
+                  populated=sorted(data), unused_mappings=sorted(spec['fields'].keys()-data.keys()),
+                  status='partial_synthetic_draft', filing_authorised=False,
+                  review='Check all entries, remaining boxes, declarations and attachments manually.')
+    return output, report
+
+
+def save(destination, name, raw):
+    directory = _root(destination)
+    directory.mkdir(mode=0o700,exist_ok=True)
+    _private(directory)
+    path = directory/name
+    fd = os.open(path,os.O_CREAT | os.O_EXCL | os.O_WRONLY,0o600)
+    try:
+        with os.fdopen(fd,'wb') as stream:
+            stream.write(raw)
+    except Exception:
+        path.unlink(missing_ok=True)
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest='command',required=True)
+    sub.add_parser('list')
+    fetch = sub.add_parser('fetch',help='Check publisher link and download public blank only')
+    fetch.add_argument('code')
+    fill = sub.add_parser('fill',help='Offline draft using a local blank and synthetic worksheet')
+    fill.add_argument('request')
+    fill.add_argument('blank')
+    for command in (fetch,fill):
+        command.add_argument('--destination',required=True)
+    args = parser.parse_args()
+    try:
+        if args.command=='list':
+            report = {code:list(spec['fields']) for code,spec in registry().items()}
+        elif args.command=='fetch':
+            from .form_audit import blank
+            spec = registry()[args.code]
+            raw = blank(args.code,spec)
+            name = args.code+'-blank.pdf'
+            save(args.destination,name,raw)
+            report = dict(file=name,sha256=checksum(raw),url=spec['url'])
+        else:
+            request = load_file(args.request)
+            with Path(args.blank).open('rb') as stream:
+                output, report = populate(request,stream.read(LIMIT+1))
+            report['file'] = report['form_id']+'-review.pdf'
+            save(args.destination,report['file'],output)
+        print(json.dumps(report,indent=2))
+    except FileExistsError:
+        parser.error('Output already exists. Choose a fresh destination.')
+    except ImportError:
+        parser.error('Install requirements-pdf-test.txt for PDF rendering.')
+    except Exception:
+        parser.error('Check the public edition, worksheet, mapped values, space and destination. Worksheet mode remains available.')
+
+
+if __name__=='__main__':
+    main()

@@ -2,12 +2,9 @@
 import argparse
 from hashlib import sha256
 from html.parser import HTMLParser
-import io
 import json
 import re
-import time
 from urllib.request import Request, build_opener, HTTPRedirectHandler
-from urllib.error import HTTPError
 
 from .form_workflow import catalogue
 
@@ -48,43 +45,43 @@ def attachments(page):
     return links.pdf
 
 
-def inspect(raw):
-    import pymupdf as fitz
-    from pypdf import PdfReader
-    reader = PdfReader(io.BytesIO(raw))
-    with fitz.open(stream=raw,filetype='pdf') as doc:
-        fields = []
-        for page in doc:
-            for w in page.widgets():
-                if w.field_type_string=='Text':
-                    fields.append([page.number, w.field_name, w.field_label or '',list(map(round,w.rect))])
-        return dict(sha=sha256(raw).hexdigest(),pages=len(doc),encrypted=reader.is_encrypted,
-                    fields=fields,count=len(reader.get_fields() or {}),permissions=doc.permissions)
+def blank(code,spec):
+    page = fetch(catalogue()[code]['url'],PUBLIC)
+    if spec['url'] not in attachments(page):
+        raise ValueError('publication changed')
+    raw = fetch(spec['url'],ASSET)
+    if sha256(raw).hexdigest()!=spec['sha256']:
+        raise ValueError('different edition')
+    return raw
 
 
 def exercise(item):
-    from .form_pdf import render
+    from .form_pdf import render, populate, load_file, MAP
     from traceback import extract_tb
     code,spec = item
     try:
-        raw = fetch(spec['url'],ASSET)
+        raw = blank(code,spec)
         values = {name:(page,rect,'Test '+str(i)) for i,(page,name,rect) in enumerate(spec['fields'].values())}
         render(raw,spec,values)
+        if code=='N208':
+            populate(load_file(MAP.parents[2]/'examples/form-N208.json'),raw)
         return [code,'ok',len(values)]
     except Exception as e:
         return [code,type(e).__name__,[(line.name,line.lineno) for line in extract_tb(e.__traceback__)[-3:]]]
 
 
 def main():
-    from concurrent.futures import ThreadPoolExecutor
-    from .form_pdf import MAP, load_file
+    from .form_pdf import registry
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--allow-network',action='store_true',required=True)
     parser.parse_args()
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(max_workers=3) as pool:
-        for result in pool.map(exercise,load_file(MAP).items()):
+        results = list(pool.map(exercise,registry().items()))
+        for result in results:
             print('CHECKDATA '+json.dumps(result),flush=True)
+    if any(row[1]!='ok' for row in results):
+        raise SystemExit(1)
 
 
 if __name__=='__main__':
