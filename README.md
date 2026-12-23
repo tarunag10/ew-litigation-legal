@@ -11,3 +11,19 @@ The source watcher monitors registered public pages and queues observations for 
 Published for viewing and research reference. All rights reserved; see [LICENSE](LICENSE), subject to applicable law, platform terms and third-party rights.
 
 PDF page review and comparison of explicitly identified conflicting claims are documented in [PDF visual review and conflicts](docs/PDF_VISUAL_REVIEW_AND_CONFLICTS.md). Review records are supplied attestations, not proof of reviewer identity, legal relevance or approval. Evidence-gated service calculations require the matching case graph and remain subject to human review.
+
+## Development
+
+Start with the [implementation plan and build queue](docs/IMPLEMENTATION_PLAN.md#build-queue-for-the-next-implementation). Use [the builder runbook](docs/build/08-builder-runbook.md) and `python3 docs/build/ticket.py next` for a focused assignment. Run `python3 docs/build/check_plan.py` to check the catalogue, both development corpora and fictional intake walkthrough. Planned capabilities are tracked separately from implemented commands.
+
+## Check one task against a case
+
+Run from the repository root with Python 3.10 to 3.12 and London time-zone data available.
+
+```sh
+python3 -m src.task_check case-v2 examples/case-v2-synthetic.json --task intake --stages examples/intake-stages-synthetic.json
+```
+
+The example intentionally exits 2. Its intake evidence is present but nine instructions are unknown. Supply both options together for intake, route, service or full review. The stage file is an array of stage records. Without these options the command checks only the case. Exit 1 indicates invalid input, 2 indicates a valid blocked record and 0 still requires human review. Keep case files, paths and output private.
+
+Urgent dates remain open for review. Past, today and upcoming refer to the supplied review instant in London. A different matter snapshot date also blocks. These labels do not establish whether a time limit has expired. See the [December audit and priorities](docs/REVIEW_2026-12-23.md).

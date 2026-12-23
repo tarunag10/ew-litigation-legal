@@ -10,15 +10,28 @@ EVENT_TYPES = {'issue', 'service_step', 'deemed_service', 'receipt', 'filing', '
 EVENT_FIELDS = {'event_type', 'status', 'timestamp', 'time_zone', 'assumptions', 'method', 'reviewer', 'authority_ids', 'evidence', 'conflicts'}
 
 
+def _parse_timestamp(value):
+    # Python 3.10 only accepts three or six fractional digits. Retain up to
+    # microseconds consistently and reject precision that would be lost.
+    normalized = value.upper().replace('Z', '+00:00')
+    normalized = re.sub(r'\.([0-9]+)', lambda m: '.' + m[1].ljust(6, '0'), normalized)
+    return datetime.fromisoformat(normalized)
+
+
+def london_date(value):
+    return _parse_timestamp(value).astimezone(ZoneInfo('Europe/London')).date().isoformat()
+
+
 def _valid_timestamp(value):
     # Restrict to the RFC 3339 form shared with the published schema.
     if not isinstance(value, str) or not re.fullmatch(
-            r'\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})', value):
+            r'[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])', value):
         return False
     try:
-        parsed = datetime.fromisoformat(value.replace('t', 'T').replace('z', '+00:00').replace('Z', '+00:00'))
+        parsed = _parse_timestamp(value)
+        parsed.astimezone(timezone.utc)  # Reject UTC underflow and overflow.
         return parsed.utcoffset() is not None and not value.endswith('-00:00')
-    except ValueError:
+    except (ValueError, OverflowError):
         return False
 
 
@@ -51,6 +64,12 @@ def event_shape_errors(record):
                         not all(isinstance(ref[k], str) and ref[k].strip() for k in ('document_id', 'locator', 'quote'))):
                     errors.append('invalid event evidence fields')
                     continue
+                if 'document_version' in ref and (not isinstance(ref['document_version'], str) or not ref['document_version'].strip()):
+                    errors.append('invalid event evidence version')
+                if 'start' in ref or 'end' in ref:
+                    start, end = ref.get('start'), ref.get('end')
+                    if type(start) is not int or type(end) is not int or start < 0 or end - start != len(ref['quote']):
+                        errors.append('invalid event evidence offsets')
                 key = (ref['document_id'], ref['locator'], ref['quote'])
                 if key in seen:
                     errors.append('duplicate event evidence')
@@ -84,7 +103,7 @@ def validate(record, matter):
                 zone = ZoneInfo(zone_name)
                 if _valid_timestamp(record.get('timestamp')):
                     value = record['timestamp']
-                    parsed = datetime.fromisoformat(value.replace('t', 'T').replace('z', '+00:00').replace('Z', '+00:00'))
+                    parsed = _parse_timestamp(value)
                     local = parsed.astimezone(timezone.utc).astimezone(zone)
                     if local.replace(tzinfo=None) != parsed.replace(tzinfo=None) or local.utcoffset() != parsed.utcoffset():
                         errors.append('timestamp and named time zone are inconsistent')
@@ -92,7 +111,7 @@ def validate(record, matter):
                         uk = parsed.astimezone(ZoneInfo('Europe/London'))
                         uk_local_time = {'timestamp': uk.isoformat(), 'time_zone': 'Europe/London',
                                          'designation': uk.tzname()}
-            except (ZoneInfoNotFoundError, ValueError):
+            except (ZoneInfoNotFoundError, ValueError, OverflowError):
                 blockers.append('named time zone unavailable or invalid')
         if not isinstance(record.get('assumptions'), list) or not all(isinstance(x, str) and x.strip() for x in record['assumptions']):
             errors.append('assumptions must be an array of nonempty strings')

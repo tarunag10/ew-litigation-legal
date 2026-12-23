@@ -49,7 +49,10 @@ def load_file(path):
                     raise ValueError('JSON nesting exceeds depth limit')
             elif char in ']}':
                 depth -= 1
-        return json.loads(text, object_pairs_hook=unique_pairs,
-                          parse_constant=reject_constant, parse_float=finite_float)
-    except (UnicodeDecodeError, RecursionError) as exc:
+        result = json.loads(text, object_pairs_hook=unique_pairs,
+                            parse_constant=reject_constant, parse_float=finite_float)
+        # JSON escapes may decode to lone surrogates even from valid UTF-8.
+        json.dumps(result, ensure_ascii=False).encode('utf-8')
+        return result
+    except (UnicodeError, RecursionError) as exc:
         raise ValueError('invalid JSON encoding or nesting') from exc

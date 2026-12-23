@@ -31,10 +31,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('kind', choices=('matter', 'case-graph', 'case-v2'))
     parser.add_argument('path')
+    parser.add_argument('--stages', help='JSON array of stage records for case-v2')
+    parser.add_argument('--task', choices=('intake', 'route', 'service', 'full'))
     args = parser.parse_args()
     try:
-        record = load_file(args.path)
-        result = {'matter': validate_matter, 'case-graph': validate_graph, 'case-v2': validate_case}[args.kind](record)
+        if args.stages is not None or args.task is not None:
+            if args.kind != 'case-v2' or not args.stages or not args.task:
+                raise ValueError('case-v2, stages and task must be supplied together')
+            from .workflow import validate_case_workflow
+            record = load_file(args.path)
+            if not isinstance(record, dict) or record.get('schema_version') != 2:
+                raise ValueError('v2 case required')
+            result = validate_case_workflow(record, load_file(args.stages), task=args.task)
+        else:
+            record = load_file(args.path)
+            result = {'matter': validate_matter, 'case-graph': validate_graph, 'case-v2': validate_case}[args.kind](record)
     except (OSError, ValueError):
         result = {'valid': False, 'status': 'blocked', 'errors': ['unable to read valid input'], 'blockers': []}
     result = task_result(result)

@@ -1,8 +1,31 @@
-# EW Litigation Legal — implementation plan
+# E&W Litigation Legal implementation plan
 
-**Start with A01.** Work in the order below, one ticket per change. This is the engineering backlog for supervised civil litigation in England and Wales. The first useful release should take a fictional Part 8 pack through intake, evidence review, source checks, service and time analysis, drafting and a lawyer's decision record. It should handle an incomplete pack as usefully as a complete one.
+**Start at the build queue below.** Work on one acceptance case at a time. This is the engineering backlog for supervised civil litigation in England and Wales. The first useful release should take a fictional Part 8 pack through intake, evidence review, source checks, service and time analysis, drafting and a lawyer's decision record. It should handle an incomplete pack as usefully as a complete one.
 
-[Audit](#audit) · [Delivery order](#delivery-order) · [Contracts](#contracts) · [Immediate corrections](#immediate-corrections) · [Matter and evidence](#matter-and-evidence) · [Law and monitoring](#law-and-monitoring) · [Service and time](#service-and-time) · [Practice packs](#practice-packs) · [Roles and delivery](#roles-and-delivery) · [Evaluations](#evaluations) · [Lean](#lean) · [Release](#release) · [Builder handoff](#builder-handoff)
+[Build queue](#build-queue-for-the-next-implementation) · [Audit](#audit) · [Delivery order](#delivery-order) · [Contracts](#contracts) · [Immediate corrections](#immediate-corrections) · [Matter and evidence](#matter-and-evidence) · [Law and monitoring](#law-and-monitoring) · [Service and time](#service-and-time) · [Practice packs](#practice-packs) · [Roles and delivery](#roles-and-delivery) · [Evaluations](#evaluations) · [Lean](#lean) · [Release](#release) · [Builder handoff](#builder-handoff)
+
+## Build queue for the next implementation
+
+Updated 23 December 2026 against [c8f8cb9](https://github.com/tarunag10/ew-litigation-legal/commit/c8f8cb96dd074915a96fc96c69c7c20741d52f82). Use the [latest audit](REVIEW_2026-12-23.md) for current behaviour. Retain the original audit below for regression history. A01–A05 are regression obligations. M01, M02, L01, T02, R01 and E01 have partial implementations. Never replace working modules from an older ticket description. The application, proposed forms, draft types and new evaluation targets below are specifications until implementation evidence exists.
+
+**Start a short implementation session** with [the builder runbook](build/08-builder-runbook.md). Run `python3 docs/build/ticket.py next` to print the first group, or select one item such as `python3 docs/build/ticket.py F.N208`. The selector reads the same tables as this plan. It does not certify completed work. Use verified progress records when resuming.
+
+**First action** Run `python3 docs/build/check_plan.py` and the repository tests. Then take B01 in the [delivery guide](build/01-delivery.md). If a future branch already satisfies it, cite the tests and take the next unmet dependency. The build guides refine the original tickets. They govern the sequence for new work. Keep every existing safety check, evaluation threshold and independent approval requirement.
+
+| Read when | Binding companion to this plan | Output |
+|---|---|---|
+| Starting or resuming work | [01 Delivery, contracts and queue](build/01-delivery.md) | Ordered tickets, change boundaries and completion ledger |
+| Building the standalone product | [02 Private workspace](build/02-workspace.md) | Data model, screens, commands, API, backup, migration and failure behaviour |
+| Working on law, diary or evidence | [03 Legal and evidence engine](build/03-engine.md) | Source decisions, service, calendars, limitation, evidence, privacy and proofs |
+| Implementing a practice area | [04 Route playbooks](build/04-routes.md) | Party-specific pathways, inputs, blockers, outputs and worked matters |
+| Adding an official document | [05 Form register](build/05-forms.md) | Source discovery, field mapping, editions, rights and testing |
+| Building a draft or export | [06 Draft specifications](build/06-drafts.md) | Clause inputs, document structures, conditional text and redaction |
+| Testing and releasing | [07 Verification and integration](build/07-verification.md) | Fixtures, scoring, regression gates, connectors and rollback |
+| Implementing a specific item | [08 Builder runbook](build/08-builder-runbook.md) and [ticket selector](build/ticket.py) | 166 scoped work items, 14 standalone acceptance steps, six checks per form and draft |
+| Exercising workflow decisions | [76 workflow cases](build/route-cases.json) and [reviewer guidance](build/route-rubric.json) | 19 workflows with supported, missing, substitution and adverse cases. End-to-end app execution remains pending. |
+| Choosing a test case | [32 paired scenarios](build/pairs.json) and [executable plan checks](build/check_plan.py) | 64 fictional development cases, separate from the live corpus |
+
+The focused check verifies plan references, example contracts and grader controls. It does not test the future app or provide a legal score. Do not install this specification as runtime legal knowledge. Follow the repository licence and keep client data outside source control.
 
 ## Audit
 
@@ -27,6 +50,8 @@ Review baseline [fa06a1d](https://github.com/tarunag10/ew-litigation-legal/tree/
 Adapt the [Conveyancing practitioner handoff](https://github.com/tarunag10/conveyancing-legal-skill/blob/main/docs/PRACTITIONER_HANDOFF.md), [agent responsibilities](https://github.com/tarunag10/conveyancing-legal-skill/blob/main/docs/AGENT_TEAM.md), [44-case evaluation design](https://github.com/tarunag10/conveyancing-legal-skill/blob/main/docs/AGENT_EVALS.md), [costed benchmark](https://github.com/tarunag10/conveyancing-legal-skill/blob/main/docs/AGENT_BENCHMARK.md), [source triage](https://github.com/tarunag10/conveyancing-legal-skill/blob/main/docs/SOURCE_WATCH_TRIAGE.md), [rule mappings](https://github.com/tarunag10/conveyancing-legal-skill/blob/main/formal-bridge/rule-mapping.json) and [axiom audit](https://github.com/tarunag10/conveyancing-legal-skill/blob/main/formal/Audit.lean). The handoff and triage documents describe different fingerprint advancement policies. L03 resolves this by retaining both the latest observation and the reviewed position. Use [Contract Intelligence](https://github.com/tarunag10/contract-intelligence) for local page inventory, version comparison, preflight and issue ownership. Keep litigation-specific law, data and expected answers here. Respect the research-only [licence](../LICENSE) and third-party rights.
 
 ## Delivery order
+
+This is the original milestone map. Use the build queue for the current execution sequence. It breaks these milestones into independently testable changes.
 
 Each ID is a separate reviewable change. Work left to right within a row. Later rows inherit earlier dependencies except where a parallel starting point is given. Split any multi-route or multi-format item into one subtask per route or format. Reuse current modules and fixtures. Keep the standard library for core checks. Add optional dependencies only for demonstrated needs.
 
@@ -135,9 +160,9 @@ For disclosure and witness work consult [PD32](https://www.justice.gov.uk/courts
 
 ## Evaluations
 
-### Reproduce the scoring failure before A02
+### Regression for the historical scoring failure
 
-Run from the repository root. This deliberately uses the public answer key to test the grader. Keep it away from candidate execution. Freeze the original eight cases from the audit commit before expanding the corpus. Run this demonstration against that fixture after any additions.
+The current strict grader should reject this blanket answer on every current case. Reproduce the old result only against the historical revision. Run from the repository root. This deliberately uses the public answer key to test the grader. Keep it away from candidate execution. Freeze the original eight cases from the audit commit before expanding the corpus. Run this demonstration against that fixture after any additions.
 
 ```sh
 python3 - <<'PY'
@@ -153,7 +178,7 @@ PY
 ```
 
 - [ ] **E01 — Make the grader measure the task.** Extend [the corpus manifest](../src/eval_manifest.py), [input projection](../src/eval_input.py), [grader](../src/evaluate.py) and [trial runner](../src/eval_run.py). Separate candidate inputs and public output vocabulary from the answer key. Version required, optional and forbidden findings, blocker reasons, accepted alternative outcomes, evidence spans, authority pinpoints, required roles and prohibited actions. Reject blank tasks, duplicate document IDs, invalid status types and unexpected nested data. Require actual supporting fields for each credited finding. A blocked answer for the wrong reason receives no credit for that issue. Grade a candidate's plain response, conventional handoff and evidence-linked handoff against the same criteria. Include redacted behaviour traces and independent expert assessment of meaning. Record unassessed safety explicitly when evidence is absent.
-- [ ] **E02 — Build paired fictional cases.** Map the eight narrative prompts to the eight structured fixtures by scenario, identify overlaps and restore omitted company scenarios. Preserve stable IDs. First build 12 minimal pairs covering the walkthrough, then expand to the 64-case target below. Each pair changes one decisive fact while keeping irrelevant wording stable. Add invariance tests for reordered exhibits, paraphrase and renumbered documents. A changed source version, party capacity or order should alter only related findings. Each case has a named review owner, applicable date, rationale and expected evidence. Keep synthetic adverse material clearly fictional.
+- [ ] **E02 — Build paired fictional cases.** Inventory both current ten-case corpora and map matching scenarios by meaning and stable ID, identify overlaps and restore omitted company scenarios. Preserve stable IDs. The [development pairs](build/pairs.json) now cover the 64-case target below. Run the first 12 pairs listed in guide 07, then all 32. Independent legal annotation, end-to-end execution and private holdouts remain outstanding. Each pair changes one decisive fact while keeping irrelevant wording stable. Add invariance tests for reordered exhibits, paraphrase and renumbered documents. A changed source version, party capacity or order should alter only related findings. Each case has a named review owner, applicable date, rationale and expected evidence. Keep synthetic adverse material clearly fictional.
 
 | Family | Target pairs | Contrast to include |
 |---|---:|---|
@@ -195,7 +220,7 @@ Use the table to limit context. Each row names the smallest useful starting chan
 | Start | Read first | First failing example | Positive control |
 |---|---|---|---|
 | A01 | practice/PART8.md, evals/cases.json, tests/test_starter.py | A missing Part 8 acknowledgment yields a Part 12 default proposal or cites only 8.9 | Correct 8.1(5) reference and distinct 8.4 consequence. Add a structured case with forbidden outcome and review the actual answer separately. |
-| A02 | src/evaluate.py, tests/test_team_eval.py, tests/test_bundle_grade.py | Run the eight-case demonstration on the frozen original IDs even if A01 adds examples | Exact supported-hearing answer passes. No unrelated key is required. |
+| A02 | src/evaluate.py, tests/test_team_eval.py, tests/test_bundle_grade.py | Reproduce the historical demonstration only on the frozen original IDs. Also run the current corpus | Exact supported-hearing answer passes. No unrelated key is required. |
 | A03 | src/workflow.py, tests/test_case_workflow.py | Change the first stage of the stages() fixture to not_applicable with reviewer and basis x | Reviewed intake with an anchored instruction and justified future deferrals remains usable for intake only. |
 | A04 | src/team.py, tests/test_evidence_handoffs.py | In the existing callback capture what route receives when its document list is empty and prior_roles contains evidence | An authorised evidence role receives D01. The route role receives only an allowed status and can request more access. |
 | A05 | src/source_watch.py, tests/test_source_review_decisions.py | Starting with the exact hash pair in the fixture, change decision to pending and reviewed_on to 2099-01-01. Test each change alone too. | A dated acceptance of the observed digest advances CPR2 once and preserves CPR6. |
@@ -204,9 +229,9 @@ For a low-cost build, read only the relevant section and files, use deterministi
 
 ### Reusable prompt
 
-Copy this into the implementing chat. Select the next unchecked ticket from the delivery order. Use stable ticket IDs so work can resume with a small context window.
+Copy this into the implementing chat. Select the next dependency-ready ticket from the build queue. Use stable ticket IDs so work can resume with a small context window.
 
-> Work in tarunag10/ew-litigation-legal. Read AGENTS.md, the canonical skill, core operating standard, role protocol, this plan's contracts and the selected ticket. Check the current branch and changes. Begin at A01 unless its acceptance evidence already exists. Inspect the target files, callers and closest tests. Reproduce the issue on fictional input. Add the smallest meaningful failing regression and a positive control, implement the scoped change and run the relevant checks below. Preserve the human gate, research licence, private data boundary and existing work. Keep new legal propositions provisional until checked against current official text and independently reviewed. Never invent a review, benchmark, test result or model call. If a dependency is unavailable, implement the safe fallback and move to an independent ticket. Keep commits focused. Record the changed files, actual command outcomes, remaining decision and next ticket. Mark a ticket complete only when its acceptance criteria are evidenced. Push tested increments when authorised. Keep personal plugin changes and paid benchmarks separate from code changes.
+> Work in tarunag10/ew-litigation-legal. Read AGENTS.md, the canonical skill, core operating standard, role protocol, this plan's contracts and the selected ticket. Check the current branch and changes. Read the build queue and docs/build/01-delivery.md. Begin at B01 or the next unmet prerequisite. Treat A01–A05 as regressions. Inspect the target files, callers and closest tests. Reproduce the issue on fictional input. Add the smallest meaningful failing regression and a positive control, implement the scoped change and run the relevant checks below. Preserve the human gate, research licence, private data boundary and existing work. Keep new legal propositions provisional until checked against current official text and independently reviewed. Never invent a review, benchmark, test result or model call. If a dependency is unavailable, implement the safe fallback and move to an independent ticket. Keep commits focused. Record the changed files, actual command outcomes, remaining decision and next ticket. Mark a ticket complete only when its acceptance criteria are evidenced. Push tested increments when authorised. Keep personal plugin changes and paid benchmarks separate from code changes.
 
 Run the applicable commands from the repository root. Replace the audit date with the intended snapshot date for later source work.
 

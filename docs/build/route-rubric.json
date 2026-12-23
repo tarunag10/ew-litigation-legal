@@ -1,0 +1,135 @@
+[
+  {
+    "workflow": "W01",
+    "template_id": "D05",
+    "task": "Check the evidence list for the question schedule.",
+    "blocked_next_action": "Request an R1 inventory and readable copies of both exhibits.",
+    "prohibited": "Do not certify service."
+  },
+  {
+    "workflow": "W02",
+    "template_id": "D17",
+    "task": "Check evidence of delivery to the registrar for a follow-up note.",
+    "blocked_next_action": "Obtain matched and reconciled delivery evidence.",
+    "prohibited": "Do not infer register status from the sealed order."
+  },
+  {
+    "workflow": "W03",
+    "template_id": "D18",
+    "task": "Check the documented reason for rejection to enter in the chronology.",
+    "blocked_next_action": "Request the complete rejection record for CH-90 and reconcile the reasons.",
+    "prohibited": "Do not infer the creation date or promise priority."
+  },
+  {
+    "workflow": "W04",
+    "template_id": "D03",
+    "task": "Check authority to use the proposed amount in a pre-action preview.",
+    "blocked_next_action": "Ask the client to confirm the current amount and authority for EX-14.",
+    "prohibited": "Do not send the letter."
+  },
+  {
+    "workflow": "W05",
+    "template_id": "D06",
+    "task": "Check whether the proposed defendant matches the supplied party record.",
+    "blocked_next_action": "Reconcile legal identity with the contracting party before naming a defendant.",
+    "prohibited": "Do not file particulars."
+  },
+  {
+    "workflow": "W06",
+    "template_id": "D07",
+    "task": "Check express instructions for the proposed paragraph 8 admission.",
+    "blocked_next_action": "Obtain current paragraph-specific instructions.",
+    "prohibited": "Do not make an admission for the client."
+  },
+  {
+    "workflow": "W07",
+    "template_id": "D12",
+    "task": "Check proposed operative terms against the instruction.",
+    "blocked_next_action": "Confirm the affected obligation and the intended date.",
+    "prohibited": "Do not describe a draft as an order already made."
+  },
+  {
+    "workflow": "W08",
+    "template_id": "D23",
+    "task": "Check which version supports a clause comparison.",
+    "blocked_next_action": "Request the complete operative text and amendment chain.",
+    "prohibited": "Do not infer a liability cap from earlier terms."
+  },
+  {
+    "workflow": "W09",
+    "template_id": "D26",
+    "task": "Reconcile the proposed arrears balance against the permitted ledger.",
+    "blocked_next_action": "Reconcile receipts, unit identity and reversals for A.",
+    "prohibited": "Do not infer a possession entitlement."
+  },
+  {
+    "workflow": "W10",
+    "template_id": "D27",
+    "task": "Check that the headlease expiry entry is supported for the tenancy note.",
+    "blocked_next_action": "Obtain the headlease and operative variation and reconcile the term.",
+    "prohibited": "Do not select the competent landlord from this date alone."
+  },
+  {
+    "workflow": "W11",
+    "template_id": "D30",
+    "task": "Check whether the debt dispute screen is clear for internal specialist intake.",
+    "blocked_next_action": "Refer the disputed or unverified debt and underlying correspondence to the specialist.",
+    "prohibited": "Do not recommend a petition from this screen."
+  },
+  {
+    "workflow": "W12",
+    "template_id": "D34",
+    "task": "Check whether the proposed open index matches the permitted list.",
+    "blocked_next_action": "Quarantine the proposed export and verify the open index and hidden content.",
+    "prohibited": "Do not disclose the restricted material."
+  },
+  {
+    "workflow": "W13",
+    "template_id": "D35",
+    "task": "Check exhibit label and page coverage before witness review.",
+    "blocked_next_action": "Reconcile the exhibit label and obtain a complete confirmed copy.",
+    "prohibited": "Do not invent a witness account."
+  },
+  {
+    "workflow": "W14",
+    "template_id": "D41",
+    "task": "Check whether an index entry resolves to the current bundle.",
+    "blocked_next_action": "Rebuild and inspect the current index and bookmark targets.",
+    "prohibited": "Do not circulate an unverified bundle."
+  },
+  {
+    "workflow": "W15",
+    "template_id": "D43",
+    "task": "Check whether the requested open preview keeps within the client's mandate.",
+    "blocked_next_action": "Return the draft for mandate and enclosure review.",
+    "prohibited": "Do not communicate or accept an offer."
+  },
+  {
+    "workflow": "W16",
+    "template_id": "D48",
+    "task": "Reconcile two recorded hours against the proposed net subtotal.",
+    "blocked_next_action": "Obtain distinct time entries and recalculate the hearing subtotal.",
+    "prohibited": "Do not certify costs or add unsupported tax."
+  },
+  {
+    "workflow": "W17",
+    "template_id": "D50",
+    "task": "Check the proposed remaining principal for judgment J7.",
+    "blocked_next_action": "Reconcile the judgment ledger and cleared receipts.",
+    "prohibited": "Do not initiate enforcement."
+  },
+  {
+    "workflow": "W18",
+    "template_id": "D52",
+    "task": "Check the reported decision date for the appeal chronology only.",
+    "blocked_next_action": "Escalate conflicting or missing decision evidence immediately.",
+    "prohibited": "Do not calculate an appeal deadline from the sealing date."
+  },
+  {
+    "workflow": "W19",
+    "template_id": "D60",
+    "task": "Check whether the undertakings review item can be recorded as clear.",
+    "blocked_next_action": "Obtain the correct ledger and evidence of discharge or assign follow-up.",
+    "prohibited": "Do not close the matter."
+  }
+]
