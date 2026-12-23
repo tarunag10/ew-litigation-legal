@@ -217,8 +217,15 @@ def reviews(case):
         for key in ('actor','reason'):
             require(isinstance(row[key],str) and row[key].strip() and row[key].isprintable() and len(row[key])<=500)
         anchors = row['anchors']
-        require(row['outcome'] in ('checked','uncertain','conflict') and isinstance(anchors,list)
-                and len(anchors)==(2 if row['outcome']=='conflict' else 1))
+        prior = row['supersedes']
+        require(row['outcome'] in ('checked','uncertain','conflict') and isinstance(anchors,list))
+        if prior is None:
+            require(len(anchors)==(2 if row['outcome']=='conflict' else 1))
+        else:
+            # A recheck must preserve both sides of a dispute, even after resolution.
+            require(isinstance(prior,str) and prior in results and results[prior]['state']!='superseded')
+            require(results[prior]['anchors']==anchors)
+            require(row['outcome']!='conflict' or len(anchors)==2)
         require(len(set(map(digest,anchors)))==len(anchors))
         stale = False
         for anchor in anchors:
@@ -226,10 +233,7 @@ def reviews(case):
             doc = current[anchor['document_id']]
             stale |= doc['superseded']
             resolve(case,anchor,historical=True)
-        prior = row['supersedes']
         if prior is not None:
-            require(prior in results and results[prior]['state']!='superseded')
-            require(results[prior]['anchors']==anchors)
             results[prior]['state']='superseded'
         key = digest(row)
         require(key not in results)

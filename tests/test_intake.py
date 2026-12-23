@@ -227,3 +227,24 @@ class IntakeTests(TestCase):
                 self.add()
         with self.assertRaises(ValueError):
             self.db.read(self.mid,2)
+
+    def test_checked_pair_retires_only_its_conflict(self):
+        self.add()
+        anchors = intake.search(self.db.read(self.mid,2),'January')['hits']
+        row = dict(anchors=anchors,outcome='conflict',actor='Reader',reason='Two dates',supersedes=None)
+        saved = intake.annotate(self.db,self.mid,2,'conflict',row)
+        checked = dict(row,outcome='checked',reason='Separate hearings confirmed by reviewer',
+                       supersedes=saved['review_id'])
+        for bad in (anchors[:1],anchors[::-1],[anchors[1],anchors[1]]):
+            with self.assertRaises(ValueError):
+                intake.annotate(self.db,self.mid,3,'review',dict(checked,anchors=bad))
+        intake.annotate(self.db,self.mid,3,'review',checked)
+        case = self.db.read(self.mid,4)
+        self.assertEqual([i['state'] for i in intake.reviews(case)],['superseded','checked'])
+        issue = next(i for i in self.db.issues(self.mid,4)['issues'] if i['check_id']=='exhibit.conflict')
+        self.assertEqual(issue['state'],'retired')
+        self.assertEqual(intake.reviews(self.db.read(self.mid,3))[0]['state'],'conflict')
+        self.assertFalse(any('exhibit review required' in b for b in self.db.issues(self.mid,4)['blockers']))
+        self.path.write_bytes(b'New hearing date')
+        self.add(4,'D03',version='2',replaces='D02')
+        self.assertEqual(intake.reviews(self.db.read(self.mid,5))[-1]['state'],'stale')
