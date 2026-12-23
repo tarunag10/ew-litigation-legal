@@ -3,7 +3,6 @@ import argparse
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
-from zoneinfo import ZoneInfoNotFoundError
 
 from . import procedural_clocks as civil, specialist_clocks as specialist
 from .json_input import load_file
@@ -88,6 +87,7 @@ def preview(request, *, case=None, watch=None, as_of=None):
                   deadline_certified=False, candidate_date=None, office_only_candidate=None,
                   blockers=['legal applicability and practitioner decision required'])
     try:
+        civil.require(as_of is None or watch is not None, 'watch state required for dated replay')
         calculation = _run(request, case)
         if case is None:
             result['blockers'].append('no matching case evidence verified')
@@ -96,7 +96,7 @@ def preview(request, *, case=None, watch=None, as_of=None):
         else:
             from .source_watch_engine import observation
             checked = as_of if as_of is not None else datetime.now(timezone.utc).date().isoformat()
-            civil.iso(checked)
+            civil.require(civil.iso(checked) <= datetime.now(timezone.utc).date(), 'future observation date')
             civil.require(watch['urls'] == {r['id']: r['url'] for r in sources()}, 'watch registry mismatch')
             pending = []
             for sid in calculation['source_ids']:
@@ -112,7 +112,7 @@ def preview(request, *, case=None, watch=None, as_of=None):
         result.update(calculation, valid=True)
     except civil.ClockError as exc:
         result['blockers'].append(str(exc))
-    except (KeyError, TypeError, ValueError, OverflowError, OSError, ZoneInfoNotFoundError, RecursionError):
+    except (KeyError, TypeError, ValueError, OverflowError, OSError, AttributeError, RecursionError):
         result['blockers'].append('check input, scope, dates, calendar coverage and evidence')
     return result
 
@@ -126,11 +126,11 @@ def main():
     args = parser.parse_args()
     try:
         state = None
-        if args.watch:
+        if args.watch is not None:
             from .source_watch_engine import load_state
             state = load_state(args.watch, {r['id']: r['url'] for r in sources()})
-        case = load_file(args.case) if args.case else None
-        if args.case and not isinstance(case, dict):
+        case = load_file(args.case) if args.case is not None else None
+        if args.case is not None and not isinstance(case, dict):
             raise ValueError
         result = preview(load_file(args.request), case=case, watch=state, as_of=args.as_of)
     except (KeyError, OSError, ValueError, TypeError):

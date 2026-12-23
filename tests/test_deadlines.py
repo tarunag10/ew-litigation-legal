@@ -229,3 +229,8 @@ class DeadlineTests(unittest.TestCase):
         self.check(request, watch=scan(CPR6='b'*64), as_of=when)
         self.check(request, watch=scan(), as_of='2026-12-24')
         self.check(request, watch=initial, as_of=when)
+
+    def test_monitor_follows_current_insolvency_publication(self):
+        urls = [row['url'] for row in sources() if 'C16' in row['categories']]
+        self.assertIn('https://www.legislation.gov.uk/uksi/2016/1024/rule/10.4/data.html', urls)
+        self.check(fixture('C03'), as_of='2026-12-23')

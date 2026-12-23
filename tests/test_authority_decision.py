@@ -198,3 +198,23 @@ class HistoryTests(unittest.TestCase):
         report = impact(case, self.scan('b', matter['as_of']))
         self.assertEqual([r['subject_type'] for r in report['requires_recheck']], ['action','authority','finding'])
         self.assertNotIn('hearing listed', json.dumps(report))
+
+    def test_technical_acceptance_does_not_refresh_a_finding(self):
+        from src.authority_ledger import impact
+        from src.source_watch_engine import advance
+        case = load_file(ROOT / 'examples/workspace-case-synthetic.json')
+        matter = case['graph']['matter']
+        day = matter['as_of']
+        row = load_file(REGISTER)['rules'][0]
+        matter['authorities'].append(dict(id='T1', status='verified', checked_on=day,
+                                          rule_version_id=row['version_id'], url=row['url'], pinpoint='6.14'))
+        prior = self.scan('a', day)
+        fetch = dict(fingerprints={'CPR6': 'b'*64}, retrieval={'CPR6': 'ok'})
+        changed = advance(prior, fetch, [], day)['state']
+        accept = dict(source_id='CPR6', previous='a'*64, observed='b'*64, observed_on=day,
+                      reviewed_on=day, reviewer='fictional', decision='accept_technical',
+                      evidence='fixture', affected_rules=['cpr.6.14'])
+        current = advance(changed, fetch, [accept], day)['state']
+        self.assertTrue(impact(case, current, prior)['requires_recheck'])
+        self.assertTrue(impact(case, current)['requires_recheck'])
+        self.assertFalse(impact(case, current, current)['requires_recheck'])

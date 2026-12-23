@@ -7,7 +7,7 @@ _CA = 'https://www.legislation.gov.uk/ukpga/2006/46/section/'
 _LA = 'https://www.legislation.gov.uk/ukpga/1980/58/section/'
 _LTA = 'https://www.legislation.gov.uk/ukpga/Eliz2/2-3/56/section/'
 _IA = 'https://www.legislation.gov.uk/ukpga/1986/45/section/'
-_IR = 'https://www.legislation.gov.uk/uksi/2016/1024/rule/10.4/2026-07-16/data.html'
+_IR = 'https://www.legislation.gov.uk/uksi/2016/1024/rule/10.4/data.html'
 _JR = 'https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part54'
 
 SOURCES = {

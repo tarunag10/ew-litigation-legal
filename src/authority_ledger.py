@@ -94,7 +94,7 @@ class Ledger:
         return dict(report, ledger_head=head, watch_sha256=digest(watch))
 
 
-def impact(case, watch):
+def impact(case, watch, prior=None):
     """Trace unavailable, changed or unrecognised authorities through private case dependencies."""
     check(review('case-v2', case)['valid'])
     matter = case['graph']['matter']
@@ -104,7 +104,18 @@ def impact(case, watch):
         row = rules.get(item.get('rule_version_id'))
         if row and row['url'] == item['url'] and row['source_id'] in watch['urls']:
             obs = observation(watch, row['source_id'])
-            if (obs['url'] == item['url'] and obs['available'] and not obs['pending_change']
+            sid = row['source_id']
+            # Technical acceptance cannot refresh a finding made against an older baseline.
+            if prior is None:
+                unchanged = watch['baseline'].get(sid) == obs['content_sha256'] and not any(
+                    sid in run['decisions'] for run in watch['runs'])
+            else:
+                old = observation(prior, sid)
+                unchanged = (old['url'] == obs['url'] and old['available'] and not old['pending_change']
+                             and old['content_sha256'] == obs['content_sha256']
+                             and prior['runs'] == watch['runs'][:len(prior['runs'])]
+                             and not any(sid in run['decisions'] for run in watch['runs'][len(prior['runs']):]))
+            if (unchanged and obs['url'] == item['url'] and obs['available'] and not obs['pending_change']
                     and obs['checked_on'] == matter['as_of']):
                 continue
         affected.add(('authority', item['id']))
@@ -112,7 +123,8 @@ def impact(case, watch):
     _index(case, edges)
     stale = [_ref(node) for node in sorted(_affected(affected, edges)) if not node[0].startswith('_')]
     return dict(status='blocked', decision=None, case_sha256=digest(case),
-                watch_sha256=digest(watch), requires_recheck=stale)
+                watch_sha256=digest(watch), prior_sha256=digest(prior) if prior else None,
+                requires_recheck=stale)
 
 
 def main():
@@ -121,12 +133,15 @@ def main():
     for cmd, fields in [('init', ['root']), ('append', ['root', 'decision']),
                         ('resolve', ['root', 'scope', 'state']), ('impact', ['case', 'state'])]:
         p = sub.add_parser(cmd)
+        if cmd == 'impact':
+            p.add_argument('--prior', help='general watch state retained with the finding')
         for field in fields:
             p.add_argument(field)
     args = parser.parse_args()
     try:
         if args.command == 'impact':
-            result = impact(load_file(args.case), load_state(args.state))
+            result = impact(load_file(args.case), load_state(args.state),
+                            load_state(args.prior) if args.prior is not None else None)
         elif args.command == 'init':
             Ledger(args.root, create=True)
             result = dict(created=True)
