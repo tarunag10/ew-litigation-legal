@@ -8,6 +8,8 @@
 
 Updated 23 December 2026 against [c8f8cb9](https://github.com/tarunag10/ew-litigation-legal/commit/c8f8cb96dd074915a96fc96c69c7c20741d52f82). Use the [latest audit](REVIEW_2026-12-23.md) for current behaviour. Retain the original audit below for regression history. A01–A05 are regression obligations. M01, M02, L01, T02, R01 and E01 have partial implementations. Never replace working modules from an older ticket description. The application, proposed forms, draft types and new evaluation targets below are specifications until implementation evidence exists.
 
+**Start a short implementation session** with [the builder runbook](build/08-builder-runbook.md). Run `python3 docs/build/ticket.py next` to print the first group, or select one item such as `python3 docs/build/ticket.py F.N208`. The selector reads the same tables as this plan. It does not certify completed work. Use verified progress records when resuming.
+
 **First action** Run `python3 docs/build/check_plan.py` and the repository tests. Then take B01 in the [delivery guide](build/01-delivery.md). If a future branch already satisfies it, cite the tests and take the next unmet dependency. The build guides refine the original tickets. They govern the sequence for new work. Keep every existing safety check, evaluation threshold and independent approval requirement.
 
 | Read when | Binding companion to this plan | Output |
@@ -19,6 +21,8 @@ Updated 23 December 2026 against [c8f8cb9](https://github.com/tarunag10/ew-litig
 | Adding an official document | [05 Form register](build/05-forms.md) | Source discovery, field mapping, editions, rights and testing |
 | Building a draft or export | [06 Draft specifications](build/06-drafts.md) | Clause inputs, document structures, conditional text and redaction |
 | Testing and releasing | [07 Verification and integration](build/07-verification.md) | Fixtures, scoring, regression gates, connectors and rollback |
+| Implementing a specific item | [08 Builder runbook](build/08-builder-runbook.md) and [ticket selector](build/ticket.py) | 166 scoped work items, 14 standalone acceptance steps, six checks per form and draft |
+| Exercising workflow decisions | [76 workflow cases](build/route-cases.json) and [reviewer guidance](build/route-rubric.json) | 19 workflows with supported, missing, substitution and adverse cases. End-to-end app execution remains pending. |
 | Choosing a test case | [32 paired scenarios](build/pairs.json) and [executable plan checks](build/check_plan.py) | 64 fictional development cases, separate from the live corpus |
 
 The focused check verifies plan references, example contracts and grader controls. It does not test the future app or provide a legal score. Do not install this specification as runtime legal knowledge. Follow the repository licence and keep client data outside source control.

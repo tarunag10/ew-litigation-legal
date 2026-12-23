@@ -56,7 +56,7 @@ The 64 new development inputs are separate from the original ten structured case
 | P31 | workflow | W16 | baseline | A first observation does not establish unchanged fees. |
 | P32 | workflow | W17 | currency | Reopen dependent drafts when the supported version changes. |
 
-Start with P01, P03, P05–P08, P11, P13, P15, P18, P25 and P28. Then run all pairs. These are micro-checks. Build a separate four-case end-to-end suite per W ID from guide 04, including commercial claims, property and insolvency. The 76 route cases are additional targets. Do not count the micro-checks towards that total.
+Start with P01, P03, P05–P08, P11, P13, P15, P18, P25 and P28. Then run all pairs. These are micro-checks. Use the [76 workflow fixtures](route-cases.json) and [reviewer guidance](route-rubric.json) for the four variants per W ID, including commercial claims, property and insolvency. These scoped inputs now exist. End-to-end execution against each implemented workflow remains outstanding. See the [runbook](08-builder-runbook.md) for the combined scoring denominator.
 
 ### Evaluation protocol
 

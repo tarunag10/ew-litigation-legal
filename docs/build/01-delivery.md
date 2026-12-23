@@ -4,6 +4,8 @@
 
 The first useful product is a local review of a fictional Part 8 file. A user can open the case, identify missing instructions, inspect an order, see who needs to obtain the missing item, save a revision, compare it with the last one and prepare a neutral request. The user cannot accidentally turn an uncertain event into an approved diary entry. Reuse that path for every later practice pack.
 
+See [the runbook](08-builder-runbook.md) for ticket selection, a progress record, standalone UI acceptance steps and the separate workflow corpus.
+
 ## Before editing
 
 1. Run `git status --short --branch`, `git log -1 --oneline` and inspect the selected targets. Do not overwrite pending changes. Read AGENTS.md, SKILL.md, core/OPERATING_STANDARD.md and knowledge/agents/PROTOCOL.md. Verify that the branch contains task_check stage options, review safeguards and this plan. If absent reconcile the reviewed branch before relying on them.

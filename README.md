@@ -14,7 +14,7 @@ PDF page review and comparison of explicitly identified conflicting claims are d
 
 ## Development
 
-Start with the [implementation plan and build queue](docs/IMPLEMENTATION_PLAN.md#build-queue-for-the-next-implementation). Run `python3 docs/build/check_plan.py` to check the proposed catalogue, paired evaluation controls and fictional intake walkthrough. Planned capabilities are tracked separately from implemented commands.
+Start with the [implementation plan and build queue](docs/IMPLEMENTATION_PLAN.md#build-queue-for-the-next-implementation). Use [the builder runbook](docs/build/08-builder-runbook.md) and `python3 docs/build/ticket.py next` for a focused assignment. Run `python3 docs/build/check_plan.py` to check the catalogue, both development corpora and fictional intake walkthrough. Planned capabilities are tracked separately from implemented commands.
 
 ## Check one task against a case
 

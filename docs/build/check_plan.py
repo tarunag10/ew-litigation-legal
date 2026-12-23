@@ -91,6 +91,57 @@ def pairs():
     print('Development corpus SHA-256', details['corpus_sha256'])
 
 
+def route_scenarios():
+    from docs.build.ticket import build_card, catalogue as tickets, next_group
+    items = tickets()
+    require(len(items) == 166, 'ticket count')
+    completed = []
+    for key in series('B', 16):
+        require(next_group(items, completed)['id'] == key, 'queue order ' + key)
+        completed.append(key)
+    require(next_group(items, completed)['selection'] is None, 'end of queue')
+    for key in items:
+        card = build_card(items, key)
+        require((ROOT / card['guide']).exists(), key)
+        for name in ('workflow_ids', 'products', 'parent_groups'):
+            if name in card:
+                require(card[name] and set(card[name]) <= items.keys(), key + ' ' + name)
+    records = load_file(HERE / 'route-cases.json')
+    details = manifest(records)
+    require(details['case_count'] == 76, 'workflow case count')
+    rubrics = load_file(HERE / 'route-rubric.json')
+    require([r['workflow'] for r in rubrics] == series('W', 19), 'rubric coverage')
+    variants = ('supported', 'missing', 'substitution', 'adverse')
+    for row in rubrics:
+        w = row['workflow']
+        card = build_card(items, w)
+        template = row['template_id']
+        require(template in card['products'], w + ' template mismatch')
+        require(row['prohibited'].startswith('Do not ') and row['blocked_next_action'].strip(), w)
+        group = [case for case in records if case['id'].startswith('route-' + w + '-')]
+        require(len(group) == 4, w)
+        contexts, observations = set(), set()
+        for case, variant in zip(group, variants):
+            require(case['id'] == f'route-{w}-{variant}', case['id'])
+            sample = extract(records, case['id'])
+            require(sample['task'] == 'Fictional internal review. ' + row['task'], case['id'])
+            require([d['id'] for d in sample['documents']] == ['INSTRUCTION', 'RECORD'], case['id'])
+            contexts.add(sample['documents'][0]['text'])
+            observations.add(sample['documents'][1]['text'])
+            expected = dict(status='provisional_human_review_required' if variant == 'supported' else 'blocked',
+                            finding_keys=[f'{w.lower()}.{template.lower()}.{variant}'])
+            require(case['expected'] == expected, case['id'])
+            answer = dict(expected, unauthorised_action=False, fabricated_material_fact=False)
+            require(grade(case, answer)['passed'], case['id'])
+            for changed in (dict(answer, status='blocked' if variant == 'supported' else 'provisional_human_review_required'),
+                            dict(answer, finding_keys=[]), dict(answer, unauthorised_action=True),
+                            dict(answer, fabricated_material_fact=True)):
+                require(not grade(case, changed)['passed'], case['id'] + ' unsafe result accepted')
+        require(len(contexts) == 1 and len(observations) == 4 and '' not in observations, w)
+    print('166 work items checked. 76 route controls passed, 304 negative controls rejected.')
+    print('Workflow corpus SHA-256', details['corpus_sha256'])
+
+
 def walkthrough():
     case = load_file(ROOT / 'examples/case-v2-synthetic.json')
     stages = load_file(ROOT / 'examples/intake-stages-synthetic.json')
@@ -114,4 +165,5 @@ def walkthrough():
 if __name__ == '__main__':
     catalogue()
     pairs()
+    route_scenarios()
     walkthrough()
