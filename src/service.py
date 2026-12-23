@@ -15,9 +15,9 @@ def claim_form_deemed_service(step_date, holidays, coverage_start, coverage_end)
         raise TypeError('holidays must be a set of dates')
     current, count = step_date, 0
     while count < 2:
-        current += timedelta(days=1)
-        if current > coverage_end:
+        if current >= coverage_end:
             raise ValueError('holiday coverage ends before calculation is complete')
+        current += timedelta(days=1)
         if current.weekday() < 5 and current not in holidays:
             count += 1
     return current
@@ -77,7 +77,9 @@ def evidence_gated_service_date(event, matter, *, graph=None, event_id=None, cal
     matches = [e for e in graph.get('events', []) if isinstance(e, dict) and e.get('id') == event_id]
     if len(matches) != 1 or matches[0].get('kind') != event['event_type'] or matches[0].get('date') != event['timestamp'][:10] or matches[0].get('evidence') != event.get('evidence'):
         raise ValueError('case graph does not match service event evidence')
-    step = date.fromisoformat(event['timestamp'][:10])
+    if not result.get('uk_local_time') or result['uk_local_time']['timestamp'][:10] != event['timestamp'][:10]:
+        raise ValueError('service step date differs or is unavailable in London; review required')
+    step = date.fromisoformat(result['uk_local_time']['timestamp'][:10])
     output = provisional_service_date(step, calendar_version=calendar_version, checked_on=checked_on,
                                       conflicts=conflicts, exceptional_closures=exceptional_closures)
     output['status'] = 'human_review_required'

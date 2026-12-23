@@ -2,6 +2,7 @@
 import json
 import sys
 from datetime import date
+from urllib.parse import urlsplit
 from .evidence_anchor import validate_anchor
 from .conflicts import compare_claims, finding_claims
 from .rule_register import assess_authority
@@ -9,6 +10,19 @@ from .rule_register import assess_authority
 ROUTES = {"part8", "company-restoration", "company-charge", "unknown"}
 STATUSES = {"evidenced", "asserted", "missing", "unverified", "conflicting"}
 KINDS = {"fact", "legal", "issue", "recommendation"}
+
+
+def _authority_url(value):
+    """Check structure only. No network request or trust decision."""
+    if not isinstance(value, str) or any(c.isspace() or ord(c) < 32 or c == '\\' for c in value):
+        return False
+    try:
+        parsed = urlsplit(value)
+        return (parsed.scheme == 'https' and bool(parsed.hostname)
+                and parsed.username is None and parsed.password is None
+                and not parsed.netloc.endswith(':') and parsed.port != 0)
+    except ValueError:
+        return False
 
 
 def _date(value):
@@ -65,7 +79,7 @@ def _validate(record):
                     errors.append("invalid authority status: " + ident)
                 if item.get("status") != "verified" or not _date(item.get("checked_on")) or item.get("checked_on") != record.get("as_of"):
                     blockers.append("authority not verified for as_of: " + ident)
-                if not isinstance(item.get("url"), str) or not item["url"].startswith("https://") or not isinstance(item.get("pinpoint"), str) or not item["pinpoint"].strip():
+                if not _authority_url(item.get("url")) or not isinstance(item.get("pinpoint"), str) or not item["pinpoint"].strip():
                     errors.append("authority needs https URL and pinpoint: " + ident)
     if not docs:
         blockers.append("no documents supplied")
@@ -109,7 +123,7 @@ def _validate(record):
             if not isinstance(ref, dict) or not isinstance(ref.get("document_id"), str) or ref.get("document_id") not in docs:
                 errors.append("unknown evidence document: " + key)
                 continue
-            anchor_errors, anchor_blockers = validate_anchor(ref, docs, record.get("matter_id"))
+            anchor_errors, anchor_blockers = validate_anchor(ref, docs, record.get("matter_id"), finding.get("event_date") if kind in {"fact", "issue"} else None)
             errors.extend("finding " + key + ": " + x for x in anchor_errors)
             blockers.extend("finding " + key + ": " + x for x in anchor_blockers)
         for aid in auths:

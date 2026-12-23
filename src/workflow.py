@@ -25,7 +25,7 @@ def review_stages(route, records, known_evidence_ids, task="full"):
         required = set(data['task_requirements'][task])
         if not isinstance(records, list) or not isinstance(known_evidence_ids, list):
             raise ValueError('stage records and evidence IDs must be arrays')
-        if not all(isinstance(x, str) and x for x in known_evidence_ids):
+        if not all(isinstance(x, str) and x.strip() for x in known_evidence_ids) or len(set(known_evidence_ids)) != len(known_evidence_ids):
             raise ValueError('invalid evidence IDs')
         known = set(known_evidence_ids)
         errors, unresolved, by_id = [], [], {}
@@ -59,7 +59,7 @@ def review_stages(route, records, known_evidence_ids, task="full"):
                     errors.append('missing basis: ' + stage)
                 if status == 'human_reviewed':
                     evidence = entry.get('evidence_ids')
-                    if not isinstance(evidence, list) or not evidence or any(not isinstance(x, str) or x not in known for x in evidence):
+                    if not isinstance(evidence, list) or not evidence or any(not isinstance(x, str) or x not in known for x in evidence) or len(set(evidence)) != len(evidence):
                         errors.append('missing or unknown evidence: ' + stage)
         for stage in expected:
             if stage not in by_id and stage in required:
