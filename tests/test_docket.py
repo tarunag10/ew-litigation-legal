@@ -23,6 +23,10 @@ def clock(code):
     case = load_file(ROOT/'workspace-case-synthetic.json')
     request = load_file(ROOT/'deadlines'/f'{code}.json')
     request['trigger_ref'] = 'T1'
+    if code in ('C12','C13'):
+        case['graph']['matter']['route']='company-charge' if code=='C12' else 'company-restoration'
+    if code=='C16':
+        case['graph']['matter']['court']=request['facts']['forum']
     if code=='C06':
         case['graph']['matter']['route']='part7'
     event = dict(id='T1',kind=request['facts']['trigger'],date=request['day'],status='evidenced',
@@ -57,11 +61,11 @@ class DocketTests(unittest.TestCase):
         self.assertIsNone(next_b['candidate_date'])
         self.assertEqual(next_b['recipient'],'R2')
 
-    def test_all_ten_and_adverse_corpus(self):
+    def test_all_sixteen_and_adverse_corpus(self):
         from src import docket_eval
         report = docket_eval.run()
         self.assertTrue(report['passed'],report)
-        self.assertEqual((report['categories'],report['checks']),(10,60))
+        self.assertEqual((report['categories'],report['checks']),(16,96))
         self.assertFalse(report['legal_approval'])
 
     def test_urgent_date_and_bad_inventory(self):
@@ -163,3 +167,48 @@ class DocketTests(unittest.TestCase):
         checked = docket.run(case,envelope(case,[],load_file(ROOT/'workspace-matrix-v3.json')))
         self.assertEqual(checked['withheld'],2)
         self.assertNotIn('example.invalid',str(checked))
+
+class SpecialistTests(unittest.TestCase):
+    def test_rebound_exceptions(self):
+        for code,field,value in [('C11','court_directed_period',True),('C12','extended',True),
+                                 ('C13','personal_injury',True),('C14','modifiers',['capacity']),
+                                 ('C15','valid_notice',False),('C16','special_period',True)]:
+            case,plan = clock(code)
+            job = plan['jobs'][0]
+            job['request']['facts'][field] = value
+            job['scope'] = evidence(case,'UPDATED',docket.scope_record(case,job))
+            row = docket.run(case,envelope(case,[job]))['rows'][0]
+            self.assertIsNone(row['candidate_date'],code)
+            self.assertNotIn('scope evidence mismatch',row['blockers'])
+
+    def test_specialist_risk_and_ambiguity(self):
+        for code in ('C11','C12','C13','C14','C15','C16'):
+            case,plan = clock(code)
+            if code=='C16':
+                self.assertIn('immediately',docket.run(case,plan)['rows'][0]['urgent_review'])
+            job = plan['jobs'][0]
+            case['graph']['events'].append(dict(case['graph']['events'][0],id='T2'))
+            view = docket.run(case,envelope(case,[job]))
+            if code!='C14':
+                self.assertIsNone(view['rows'][0]['candidate_date'])
+                continue
+            self.assertIsNone(view['limitation_review']['earliest_supplied_risk'])
+            other = deepcopy(job)
+            other['obligation_id']='SECOND'
+            other['request']['trigger_ref']='T2'
+            other['request']['facts']['variant']='specialty'
+            other['scope']=evidence(case,'SECOND',docket.scope_record(case,other))
+            view = docket.run(case,envelope(case,[other,job]))
+            self.assertEqual(view['limitation_review']['earliest_supplied_risk'],'2032-10-01')
+            self.assertEqual(view['rows'][0]['candidate_date'],'2038-10-01')
+
+    def test_conflicting_specialist_context_even_with_new_note(self):
+        for code,field,value in [('C16','court','bankruptcy'),('C12','route','part8'),
+                                 ('C13','route','company-charge')]:
+            case,plan = clock(code)
+            case['graph']['matter'][field]=value
+            job = plan['jobs'][0]
+            job['scope']=evidence(case,'RECHECK',docket.scope_record(case,job))
+            row = docket.run(case,envelope(case,[job]))['rows'][0]
+            self.assertIsNone(row['candidate_date'])
+            self.assertIn('mismatch',str(row['blockers']))

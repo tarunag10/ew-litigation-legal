@@ -22,6 +22,13 @@ def main():
     recovery = commands.add_parser('restore')
     recovery.add_argument('source')
     recovery.add_argument('backup_sha256')
+    for name in ('archive','originals'):
+        item = commands.add_parser(name)
+        item.add_argument('id')
+        item.add_argument('--revision',type=int,required=True)
+        if name=='archive':
+            item.add_argument('--source',required=True)
+            item.add_argument('--input',required=True)
     docket = commands.add_parser('docket',help='Review deadlines on an immutable fictional revision')
     docket.add_argument('id')
     docket.add_argument('--revision',required=True,type=int)
@@ -73,7 +80,7 @@ def main():
             password = prompt(confirm=args.command in ('init','restore','migrate'))
             db = Vault(args.root,password)
         else:
-            if args.command in ('verify','backup','restore','migrate'):
+            if args.command in ('verify','backup','restore','migrate','archive','originals'):
                 raise ValueError
             db = Workspace(args.root)
         if args.command == 'verify':
@@ -95,6 +102,12 @@ def main():
             if args.command == 'revise' and (args.base < 1 or case['graph']['matter']['matter_id'] != args.id):
                 raise ValueError
             result = db.save(case, base=getattr(args, 'base', 0), request_id=args.request_id)
+        elif args.command=='archive':
+            from .attachments import archive
+            result = archive(db,args.id,args.revision,args.source,load_file(args.input))
+        elif args.command=='originals':
+            from .attachments import inventory
+            result = inventory(db,args.id,args.revision)
         elif args.command=='docket':
             from ..docket import run, changes
             from ..deadlines import sources

@@ -1,6 +1,7 @@
 """Single-owner encrypted fictional workspace. No automatic plaintext fallback."""
 from contextlib import closing, contextmanager
 from datetime import datetime
+import base64
 import getpass
 import hashlib
 import os
@@ -10,7 +11,7 @@ import warnings
 
 from ..json_input import load_bytes, MAX_BYTES
 from ..review_service import canonical_bytes, digest, report
-from . import issues
+from . import issues, attachments
 from .repository import Workspace, _SCHEMA, _private, _root
 
 LIVE = b'EWL-V1-L'
@@ -125,6 +126,7 @@ def records(db):
             check(len(buffer) <= LIMIT)
         if has_events:
             issues.project(db,mid,head)
+    attachments.append_records(db,buffer,LIMIT)
     return bytes(buffer)
 
 
@@ -135,12 +137,16 @@ def database(data):
         db.execute('PRAGMA temp_store=MEMORY')
         db.execute('PRAGMA foreign_keys=ON')
         db.executescript(_SCHEMA)
-        check(data.count(b'\n') <= 8192)
+        db.execute(attachments.SCHEMA)
+        check(len(data)<=LIMIT and data.count(b'\n') <= 8192+2*attachments.MAX_COUNT)
         lines = data.split(b'\n')
         check(lines.pop() == b'' and len(lines)%2 == 0)
         with db:
             for i in range(0,len(lines),2):
                 header = load_bytes(lines[i])
+                if isinstance(header,dict):
+                    attachments.insert(db,header,base64.b64decode(lines[i+1],validate=True))
+                    continue
                 check(isinstance(header,list) and len(header) in (5,6))
                 n, request, status, created, _ = header[:5]
                 check(type(n) is int and n > 0)

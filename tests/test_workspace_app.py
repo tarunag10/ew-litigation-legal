@@ -76,3 +76,26 @@ class StandaloneTests(unittest.TestCase):
                                 cwd=EXAMPLE.parents[1], timeout=15)
         self.assertEqual(repeat.returncode, 1)
         self.assertNotIn(str(root), repeat.stderr)
+
+    def test_confirm_and_stale_edit(self):
+        from src.workspace.app import edit
+        entry, = portfolio(self.path)
+        def save(value, confirm=True, field='scope'):
+            return edit(self.path,entry,field,value,lambda _:confirm)
+        self.assertFalse(save('Cancelled',False))
+        for name,value in [('urgent_dates','today'),('scope','\x1b'),('scope',' ')]:
+            with self.assertRaises(ValueError):
+                save(value,field=name)
+        self.assertTrue(save('New scope'))
+        self.assertEqual(self.store.read(entry.mid,1),self.case)
+        self.assertEqual(self.store.read(entry.mid,2)['instructions']['scope'],'New scope')
+        with self.assertRaises(ValueError):
+            save('Stale change')
+
+    def test_terminal_edit(self):
+        run = subprocess.run([sys.executable,'-m','src.workspace.app','--terminal','--edit',
+                              '--root',str(self.folder)],input='1 edit\nscope\nReview attribution\nSAVE\nq\n',
+                             text=True,capture_output=True)
+        self.assertEqual(run.returncode,0)
+        self.assertIn('Revision saved.',run.stdout)
+        self.assertEqual(portfolio(self.path)[0].number,2)

@@ -1,4 +1,4 @@
-"""Read-only single-user review of fictional workspaces. No network or external actions."""
+"""Single-user review of fictional workspaces. No network or external actions."""
 import argparse
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
@@ -164,9 +164,40 @@ def detail(path, entry, section):
     return '\n\n'.join(lines)
 
 
-def terminal(path):
+FIELDS = ('scope','client_objective','current_task','decision_owner','party_capacity','court_list')
+EDIT_NOTICE = 'Fictional intake editing enabled. Saving creates a revision. Human review required.'
+
+
+def edit(path, entry, field, value, confirm):
+    import uuid
+    store = Workspace(path.parent) if isinstance(path,Path) else path
+    if (field not in FIELDS or not isinstance(value,str) or not value.isprintable()
+            or not value.strip() or len(value)>500):
+        raise ValueError('invalid intake change')
+    case = store.read(entry.mid,entry.number)
+    if report(case)['snapshot_sha256']!=entry.checksum:
+        raise ValueError('stale selection')
+    old = case['instructions'][field]
+    if old==value.strip():
+        return False
+    case['instructions'][field] = value.strip()
+    result = report(case)['result']
+    if not result['valid']:
+        raise ValueError('invalid revision')
+    preview = '\n'.join([f'{clean(entry.mid)} v{entry.number} • {field}', 'From '+display(old),
+                         'To '+display(value.strip()), 'New status '+display(result['status']),
+                         'Recheck prior reviews, evidence and dates. Save a new revision?'])
+    if confirm(preview) is not True:
+        return False
+    store.save(case,base=entry.number,request_id='edit-'+uuid.uuid4().hex)
+    return True
+
+
+def terminal(path, editing=False):
     search = ''
-    print(NOTICE)
+    print(EDIT_NOTICE if editing else NOTICE)
+    if editing:
+        print('Use NUMBER edit to change intake details.')
     while True:
         rows = portfolio(path, search)
         for i, row in enumerate(rows, 1):
@@ -183,6 +214,19 @@ def terminal(path):
             continue
         number, _, section = value.partition(' ')
         section = section.strip().title() or 'Review'
+        if editing and section=='Edit' and number.isdecimal() and len(number)<=9 and 1<=int(number)<=len(rows):
+            try:
+                field = input('Field ('+', '.join(FIELDS)+') > ').strip()
+                value = input('New value > ')
+                def confirm(preview):
+                    print(preview)
+                    return input('Type SAVE to confirm > ')=='SAVE'
+                print('Revision saved.' if edit(path,rows[int(number)-1],field,value,confirm) else 'No changes.')
+            except EOFError:
+                return
+            except FAILURES:
+                print('Edit refused. Check the field, value and latest revision.')
+            continue
         if (not number.isdecimal() or len(number) > 9 or not 1 <= int(number) <= len(rows)
                 or section not in SECTIONS):
             print('Choose a listed number and section.')
@@ -190,7 +234,7 @@ def terminal(path):
         print(detail(path, rows[int(number)-1], section))
 
 
-def desktop(path):
+def desktop(path, editing=False):
     import tkinter as tk
     from tkinter import ttk
     from tkinter.scrolledtext import ScrolledText
@@ -204,7 +248,7 @@ def desktop(path):
     font = nametofont('TkDefaultFont')
     font.configure(size=16)
     rows = []
-    ttk.Label(root, text=NOTICE, wraplength=600).grid(row=0, sticky='w', padx=12, pady=8)
+    ttk.Label(root, text=EDIT_NOTICE if editing else NOTICE, wraplength=600).grid(row=0, sticky='w', padx=12, pady=8)
     bar = ttk.Frame(root)
     bar.grid(row=1, sticky='ew', padx=12)
     bar.columnconfigure(1, weight=1)
@@ -257,6 +301,29 @@ def desktop(path):
     def zoom(delta):
         font.configure(size=max(12, min(32, font.cget('size') + delta)))
 
+    if editing:
+        from tkinter import simpledialog, messagebox
+        def change():
+            choice = choices.curselection()
+            if not choice:
+                show('Select a matter first.')
+                return
+            entry = rows[choice[0]]
+            field = simpledialog.askstring('Intake field',', '.join(FIELDS),parent=root)
+            if field is None:
+                return
+            value = simpledialog.askstring('New value',clean(field),parent=root)
+            if value is None:
+                return
+            def confirm(preview):
+                return messagebox.askyesno('Confirm revision',preview,parent=root,default='no')
+            try:
+                if edit(path,entry,field,value,confirm):
+                    refresh()
+                    show('Revision saved. Select the matter to review changes.')
+            except FAILURES:
+                show('Edit refused. Refresh and check the field, value and revision.')
+        ttk.Button(toolbar,text='Edit intake',command=change).pack(side='left')
     ttk.Button(bar, text='Refresh', command=refresh).grid(row=0, column=2)
     ttk.Button(toolbar, text='Larger text', command=lambda: zoom(2)).pack(side='left', padx=8)
     ttk.Button(toolbar, text='Smaller text', command=lambda: zoom(-2)).pack(side='left')
@@ -290,6 +357,7 @@ def main():
     parser.add_argument('--sample', action='store_true', help='create a fresh fictional workspace first')
     parser.add_argument('--terminal', action='store_true', help='use the text interface')
     parser.add_argument('--vault', action='store_true', help='require an encrypted workspace')
+    parser.add_argument('--edit',action='store_true',help='enable confirmed intake revisions')
     args = parser.parse_args()
     try:
         if args.vault:
@@ -310,11 +378,11 @@ def main():
                 print('Tk unavailable. Opening text interface.')
             else:
                 try:
-                    desktop(path)
+                    desktop(path,args.edit)
                     return 0
                 except tkinter.TclError:
                     print('Display unavailable. Opening text interface.')
-        terminal(path)
+        terminal(path,args.edit)
         return 0
     except FAILURES:
         print(UNAVAILABLE, file=sys.stderr)

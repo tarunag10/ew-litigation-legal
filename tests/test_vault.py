@@ -140,3 +140,29 @@ class VaultTests(unittest.TestCase):
         restored = vault.Vault(self.other,NEW).read(self.mid,3)
         self.assertEqual(intake.reviews(restored)[0]['state'],'uncertain')
         self.assertEqual(intake.resolve(restored,anchors[0])['excerpt'],'Confidential fictional order')
+
+    def test_large_original_recovery_and_binding(self):
+        from src.workspace.attachments import archive, inventory, retrieve
+        raw = b'private synthetic exhibit\x00'*100000
+        path = self.folder/'input.bin'
+        path.write_bytes(raw)
+        fields = dict(document_id='PHOTO',version='1',origin='Synthetic',received='2026-10-01',
+                      privilege='unknown',expected=None)
+        self.v.save(self.case,base=0,request_id='new')
+        original = archive(self.v,self.mid,1,path,fields)['original']
+        self.assertNotIn(raw[:100],self.v.path.read_bytes())
+        with self.assertRaises(sqlite3.IntegrityError):
+            archive(self.v,self.mid,1,path,fields)
+        self.v.save(self.case,base=1,request_id='again')
+        with self.assertRaises(ValueError):
+            archive(self.v,self.mid,1,path,dict(fields,version='2'))
+        self.assertEqual(inventory(self.v,self.mid,2),[])
+        saved = self.v.backup(self.copy,RECOVERY)
+        path.unlink()
+        vault.Vault.restore(self.copy,RECOVERY,saved['backup_sha256'],self.other,NEW)
+        other = vault.Vault(self.other,NEW)
+        self.assertEqual(inventory(other,self.mid,1),[original])
+        self.assertEqual(retrieve(other,original),raw)
+        for change in (dict(revision=2),dict(matter_id='OTHER'),dict(sha256='f'*64)):
+            with self.assertRaises(ValueError):
+                retrieve(other,dict(original,**change))

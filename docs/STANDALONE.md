@@ -1,6 +1,6 @@
 # Standalone fictional litigation review
 
-Use this single-user viewer on an approved private computer for synthetic cases only. Python 3.10–3.12, SQLite and London timezone data are required. Tk is optional. The viewer opens a native window or a text interface with the same seven sections. It opens no browser or socket and requires no API, plugin or account. It uses the existing case review service.
+Use this single-user viewer on an approved private computer for synthetic cases only. Python 3.10–3.12, SQLite and London timezone data are required. Tk is optional. The viewer opens a native window or a text interface with the same eight sections. It opens no browser or socket and requires no API, plugin or account. It uses the existing case review service.
 
 ## First use
 
@@ -29,6 +29,6 @@ The viewer opens the SQLite database in read-only mode, checks permissions on PO
 
 ## Limits
 
-The application implements read-only review. It does not edit intake, verify legal currency, calculate deadlines, approve tasks, connect to live communications, or release documents. Use separate supervised commands for specific checks. SQLite and terminal scrollback are unencrypted by default. Use [the optional encrypted revision store](PROTECTED_WORKSPACE.md) with --vault for local storage protection. No guarantees are made about reviewer identity, backup, retention, OS clipboard, shared screens or storage protection. Do not import client material. Close the viewer before changing the installation. This is a source distribution without a signed installer or database migration.
+The application defaults to read-only review. Enable [confirmed intake edits](REVIEW_OPERATIONS.md) with --edit. It does not verify legal currency, calculate deadlines, approve tasks, connect to live communications, or release documents. Use separate supervised commands for specific checks. SQLite and terminal scrollback are unencrypted by default. Use [the optional encrypted revision store](PROTECTED_WORKSPACE.md) with --vault for local storage protection. No guarantees are made about reviewer identity, backup, retention, OS clipboard, shared screens or storage protection. Do not import client material. Close the viewer before changing the installation. This is a source distribution without a signed installer or database migration.
 
 Run `python3 -m unittest discover -s tests -p test_workspace_app.py -v` for the shared view, SQLite controls and terminal walkthrough. Verify graphical layout, keyboard interaction, screen reader navigation and scaling manually on each target with Tk installed. Headless tests do not verify those behaviours.

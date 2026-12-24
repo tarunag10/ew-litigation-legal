@@ -1,4 +1,4 @@
-"""Recompute a fictional case's C01-C10 review queue without chaining candidates."""
+"""Recompute a fictional case's C01-C16 review queue without chaining candidates."""
 import argparse
 import json
 from . import deadlines, order_review, service_matrix
@@ -6,7 +6,8 @@ from .evidence_anchor import validate_anchor
 from .json_input import load_file
 from .review_service import canonical_bytes, digest, review
 
-EVENTS = {'C01','C02','C05','C06','C07','C09','C10'}
+SPECIALIST = {'C11','C12','C13','C14','C15','C16'}
+EVENTS = SPECIALIST | {'C01','C02','C05','C06','C07','C09','C10'}
 IDENTITY = ('category','recipient','capacity','obligation_id')
 FAILURES = (KeyError,TypeError,ValueError,IndexError,AttributeError,OSError,OverflowError,RecursionError)
 
@@ -42,6 +43,7 @@ def _order_gaps(orders,job):
              'C05':{'evidence','filing','service'},'C06':{'filing','service'},
              'C07':{'hearing','service','filing'},'C09':{'hearing','service'},
              'C10':{'hearing','filing','service'}}
+    kinds.update(dict.fromkeys(SPECIALIST, {'hearing','filing','service','evidence','disclosure'}))
     for row in orders['rows']:
         if row['state']=='superseded':
             continue
@@ -100,9 +102,22 @@ def _job(case,register,orders,job,common,watch):
     require(req['category']==category)
     if category in ('C05','C06') and matter['route']!=('part8' if category=='C05' else 'part7'):
         gaps.append('route does not match response procedure')
+    if category in SPECIALIST:
+        routes = {'C12':{'company-charge'}, 'C13':{'company-restoration'}}
+        if matter['route'] not in routes.get(category,{'part7','part8'}):
+            gaps.append('specialist route mismatch')
+        if category!='C14' and sum(e['kind']==req['facts']['trigger'] for e in graph['events']) != 1:
+            gaps.append('specialist trigger missing or ambiguous')
+        if category=='C16':
+            if matter['court']!=req['facts'].get('forum'):
+                gaps.append('specialist forum mismatch')
+            row['urgent_review'] = 'Escalate to a specialist and review urgency immediately regardless of candidate date'
+        if category=='C14':
+            row['scope_warning'] = 'Single cause illustration only. Review all accrual dates and modifiers.'
     if category=='C02' and req['facts'].get('variant')!='domestic_step':
         gaps.append('external service requires specialist review')
-    if (req['facts']['trigger'] not in ('hearing','trial','first_cmc','event')
+    if (not (category=='C15' and req['facts']['trigger'] in ('termination_date','proposed_start'))
+            and req['facts']['trigger'] not in ('hearing','trial','first_cmc','event')
             and req['day']>matter['as_of']):
         gaps.append('completed trigger after review date')
     if req.get('office') is not None:
@@ -204,6 +219,17 @@ def run(case,plan,*,watch=None):
         if any(r['kind']=='stay' and r['state']!='superseded' for r in orders['rows']):
             common.append('review stay before calculation')
         rows = [_job(case,register,orders,j,common,watch) for j in plan['jobs']]
+        risks = [r for r in rows if r['category']=='C14']
+        if risks:
+            triggers = {e['id'] for e in case['graph']['events'] if e['kind']=='accrual'}
+            covered = {j['request']['trigger_ref'] for j in plan['jobs'] if j['category']=='C14'}
+            complete = triggers==covered and all(r['candidate_date'] for r in risks)
+            output['limitation_review'] = dict(
+                unexamined_events=sorted(triggers-covered),
+                earliest_supplied_risk=min(r['candidate_date'] for r in risks) if complete else None,
+                expiry_certified=False)
+            if not complete:
+                output['blockers'].append('incomplete limitation comparison: escalate immediately')
         output['blockers'].extend(orders['blockers'])
         if plan['service'] is not None:
             service_rows,inventory = _attempts(case,plan['service'],orders,common,watch)
