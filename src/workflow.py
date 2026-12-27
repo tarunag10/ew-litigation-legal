@@ -101,12 +101,11 @@ def validate_case_workflow(graph, records, task="full"):
                 if not isinstance(anchor, dict) or not {'document_id', 'locator', 'quote'} <= set(anchor) or set(anchor) - {'document_id', 'locator', 'quote', 'document_version', 'start', 'end'}:
                     errors.append('invalid stage anchor: ' + str(stage_id))
                     continue
-                ident, quote, locator = anchor['document_id'], anchor['quote'], anchor['locator']
+                ident = anchor['document_id']
                 if not isinstance(ident, str) or ident not in documents or ident not in ids:
                     errors.append('unknown stage document: ' + str(stage_id))
                     continue
                 seen.add(ident)
-                doc = documents[ident]
                 ae, ab = validate_anchor(anchor, documents, matter.get('matter_id'))
                 errors.extend('stage ' + str(stage_id) + ': ' + x for x in ae)
                 blockers.extend('stage ' + str(stage_id) + ': ' + x for x in ab)

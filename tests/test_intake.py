@@ -171,7 +171,7 @@ class IntakeTests(TestCase):
         import shutil
         try:
             import pymupdf as fitz
-            import pypdf
+            import pypdf  # noqa: F401 - optional dependency check
         except ImportError:
             self.skipTest('optional PDF dependencies')
         if not shutil.which('tesseract'):
