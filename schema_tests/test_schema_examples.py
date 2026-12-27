@@ -3,7 +3,7 @@ import copy
 import json
 import unittest
 from pathlib import Path
-import rfc3339_validator  # Required: jsonschema otherwise silently skips date-time validation.
+import rfc3339_validator  # noqa: F401 - required: jsonschema otherwise silently skips date-time validation.
 
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource

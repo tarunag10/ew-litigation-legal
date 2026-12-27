@@ -119,6 +119,8 @@ def preview(request, *, case=None, watch=None, as_of=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     parser.add_argument('request')
     parser.add_argument('--case')
     parser.add_argument('--watch')

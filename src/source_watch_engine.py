@@ -245,6 +245,8 @@ def scan(output, clocks=False, *, allow_network=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     parser.add_argument('--allow-network', action='store_true', required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--clocks', action='store_true')

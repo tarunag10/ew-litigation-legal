@@ -12,6 +12,8 @@ from .repository import Workspace, Conflict
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from ..version import add_version
+    add_version(parser)
     parser.add_argument('--root', required=True)
     parser.add_argument('--vault', action='store_true', help='use the encrypted store only')
     commands = parser.add_subparsers(dest='command', required=True)

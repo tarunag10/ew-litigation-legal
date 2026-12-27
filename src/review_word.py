@@ -78,6 +78,8 @@ def create(product, workflows, previous, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     parser.add_argument('product')
     parser.add_argument('workflows', nargs='+')
     parser.add_argument('--previous',required=True)

@@ -2,7 +2,6 @@
 from copy import deepcopy
 import base64
 import hashlib
-from pathlib import Path
 import re
 from unittest import TestCase
 

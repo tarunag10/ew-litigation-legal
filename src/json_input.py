@@ -15,6 +15,9 @@ def load_file(path):
 
 def load_bytes(data):
     """Apply identical bounds and JSON checks to stored snapshots."""
+    if not isinstance(data, (bytes, bytearray)):
+        raise ValueError('JSON bytes required')
+
     def unique_pairs(pairs):
         result = {}
         for key, value in pairs:

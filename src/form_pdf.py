@@ -238,6 +238,8 @@ def example(code):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     sub = parser.add_subparsers(dest='command',required=True)
     sub.add_parser('list')
     sub.add_parser('example').add_argument('code')

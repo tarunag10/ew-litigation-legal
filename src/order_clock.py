@@ -144,6 +144,8 @@ def preview(case, register, request, *, watch=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     for key in ('case', 'register', 'request'):
         parser.add_argument(key)
     parser.add_argument('--watch')

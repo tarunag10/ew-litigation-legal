@@ -3,7 +3,7 @@ import json
 import sys
 
 from .json_input import load_file
-from .review_service import canonical_bytes, exit_code, report
+from .review_service import canonical_bytes, exit_code, report  # noqa: F401 - re-exported for callers
 
 
 def main():

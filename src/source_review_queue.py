@@ -1,12 +1,25 @@
 """Build a public-source review queue; no law or source records are updated."""
-import json
 from datetime import datetime, timezone
 
 
 def build_queue(report, registry, retrieval):
     if not isinstance(report, list) or not isinstance(registry, list) or not isinstance(retrieval, dict):
         raise ValueError('invalid report, registry or retrieval metadata')
-    sources = {item['id']: item for item in registry if isinstance(item, dict) and isinstance(item.get('id'), str)}
+    sources = {}
+    for item in registry:
+        if not isinstance(item, dict) or not isinstance(item.get('id'), str) or not item['id'].strip():
+            raise ValueError('invalid registry source id')
+        if item['id'] in sources:
+            raise ValueError('duplicate registry source id: ' + item['id'])
+        if not isinstance(item.get('title'), str) or not item['title'].strip():
+            raise ValueError('invalid registry title: ' + item['id'])
+        if (not isinstance(item.get('url'), str) or not item['url'].startswith('https://')
+                or any(c.isspace() for c in item['url'])):
+            raise ValueError('invalid registry URL: ' + item['id'])
+        sources[item['id']] = item
+    for key, value in retrieval.items():
+        if not isinstance(key, str) or not isinstance(value, str):
+            raise ValueError('invalid retrieval metadata')
     result = []
     now = datetime.now(timezone.utc).isoformat()
     for row in report:

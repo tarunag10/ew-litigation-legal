@@ -7,13 +7,16 @@ import re
 def compare(previous, current):
     if not isinstance(previous, dict) or not isinstance(current, dict):
         raise ValueError('fingerprints must be objects')
+    for source_id, before in previous.items():
+        if not isinstance(source_id, str) or not source_id:
+            raise ValueError('invalid source id')
+        if not isinstance(before, str) or not re.fullmatch('[0-9a-f]{64}', before):
+            raise ValueError('invalid baseline fingerprint')
     result = []
     for source_id, observed in sorted(current.items()):
         if not isinstance(source_id, str) or not source_id:
             raise ValueError('invalid source id')
         before = previous.get(source_id)
-        if before is not None and (not isinstance(before, str) or not re.fullmatch('[0-9a-f]{64}', before)):
-            raise ValueError('invalid baseline fingerprint')
         if observed is None:
             status = 'fetch_failed'
         elif not isinstance(observed, str) or not re.fullmatch('[0-9a-f]{64}', observed):
@@ -191,7 +194,6 @@ def fetch_registered(source_ids, allow_network=False, opener=None, pause=None, i
     caller must supply only public source IDs; no matter identifiers belong in
     a registry. External restrictions and publisher terms still apply.
     """
-    import hashlib
     import time
     from urllib.error import HTTPError, URLError
     from pathlib import Path

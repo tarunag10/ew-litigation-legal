@@ -69,7 +69,6 @@ def validate(matter, handoffs, scopes):
                     if not isinstance(ref, dict) or not {'document_id', 'locator', 'quote'} <= set(ref) or set(ref) - {'document_id', 'locator', 'quote', 'document_version', 'start', 'end'} or not isinstance(ref.get('document_id'), str) or ref['document_id'] not in docs:
                         errors.append('unknown evidence: ' + name)
                         continue
-                    doc = docs[ref['document_id']]
                     if ref['document_id'] not in scopes.get(role, []):
                         errors.append('evidence outside role scope: ' + name)
                     ae, ab = validate_anchor(ref, docs, matter.get('matter_id'))

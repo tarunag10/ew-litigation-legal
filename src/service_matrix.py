@@ -353,6 +353,8 @@ def validate(case, matrix):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     parser.add_argument('case')
     parser.add_argument('matrix')
     args = parser.parse_args()

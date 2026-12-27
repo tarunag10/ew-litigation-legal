@@ -129,6 +129,8 @@ def impact(case, watch, prior=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     sub = parser.add_subparsers(dest='command', required=True)
     for cmd, fields in [('init', ['root']), ('append', ['root', 'decision']),
                         ('resolve', ['root', 'scope', 'state']), ('impact', ['case', 'state'])]:

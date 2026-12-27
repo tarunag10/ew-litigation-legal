@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "description": "Offline contract controls for bounded JSON input, public-source watch validation and strict task-check exit codes. Synthetic data only; no model calls or legal approval.",
+  "cases": [
+    {
+      "id": "json-duplicate-key",
+      "kind": "reject_json",
+      "text": "{\"x\":1,\"x\":2}",
+      "error": "duplicate JSON key"
+    },
+    {
+      "id": "json-non-finite",
+      "kind": "reject_json",
+      "text": "{\"x\":NaN}",
+      "error": "non-finite JSON number"
+    },
+    {
+      "id": "json-depth",
+      "kind": "reject_json",
+      "text": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+      "error": "JSON nesting exceeds depth limit"
+    },
+    {
+      "id": "json-non-bytes",
+      "kind": "reject_bytes",
+      "text": "{}",
+      "error": "JSON bytes required"
+    },
+    {
+      "id": "compare-invalid-removed-baseline",
+      "kind": "reject_compare",
+      "previous": {"REMOVED": "not-a-digest"},
+      "current": {},
+      "error": "invalid baseline fingerprint"
+    },
+    {
+      "id": "compare-invalid-current",
+      "kind": "reject_compare",
+      "previous": {},
+      "current": {"CPR2": "not-a-digest"},
+      "error": "invalid current fingerprint"
+    },
+    {
+      "id": "compare-change-and-failure",
+      "kind": "accept_compare",
+      "previous": {"CPR2": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                   "CPR6": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+      "current": {"CPR2": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "CPR6": null},
+      "expected": [{"id": "CPR2", "status": "changed_review_required"},
+                   {"id": "CPR6", "status": "fetch_failed"}]
+    },
+    {
+      "id": "section-empty-digest",
+      "kind": "reject_section",
+      "item": {"source_id": "CPR2",
+               "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02",
+               "status": "changed_review_required", "observed": ""},
+      "error": "invalid source digest"
+    },
+    {
+      "id": "section-invalid-previous-digest",
+      "kind": "reject_section",
+      "item": {"source_id": "CPR2",
+               "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02",
+               "status": "changed_review_required",
+               "observed": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+               "previous": "not-a-digest"},
+      "error": "invalid source digest"
+    },
+    {
+      "id": "section-non-string-id",
+      "kind": "reject_section",
+      "item": {"source_id": 7,
+               "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02",
+               "status": "changed_review_required"},
+      "error": "invalid source id"
+    },
+    {
+      "id": "section-disallowed-host",
+      "kind": "reject_section",
+      "item": {"source_id": "CPR2", "url": "https://evil.example/steal",
+               "status": "changed_review_required"},
+      "error": "invalid public source URL"
+    },
+    {
+      "id": "section-renders-observation",
+      "kind": "accept_section",
+      "item": {"source_id": "CPR2",
+               "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02",
+               "status": "changed_review_required", "retrieval_status": "ok",
+               "observed": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},
+      "contains": ["| [CPR2](https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02) |",
+                   "changed_review_required cccccccccccccccc", "| ok |",
+                   "not verified legal changes or approval"]
+    },
+    {
+      "id": "queue-registry-missing-title",
+      "kind": "reject_queue",
+      "report": [{"id": "CPR2", "status": "fetch_failed"}],
+      "registry": [{"id": "CPR2", "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02"}],
+      "retrieval": {},
+      "error": "invalid registry title: CPR2"
+    },
+    {
+      "id": "queue-non-string-retrieval",
+      "kind": "reject_queue",
+      "report": [{"id": "CPR2", "status": "fetch_failed"}],
+      "registry": [{"id": "CPR2", "title": "Part 2",
+                    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02"}],
+      "retrieval": {"CPR2": 500},
+      "error": "invalid retrieval metadata"
+    },
+    {
+      "id": "queue-changed-source",
+      "kind": "accept_queue",
+      "report": [{"id": "CPR2", "status": "changed_review_required", "previous": null,
+                  "current": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}],
+      "registry": [{"id": "CPR2", "title": "Part 2",
+                    "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02"}],
+      "retrieval": {"CPR2": "ok"},
+      "expected": [{"source_id": "CPR2", "status": "changed_review_required"}]
+    },
+    {
+      "id": "task-check-blocked-exit-code",
+      "kind": "cli",
+      "module": "src.task_check",
+      "args": ["case-v2", "examples/case-v2-synthetic.json"],
+      "exit_code": 2,
+      "status": "blocked"
+    },
+    {
+      "id": "task-check-invalid-version-exit-code",
+      "kind": "cli",
+      "module": "src.task_check",
+      "args": ["matter", "examples/case-v2-synthetic.json"],
+      "exit_code": 1,
+      "status": "blocked"
+    },
+    {
+      "id": "version-command",
+      "kind": "cli",
+      "module": "src.version",
+      "args": ["--json"],
+      "exit_code": 0,
+      "json_fields": {"name": "ew-litigation-legal", "version": "0.1.0", "manifests": 2}
+    }
+  ]
+}
