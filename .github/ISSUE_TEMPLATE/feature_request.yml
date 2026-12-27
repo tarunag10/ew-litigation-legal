@@ -1,0 +1,54 @@
+name: Feature request
+description: Propose a supervised workflow, validation or documentation improvement.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals must keep outputs provisional and human-reviewed, use fictional data only, and
+        avoid new frameworks, databases, paid APIs or network defaults. Legal rule, source and
+        form changes need an authoritative citation and a qualified reviewer.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or gap
+      description: What supervised litigation task or safety control is missing or unclear?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Commands, schemas, outputs, exit codes and blockers you expect.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI / validation
+        - Source watch / review queue
+        - Deadlines / calendar engine
+        - Forms / drafts / practice workflows
+        - Workspace / vault / reviewer
+        - Evals / tests / CI
+        - Documentation / skill / templates
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and legal-review implications
+      description: How does this preserve human review, disclaimers, jurisdiction limits and evidence gates?
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: The proposal uses fictional data and adds no new heavyweight dependency.
+          required: true
+        - label: Any legal rule, source or form change will be verified against primary sources and reviewed by a qualified practitioner.
+          required: true
