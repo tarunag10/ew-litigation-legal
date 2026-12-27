@@ -208,6 +208,8 @@ def prepare(request):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     cmd = parser.add_subparsers(dest='command',required=True)
     cmd.add_parser('list')
     cmd.add_parser('prepare').add_argument('request')

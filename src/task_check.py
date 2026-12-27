@@ -3,10 +3,12 @@ import argparse
 import json
 from .json_input import load_file
 from .review_service import exit_code, review, task_result
+from .version import add_version
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    add_version(parser)
     parser.add_argument('kind', choices=('matter', 'case-graph', 'case-v2'))
     parser.add_argument('path')
     parser.add_argument('--stages', help='JSON array of stage records for case-v2')

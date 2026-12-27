@@ -68,6 +68,8 @@ def preview(product, workflows, *, previous=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     parser.add_argument('product')
     parser.add_argument('workflow', nargs='+')
     parser.add_argument('--previous')

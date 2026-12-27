@@ -213,6 +213,8 @@ def controls():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     sub = parser.add_subparsers(dest='cmd', required=True)
     sub.add_parser('controls')
     p = sub.add_parser('prepare')

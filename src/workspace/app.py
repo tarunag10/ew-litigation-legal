@@ -353,6 +353,8 @@ def desktop(path, editing=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from ..version import add_version
+    add_version(parser)
     parser.add_argument('--root', type=Path, required=True, help='private workspace outside this checkout')
     parser.add_argument('--sample', action='store_true', help='create a fresh fictional workspace first')
     parser.add_argument('--terminal', action='store_true', help='use the text interface')

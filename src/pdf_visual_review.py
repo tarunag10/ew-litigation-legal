@@ -91,6 +91,8 @@ def main():
     import json
     from .json_input import load_file
     parser = argparse.ArgumentParser(description='Render a PDF page into an approved private path for human inspection.')
+    from .version import add_version
+    add_version(parser)
     parser.add_argument('document_json', help='document record in approved private storage')
     parser.add_argument('anchor_json', help='anchor record in approved private storage')
     parser.add_argument('output_png', help='new output file in approved private storage')

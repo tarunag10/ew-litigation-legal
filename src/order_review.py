@@ -243,6 +243,8 @@ def review(case, register):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     parser.add_argument('case')
     parser.add_argument('register')
     args = parser.parse_args()

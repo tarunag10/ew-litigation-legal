@@ -46,6 +46,8 @@ def provisional_service_date(step_date, *, calendar_version, checked_on, conflic
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     for arg in ('step', 'calendar-version', 'checked-on'):
         parser.add_argument('--' + arg, required=True)
     args = parser.parse_args()

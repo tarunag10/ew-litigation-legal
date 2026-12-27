@@ -72,6 +72,8 @@ def exercise(item):
 def main():
     from .form_pdf import registry
     parser=argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     parser.add_argument('--allow-network',action='store_true',required=True)
     parser.parse_args()
     from concurrent.futures import ProcessPoolExecutor

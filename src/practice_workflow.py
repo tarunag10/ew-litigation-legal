@@ -160,6 +160,8 @@ def run(request):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from .version import add_version
+    add_version(parser)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--plan')
     group.add_argument('request', nargs='?')
