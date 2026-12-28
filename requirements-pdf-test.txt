@@ -1,3 +1,4 @@
 # Optional PDF review support, pinned for deterministic page-render hashes in CI.
-pypdf==6.21.4
-PyMuPDF==1.26.6
+pypdf==7.4.2
+# PyMuPDF 2.x requires Python >=3.11; retain the shared Python 3.10-compatible renderer.
+PyMuPDF==1.28.2

@@ -22,7 +22,7 @@ def render_page(doc, page_number):
     if len(raw) > 10_000_000 or hashlib.sha256(raw).hexdigest() != doc.get('source_sha256'):
         raise ValueError('source hash mismatch or size exceeded')
     try:
-        import fitz
+        import pymupdf as fitz
     except ImportError as exc:
         raise ValueError('PDF renderer unavailable') from exc
     with fitz.open(stream=raw, filetype='pdf') as pdf:
