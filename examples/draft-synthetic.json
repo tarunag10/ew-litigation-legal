@@ -1,0 +1,92 @@
+{
+  "template_id": "D55",
+  "workflow": "W01",
+  "matter_id": "SYN-001",
+  "synthetic": true,
+  "actor": "case_team",
+  "audience": "client",
+  "recipient": "Alex",
+  "template_sha256": "74b56b7e817b9543e38233221398d6cf218b68999619d763dc8105c6f8b6ec52",
+  "evidence": {
+    "Recipient": {
+      "document_id": "SYN-RECORD",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "audience": "client",
+      "recipient": "Alex",
+      "section": "Recipient",
+      "date": "2026-12-22",
+      "locator": "paragraph 1",
+      "text": "Alex",
+      "text_sha256": "db74c940d447e877d119df613edd2700c4a84cd1cf08beb7cbc319bcfaeab97a",
+      "current": true,
+      "clearance": "preview",
+      "type": "approved_wording",
+      "attribution": null
+    },
+    "neutral context": {
+      "document_id": "SYN-RECORD",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "audience": "client",
+      "recipient": "Alex",
+      "section": "neutral context",
+      "date": "2026-12-22",
+      "locator": "paragraph 2",
+      "text": "The copy of the order lists a hearing on 15 January but does not show the year",
+      "text_sha256": "1918e9e1b53ba71e87e7c1374e78aa85c3a261113f8807176ebafd893ada2c9f",
+      "current": true,
+      "clearance": "preview",
+      "type": "approved_wording",
+      "attribution": null
+    },
+    "precise missing items": {
+      "document_id": "SYN-RECORD",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "audience": "client",
+      "recipient": "Alex",
+      "section": "precise missing items",
+      "date": "2026-12-22",
+      "locator": "paragraph 3",
+      "text": "Please send the complete sealed order and Exhibit B",
+      "text_sha256": "587db90efaa251f8e5594b4374609bb4ffee0e455da0d7ae55102bc8d75b9d51",
+      "current": true,
+      "clearance": "preview",
+      "type": "approved_wording",
+      "attribution": null
+    },
+    "secure return method and contact": {
+      "document_id": "SYN-RECORD",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "audience": "client",
+      "recipient": "Alex",
+      "section": "secure return method and contact",
+      "date": "2026-12-22",
+      "locator": "paragraph 4",
+      "text": "Please use the secure case portal and contact Jo if you need help",
+      "text_sha256": "e873d881089dfe34ab1faff88a242dd37ae9d293425aea30c8f452b0cfd9e808",
+      "current": true,
+      "clearance": "preview",
+      "type": "approved_wording",
+      "attribution": null
+    }
+  },
+  "conflicts": [],
+  "as_of": "2026-12-23",
+  "reviews": {
+    "binding": "75f0f1f267d614b35763128d0cfddc2070f0e17351f4659a2cb590f4c118663d",
+    "reviewer": "fictional-reviewer",
+    "checked_on": "2026-12-23",
+    "checks": {
+      "scope": true,
+      "recipient": true,
+      "privilege": true,
+      "accuracy": true,
+      "currency": true,
+      "enclosures": true,
+      "template_control": true
+    }
+  }
+}

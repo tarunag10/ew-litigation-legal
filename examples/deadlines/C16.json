@@ -1,0 +1,15 @@
+{
+  "category": "C16",
+  "day": "2026-10-01",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "jr_general",
+    "trigger": "grounds_first_arose",
+    "forum": "administrative_court",
+    "special_period": false
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

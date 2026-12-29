@@ -23,15 +23,30 @@ def section(queue, previous_rows=()):
             'These are technical observations, not verified legal changes or approval. A qualified reviewer must check current primary sources, commencement and applicability.', '',
             '| Source | Observation | Retrieval |', '|---|---|---|']
     for item in queue:
-        if not isinstance(item, dict) or not re.fullmatch(r'[A-Za-z0-9_-]{1,96}', item.get('source_id', '')):
+        if not isinstance(item, dict):
             raise ValueError('invalid source id')
-        url = item.get('url', '')
+        source_id = item.get('source_id')
+        if not isinstance(source_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,96}', source_id):
+            raise ValueError('invalid source id')
+        url = item.get('url')
+        if not isinstance(url, str):
+            raise ValueError('invalid public source URL')
         parsed = urlsplit(url)
         if parsed.scheme != 'https' or parsed.hostname not in ALLOWED or parsed.username or parsed.password or parsed.query or parsed.fragment or any(c in url for c in ('\r','\n','|',' ')):
             raise ValueError('invalid public source URL')
         if item.get('status') not in {'changed_review_required', 'fetch_failed', 'not_checked'}:
             raise ValueError('invalid queue status')
-        rows.append('| [' + _safe(item['source_id'], 96) + '](' + url + ') | ' + _safe(item['status'], 60) + ' | ' + _safe(item.get('retrieval_status'), 60) + ' |')
+        for field in ('observed', 'last_success', 'previous'):
+            value = item.get(field)
+            if value is not None and (not isinstance(value, str) or not re.fullmatch('[a-f0-9]{64}', value)):
+                raise ValueError('invalid source digest')
+        digest = item.get('observed') if item.get('observed') is not None else item.get('last_success')
+        label = item['status']
+        if item.get('reason') in ('baseline_missing', 'reverted_review_required'):
+            label = item['reason']
+        if digest is not None:
+            label += ' ' + digest[:16]
+        rows.append('| [' + _safe(source_id, 96) + '](' + url + ') | ' + _safe(label, 60) + ' | ' + _safe(item.get('retrieval_status'), 60) + ' |')
     for prior in previous_rows:
         if prior not in rows:
             rows.append(prior)
@@ -70,7 +85,7 @@ def plan(queue, existing):
     return {'method':'PATCH','suffix':'issues/' + str(number),'data':{'body':updated}}
 
 
-def sync(queue, repo, token, opener=None):
+def sync(queue, repo, token, opener=None, *, allow_create=True):
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo or '') or not token:
         raise ValueError('repository and token required')
     class NoRedirect(HTTPRedirectHandler):
@@ -96,19 +111,30 @@ def sync(queue, repo, token, opener=None):
     else:
         raise ValueError('too many open issues for safe deduplication')
     action = plan(queue, existing)
+    if action and action['method'] == 'POST' and not allow_create:
+        return {'action': 'needs_existing_issue'}
     if action:
         api(action['method'], action['suffix'], action['data'])
     return {'action':action['method'] if action else 'none'}
 
 
 if __name__ == '__main__':
+    import argparse
     from .json_input import load_file
-    import sys
-    if len(sys.argv) != 2:
-        raise SystemExit('usage: python -m src.github_review_issue QUEUE.json')
+    from .version import add_version
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_version(parser)
+    parser.add_argument('queue', help='private review-queue JSON in approved storage')
+    parser.add_argument('--offline', action='store_true',
+                        help='render the issue section locally without network or a token')
+    args = parser.parse_args()
     try:
-        queue = load_file(sys.argv[1])
-        result = sync(queue, os.environ.get('GITHUB_REPOSITORY',''), os.environ.get('GITHUB_TOKEN',''))
+        queue = load_file(args.queue)
+        if args.offline:
+            result = {'mode': 'offline_preview', 'section': section(queue), 'synced': False,
+                      'legal_status': 'unverified', 'requires_human_review': True}
+        else:
+            result = sync(queue, os.environ.get('GITHUB_REPOSITORY',''), os.environ.get('GITHUB_TOKEN',''))
         print(json.dumps(result))
     except (OSError, ValueError, HTTPError):
         # Do not expose tokens, untrusted error bodies or raw exception text.

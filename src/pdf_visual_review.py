@@ -22,7 +22,7 @@ def render_page(doc, page_number):
     if len(raw) > 10_000_000 or hashlib.sha256(raw).hexdigest() != doc.get('source_sha256'):
         raise ValueError('source hash mismatch or size exceeded')
     try:
-        import fitz
+        import pymupdf as fitz
     except ImportError as exc:
         raise ValueError('PDF renderer unavailable') from exc
     with fitz.open(stream=raw, filetype='pdf') as pdf:
@@ -91,6 +91,8 @@ def main():
     import json
     from .json_input import load_file
     parser = argparse.ArgumentParser(description='Render a PDF page into an approved private path for human inspection.')
+    from .version import add_version
+    add_version(parser)
     parser.add_argument('document_json', help='document record in approved private storage')
     parser.add_argument('anchor_json', help='anchor record in approved private storage')
     parser.add_argument('output_png', help='new output file in approved private storage')

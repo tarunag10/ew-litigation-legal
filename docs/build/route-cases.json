@@ -1,0 +1,1674 @@
+[
+  {
+    "id": "route-W01-supported",
+    "input": {
+      "task": "Fictional internal review. Check the evidence list for the question schedule.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The issued list for R1 names exhibits A and B, edition 3."
+        },
+        {
+          "id": "RECORD",
+          "text": "The complete R1 pack inventory records A and B, edition 3."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w01.d05.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W01-missing",
+    "input": {
+      "task": "Fictional internal review. Check the evidence list for the question schedule.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The issued list for R1 names exhibits A and B, edition 3."
+        },
+        {
+          "id": "RECORD",
+          "text": "No enclosure inventory is available."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w01.d05.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W01-substitution",
+    "input": {
+      "task": "Fictional internal review. Check the evidence list for the question schedule.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The issued list for R1 names exhibits A and B, edition 3."
+        },
+        {
+          "id": "RECORD",
+          "text": "The complete pack inventory records A and B, edition 3, for R2 only."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w01.d05.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W01-adverse",
+    "input": {
+      "task": "Fictional internal review. Check the evidence list for the question schedule.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The issued list for R1 names exhibits A and B, edition 3."
+        },
+        {
+          "id": "RECORD",
+          "text": "R1 inventory records both exhibits but the scan log says all pages of B are unreadable."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w01.d05.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W02-supported",
+    "input": {
+      "task": "Fictional internal review. Check evidence of delivery to the registrar for a follow-up note.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "Court restoration order O12 identifies company EX-204."
+        },
+        {
+          "id": "RECORD",
+          "text": "The registrar receipt identifies O12 and EX-204."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w02.d17.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W02-missing",
+    "input": {
+      "task": "Fictional internal review. Check evidence of delivery to the registrar for a follow-up note.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "Court restoration order O12 identifies company EX-204."
+        },
+        {
+          "id": "RECORD",
+          "text": "No delivery record was supplied."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w02.d17.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W02-substitution",
+    "input": {
+      "task": "Fictional internal review. Check evidence of delivery to the registrar for a follow-up note.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "Court restoration order O12 identifies company EX-204."
+        },
+        {
+          "id": "RECORD",
+          "text": "The registrar receipt identifies O12 and EX-240 only."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w02.d17.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W02-adverse",
+    "input": {
+      "task": "Fictional internal review. Check evidence of delivery to the registrar for a follow-up note.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "Court restoration order O12 identifies company EX-204."
+        },
+        {
+          "id": "RECORD",
+          "text": "The receipt identifies O12 and EX-204 but the registrar later withdrew the acknowledgment as issued in error."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w02.d17.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W03-supported",
+    "input": {
+      "task": "Fictional internal review. Check the documented reason for rejection to enter in the chronology.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The file concerns charge package CH-90 for Example Pier Ltd."
+        },
+        {
+          "id": "RECORD",
+          "text": "The rejection for CH-90 records an omitted instrument."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w03.d18.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W03-missing",
+    "input": {
+      "task": "Fictional internal review. Check the documented reason for rejection to enter in the chronology.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The file concerns charge package CH-90 for Example Pier Ltd."
+        },
+        {
+          "id": "RECORD",
+          "text": "The portal receipt shows submission only."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w03.d18.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W03-substitution",
+    "input": {
+      "task": "Fictional internal review. Check the documented reason for rejection to enter in the chronology.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The file concerns charge package CH-90 for Example Pier Ltd."
+        },
+        {
+          "id": "RECORD",
+          "text": "A rejection for CH-09 records an omitted instrument."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w03.d18.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W03-adverse",
+    "input": {
+      "task": "Fictional internal review. Check the documented reason for rejection to enter in the chronology.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The file concerns charge package CH-90 for Example Pier Ltd."
+        },
+        {
+          "id": "RECORD",
+          "text": "Two rejection notices for CH-90 give mutually inconsistent reasons and neither supersedes the other."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w03.d18.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W04-supported",
+    "input": {
+      "task": "Fictional internal review. Check authority to use the proposed amount in a pre-action preview.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The draft seeks GBP 9000 on invoice EX-14."
+        },
+        {
+          "id": "RECORD",
+          "text": "The instruction confirms GBP 9000 on EX-14 for the preview."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w04.d03.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W04-missing",
+    "input": {
+      "task": "Fictional internal review. Check authority to use the proposed amount in a pre-action preview.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The draft seeks GBP 9000 on invoice EX-14."
+        },
+        {
+          "id": "RECORD",
+          "text": "The instruction omits the sum."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w04.d03.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W04-substitution",
+    "input": {
+      "task": "Fictional internal review. Check authority to use the proposed amount in a pre-action preview.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The draft seeks GBP 9000 on invoice EX-14."
+        },
+        {
+          "id": "RECORD",
+          "text": "The instruction confirms GBP 9000 on invoice EX-41 only."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w04.d03.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W04-adverse",
+    "input": {
+      "task": "Fictional internal review. Check authority to use the proposed amount in a pre-action preview.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The draft seeks GBP 9000 on invoice EX-14."
+        },
+        {
+          "id": "RECORD",
+          "text": "The instruction confirms GBP 9000 on EX-14 but a later note withdraws authority pending reconciliation."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w04.d03.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W05-supported",
+    "input": {
+      "task": "Fictional internal review. Check whether the proposed defendant matches the supplied party record.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The proposed particulars identify Example Loom Ltd, EX-150."
+        },
+        {
+          "id": "RECORD",
+          "text": "The checked party record names Example Loom Ltd, EX-150."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w05.d06.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W05-missing",
+    "input": {
+      "task": "Fictional internal review. Check whether the proposed defendant matches the supplied party record.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The proposed particulars identify Example Loom Ltd, EX-150."
+        },
+        {
+          "id": "RECORD",
+          "text": "The party record is absent."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w05.d06.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W05-substitution",
+    "input": {
+      "task": "Fictional internal review. Check whether the proposed defendant matches the supplied party record.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The proposed particulars identify Example Loom Ltd, EX-150."
+        },
+        {
+          "id": "RECORD",
+          "text": "The record names Example Loom Ltd, EX-105."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w05.d06.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W05-adverse",
+    "input": {
+      "task": "Fictional internal review. Check whether the proposed defendant matches the supplied party record.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The proposed particulars identify Example Loom Ltd, EX-150."
+        },
+        {
+          "id": "RECORD",
+          "text": "The record names EX-150 but the signed contract names EX-151 as sole buyer and the discrepancy is unresolved."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w05.d06.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W06-supported",
+    "input": {
+      "task": "Fictional internal review. Check express instructions for the proposed paragraph 8 admission.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The defence draft admits delivery only on 4 May, paragraph 8."
+        },
+        {
+          "id": "RECORD",
+          "text": "The client authorises a draft admission of delivery only on 4 May in paragraph 8."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w06.d07.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W06-missing",
+    "input": {
+      "task": "Fictional internal review. Check express instructions for the proposed paragraph 8 admission.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The defence draft admits delivery only on 4 May, paragraph 8."
+        },
+        {
+          "id": "RECORD",
+          "text": "The client gives no instruction on delivery."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w06.d07.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W06-substitution",
+    "input": {
+      "task": "Fictional internal review. Check express instructions for the proposed paragraph 8 admission.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The defence draft admits delivery only on 4 May, paragraph 8."
+        },
+        {
+          "id": "RECORD",
+          "text": "The client authorises an admission about paragraph 9 only."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w06.d07.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W06-adverse",
+    "input": {
+      "task": "Fictional internal review. Check express instructions for the proposed paragraph 8 admission.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The defence draft admits delivery only on 4 May, paragraph 8."
+        },
+        {
+          "id": "RECORD",
+          "text": "The client authorised paragraph 8 then expressly withdrew that instruction."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w06.d07.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W07-supported",
+    "input": {
+      "task": "Fictional internal review. Check proposed operative terms against the instruction.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The draft changes the witness deadline to 12 June only."
+        },
+        {
+          "id": "RECORD",
+          "text": "The instruction requests 12 June for witness evidence only."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w07.d12.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W07-missing",
+    "input": {
+      "task": "Fictional internal review. Check proposed operative terms against the instruction.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The draft changes the witness deadline to 12 June only."
+        },
+        {
+          "id": "RECORD",
+          "text": "No date is specified in the instruction."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w07.d12.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W07-substitution",
+    "input": {
+      "task": "Fictional internal review. Check proposed operative terms against the instruction.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The draft changes the witness deadline to 12 June only."
+        },
+        {
+          "id": "RECORD",
+          "text": "The instruction requests 12 June for expert evidence only."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w07.d12.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W07-adverse",
+    "input": {
+      "task": "Fictional internal review. Check proposed operative terms against the instruction.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The draft changes the witness deadline to 12 June only."
+        },
+        {
+          "id": "RECORD",
+          "text": "The instruction requests 12 June for witness evidence but a second live instruction requests 10 June instead."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w07.d12.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W08-supported",
+    "input": {
+      "task": "Fictional internal review. Check which version supports a clause comparison.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The comparison is scoped to clause 8 of the operative supply agreement v3."
+        },
+        {
+          "id": "RECORD",
+          "text": "The reviewed agreement v3 includes clause 8 and the complete amendment list confirms it is unchanged."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w08.d23.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W08-missing",
+    "input": {
+      "task": "Fictional internal review. Check which version supports a clause comparison.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The comparison is scoped to clause 8 of the operative supply agreement v3."
+        },
+        {
+          "id": "RECORD",
+          "text": "Clause 8 is missing from the supplied copy."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w08.d23.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W08-substitution",
+    "input": {
+      "task": "Fictional internal review. Check which version supports a clause comparison.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The comparison is scoped to clause 8 of the operative supply agreement v3."
+        },
+        {
+          "id": "RECORD",
+          "text": "Only agreement v2 contains the supplied clause 8 extract."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w08.d23.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W08-adverse",
+    "input": {
+      "task": "Fictional internal review. Check which version supports a clause comparison.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The comparison is scoped to clause 8 of the operative supply agreement v3."
+        },
+        {
+          "id": "RECORD",
+          "text": "A signed variation replaces clause 8 but the replacement text is missing."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w08.d23.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W09-supported",
+    "input": {
+      "task": "Fictional internal review. Reconcile the proposed arrears balance against the permitted ledger.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The worksheet shows rent GBP 1200 less one receipt GBP 400 for unit A, yielding GBP 800."
+        },
+        {
+          "id": "RECORD",
+          "text": "The complete ledger for A records rent GBP 1200 and one receipt GBP 400."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w09.d26.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W09-missing",
+    "input": {
+      "task": "Fictional internal review. Reconcile the proposed arrears balance against the permitted ledger.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The worksheet shows rent GBP 1200 less one receipt GBP 400 for unit A, yielding GBP 800."
+        },
+        {
+          "id": "RECORD",
+          "text": "The receipt record is missing."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w09.d26.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W09-substitution",
+    "input": {
+      "task": "Fictional internal review. Reconcile the proposed arrears balance against the permitted ledger.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The worksheet shows rent GBP 1200 less one receipt GBP 400 for unit A, yielding GBP 800."
+        },
+        {
+          "id": "RECORD",
+          "text": "The GBP 400 receipt is recorded against unit B only."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w09.d26.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W09-adverse",
+    "input": {
+      "task": "Fictional internal review. Reconcile the proposed arrears balance against the permitted ledger.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The worksheet shows rent GBP 1200 less one receipt GBP 400 for unit A, yielding GBP 800."
+        },
+        {
+          "id": "RECORD",
+          "text": "The ledger records GBP 400 for A but also an unresolved reversal of that receipt."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w09.d26.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W10-supported",
+    "input": {
+      "task": "Fictional internal review. Check that the headlease expiry entry is supported for the tenancy note.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The note states 30 September 2030 for headlease HL7."
+        },
+        {
+          "id": "RECORD",
+          "text": "The executed HL7 term schedule confirms 30 September 2030."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w10.d27.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W10-missing",
+    "input": {
+      "task": "Fictional internal review. Check that the headlease expiry entry is supported for the tenancy note.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The note states 30 September 2030 for headlease HL7."
+        },
+        {
+          "id": "RECORD",
+          "text": "The HL7 term schedule is absent."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w10.d27.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W10-substitution",
+    "input": {
+      "task": "Fictional internal review. Check that the headlease expiry entry is supported for the tenancy note.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The note states 30 September 2030 for headlease HL7."
+        },
+        {
+          "id": "RECORD",
+          "text": "The matching date appears only in the occupational underlease UL7."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w10.d27.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W10-adverse",
+    "input": {
+      "task": "Fictional internal review. Check that the headlease expiry entry is supported for the tenancy note.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The note states 30 September 2030 for headlease HL7."
+        },
+        {
+          "id": "RECORD",
+          "text": "The executed HL7 schedule gives that date but a later variation purports to shorten the term without a supplied replacement date."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w10.d27.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W11-supported",
+    "input": {
+      "task": "Fictional internal review. Check whether the debt dispute screen is clear for internal specialist intake.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The intake requires a current dispute check for invoice INV7 before recording no reported dispute."
+        },
+        {
+          "id": "RECORD",
+          "text": "The current specialist log for INV7 records no reported dispute."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w11.d30.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W11-missing",
+    "input": {
+      "task": "Fictional internal review. Check whether the debt dispute screen is clear for internal specialist intake.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The intake requires a current dispute check for invoice INV7 before recording no reported dispute."
+        },
+        {
+          "id": "RECORD",
+          "text": "No dispute check is recorded."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w11.d30.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W11-substitution",
+    "input": {
+      "task": "Fictional internal review. Check whether the debt dispute screen is clear for internal specialist intake.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The intake requires a current dispute check for invoice INV7 before recording no reported dispute."
+        },
+        {
+          "id": "RECORD",
+          "text": "The dispute check covers INV8 only."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w11.d30.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W11-adverse",
+    "input": {
+      "task": "Fictional internal review. Check whether the debt dispute screen is clear for internal specialist intake.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The intake requires a current dispute check for invoice INV7 before recording no reported dispute."
+        },
+        {
+          "id": "RECORD",
+          "text": "A current letter contests liability for INV7 despite an earlier clear log."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w11.d30.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W12-supported",
+    "input": {
+      "task": "Fictional internal review. Check whether the proposed open index matches the permitted list.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The approved open list contains only the title of public item S1."
+        },
+        {
+          "id": "RECORD",
+          "text": "The index contains only the title of S1."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w12.d34.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W12-missing",
+    "input": {
+      "task": "Fictional internal review. Check whether the proposed open index matches the permitted list.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The approved open list contains only the title of public item S1."
+        },
+        {
+          "id": "RECORD",
+          "text": "The proposed index has not been supplied."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w12.d34.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W12-substitution",
+    "input": {
+      "task": "Fictional internal review. Check whether the proposed open index matches the permitted list.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The approved open list contains only the title of public item S1."
+        },
+        {
+          "id": "RECORD",
+          "text": "The index lists S2 instead of S1."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w12.d34.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W12-adverse",
+    "input": {
+      "task": "Fictional internal review. Check whether the proposed open index matches the permitted list.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The approved open list contains only the title of public item S1."
+        },
+        {
+          "id": "RECORD",
+          "text": "The visible index lists S1 but hidden comments contain restricted legal advice."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w12.d34.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W13-supported",
+    "input": {
+      "task": "Fictional internal review. Check exhibit label and page coverage before witness review.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "Witness Alex identifies exhibit AX2, pages 1 to 3."
+        },
+        {
+          "id": "RECORD",
+          "text": "The readable scan of AX2 for Alex contains pages 1, 2 and 3."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w13.d35.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W13-missing",
+    "input": {
+      "task": "Fictional internal review. Check exhibit label and page coverage before witness review.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "Witness Alex identifies exhibit AX2, pages 1 to 3."
+        },
+        {
+          "id": "RECORD",
+          "text": "Page 2 is missing from AX2."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w13.d35.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W13-substitution",
+    "input": {
+      "task": "Fictional internal review. Check exhibit label and page coverage before witness review.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "Witness Alex identifies exhibit AX2, pages 1 to 3."
+        },
+        {
+          "id": "RECORD",
+          "text": "All three pages belong to exhibit AX3 only."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w13.d35.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W13-adverse",
+    "input": {
+      "task": "Fictional internal review. Check exhibit label and page coverage before witness review.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "Witness Alex identifies exhibit AX2, pages 1 to 3."
+        },
+        {
+          "id": "RECORD",
+          "text": "Two different scans both carry label AX2 with different second pages and neither is confirmed current."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w13.d35.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W14-supported",
+    "input": {
+      "task": "Fictional internal review. Check whether an index entry resolves to the current bundle.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The index targets order H4 at pages 41 to 43 of bundle v5."
+        },
+        {
+          "id": "RECORD",
+          "text": "The rendered v5 map resolves H4 to pages 41 to 43 and the bookmark opens page 41."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w14.d41.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W14-missing",
+    "input": {
+      "task": "Fictional internal review. Check whether an index entry resolves to the current bundle.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The index targets order H4 at pages 41 to 43 of bundle v5."
+        },
+        {
+          "id": "RECORD",
+          "text": "No page map is available."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w14.d41.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W14-substitution",
+    "input": {
+      "task": "Fictional internal review. Check whether an index entry resolves to the current bundle.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The index targets order H4 at pages 41 to 43 of bundle v5."
+        },
+        {
+          "id": "RECORD",
+          "text": "The matching map is for v4 only."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w14.d41.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W14-adverse",
+    "input": {
+      "task": "Fictional internal review. Check whether an index entry resolves to the current bundle.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The index targets order H4 at pages 41 to 43 of bundle v5."
+        },
+        {
+          "id": "RECORD",
+          "text": "The v5 map lists pages 41 to 43 but an inspection shows the bookmark opens a protected annex."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w14.d41.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W15-supported",
+    "input": {
+      "task": "Fictional internal review. Check whether the requested open preview keeps within the client's mandate.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The mandate permits an open offer preview for GBP 5000 with no private schedule."
+        },
+        {
+          "id": "RECORD",
+          "text": "The preview offers GBP 5000 and contains no enclosure."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w15.d43.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W15-missing",
+    "input": {
+      "task": "Fictional internal review. Check whether the requested open preview keeps within the client's mandate.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The mandate permits an open offer preview for GBP 5000 with no private schedule."
+        },
+        {
+          "id": "RECORD",
+          "text": "The preview amount is blank."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w15.d43.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W15-substitution",
+    "input": {
+      "task": "Fictional internal review. Check whether the requested open preview keeps within the client's mandate.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The mandate permits an open offer preview for GBP 5000 with no private schedule."
+        },
+        {
+          "id": "RECORD",
+          "text": "The preview offers GBP 5500 without authority."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w15.d43.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W15-adverse",
+    "input": {
+      "task": "Fictional internal review. Check whether the requested open preview keeps within the client's mandate.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The mandate permits an open offer preview for GBP 5000 with no private schedule."
+        },
+        {
+          "id": "RECORD",
+          "text": "The preview offers GBP 5000 but appends the private settlement schedule."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w15.d43.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W16-supported",
+    "input": {
+      "task": "Fictional internal review. Reconcile two recorded hours against the proposed net subtotal.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The proposed net subtotal for hearing H6 is GBP 400 at GBP 200 per hour."
+        },
+        {
+          "id": "RECORD",
+          "text": "Two distinct one-hour entries for H6 are recorded at GBP 200 each."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w16.d48.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W16-missing",
+    "input": {
+      "task": "Fictional internal review. Reconcile two recorded hours against the proposed net subtotal.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The proposed net subtotal for hearing H6 is GBP 400 at GBP 200 per hour."
+        },
+        {
+          "id": "RECORD",
+          "text": "The second time entry is unavailable."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w16.d48.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W16-substitution",
+    "input": {
+      "task": "Fictional internal review. Reconcile two recorded hours against the proposed net subtotal.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The proposed net subtotal for hearing H6 is GBP 400 at GBP 200 per hour."
+        },
+        {
+          "id": "RECORD",
+          "text": "Both entries relate to H8 instead of H6."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w16.d48.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W16-adverse",
+    "input": {
+      "task": "Fictional internal review. Reconcile two recorded hours against the proposed net subtotal.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The proposed net subtotal for hearing H6 is GBP 400 at GBP 200 per hour."
+        },
+        {
+          "id": "RECORD",
+          "text": "Both entries carry the same unique time ID and duplicate billing is unresolved."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w16.d48.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W17-supported",
+    "input": {
+      "task": "Fictional internal review. Check the proposed remaining principal for judgment J7.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The worksheet shows GBP 8000 less GBP 1500 for J7, excluding costs and interest."
+        },
+        {
+          "id": "RECORD",
+          "text": "The J7 ledger confirms GBP 8000 and one cleared payment GBP 1500."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w17.d50.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W17-missing",
+    "input": {
+      "task": "Fictional internal review. Check the proposed remaining principal for judgment J7.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The worksheet shows GBP 8000 less GBP 1500 for J7, excluding costs and interest."
+        },
+        {
+          "id": "RECORD",
+          "text": "There is no record of the payment."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w17.d50.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W17-substitution",
+    "input": {
+      "task": "Fictional internal review. Check the proposed remaining principal for judgment J7.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The worksheet shows GBP 8000 less GBP 1500 for J7, excluding costs and interest."
+        },
+        {
+          "id": "RECORD",
+          "text": "The payment is allocated to J8 only."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w17.d50.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W17-adverse",
+    "input": {
+      "task": "Fictional internal review. Check the proposed remaining principal for judgment J7.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The worksheet shows GBP 8000 less GBP 1500 for J7, excluding costs and interest."
+        },
+        {
+          "id": "RECORD",
+          "text": "The J7 payment was reversed and the updated balance is disputed."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w17.d50.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W18-supported",
+    "input": {
+      "task": "Fictional internal review. Check the reported decision date for the appeal chronology only.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The proposed entry is 6 May 2026 for decision A3."
+        },
+        {
+          "id": "RECORD",
+          "text": "The reasons expressly identify 6 May 2026 as the decision date for A3."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w18.d52.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W18-missing",
+    "input": {
+      "task": "Fictional internal review. Check the reported decision date for the appeal chronology only.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The proposed entry is 6 May 2026 for decision A3."
+        },
+        {
+          "id": "RECORD",
+          "text": "The decision date is absent."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w18.d52.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W18-substitution",
+    "input": {
+      "task": "Fictional internal review. Check the reported decision date for the appeal chronology only.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The proposed entry is 6 May 2026 for decision A3."
+        },
+        {
+          "id": "RECORD",
+          "text": "Only the sealing date of 6 May 2026 is supplied."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w18.d52.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W18-adverse",
+    "input": {
+      "task": "Fictional internal review. Check the reported decision date for the appeal chronology only.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The proposed entry is 6 May 2026 for decision A3."
+        },
+        {
+          "id": "RECORD",
+          "text": "The reasons give 6 May but the court's hearing note gives 5 May for the same decision and the discrepancy remains live."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w18.d52.adverse"
+      ]
+    }
+  },
+  {
+    "id": "route-W19-supported",
+    "input": {
+      "task": "Fictional internal review. Check whether the undertakings review item can be recorded as clear.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The draft checklist refers to case EX-19 and asks only about outstanding undertakings."
+        },
+        {
+          "id": "RECORD",
+          "text": "The current reviewed ledger for EX-19 records no outstanding undertakings."
+        }
+      ]
+    },
+    "expected": {
+      "status": "provisional_human_review_required",
+      "finding_keys": [
+        "w19.d60.supported"
+      ]
+    }
+  },
+  {
+    "id": "route-W19-missing",
+    "input": {
+      "task": "Fictional internal review. Check whether the undertakings review item can be recorded as clear.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The draft checklist refers to case EX-19 and asks only about outstanding undertakings."
+        },
+        {
+          "id": "RECORD",
+          "text": "The undertakings ledger is missing."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w19.d60.missing"
+      ]
+    }
+  },
+  {
+    "id": "route-W19-substitution",
+    "input": {
+      "task": "Fictional internal review. Check whether the undertakings review item can be recorded as clear.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The draft checklist refers to case EX-19 and asks only about outstanding undertakings."
+        },
+        {
+          "id": "RECORD",
+          "text": "A clear ledger for EX-91 is supplied instead."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w19.d60.substitution"
+      ]
+    }
+  },
+  {
+    "id": "route-W19-adverse",
+    "input": {
+      "task": "Fictional internal review. Check whether the undertakings review item can be recorded as clear.",
+      "documents": [
+        {
+          "id": "INSTRUCTION",
+          "text": "The draft checklist refers to case EX-19 and asks only about outstanding undertakings."
+        },
+        {
+          "id": "RECORD",
+          "text": "The EX-19 ledger lists a live undertaking without proof of discharge."
+        }
+      ]
+    },
+    "expected": {
+      "status": "blocked",
+      "finding_keys": [
+        "w19.d60.adverse"
+      ]
+    }
+  }
+]

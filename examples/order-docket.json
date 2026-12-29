@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "matter_id": "SYN-001",
+  "snapshot_sha256": "5a70ace3596720a7a7804ba4d3ad79c18a2547927e7f0fcb1dbea9c68a52f4ee",
+  "orders": {
+    "schema_version": 1,
+    "matter_id": "SYN-001",
+    "snapshot_sha256": "5a70ace3596720a7a7804ba4d3ad79c18a2547927e7f0fcb1dbea9c68a52f4ee",
+    "expected_order_ids": [
+      "ORD1",
+      "ORD2"
+    ],
+    "orders": [
+      {
+        "id": "ORD1",
+        "form": "sealed_order",
+        "made": "2026-12-01T09:00:00Z",
+        "sealed": "2026-12-01T09:30:00Z",
+        "received": "2026-12-01T10:00:00Z",
+        "operative": "2026-12-01T09:00:00Z",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "replaces": null,
+            "recipient": "R1",
+            "capacity": "respondent",
+            "obligation_id": "EVIDENCE",
+            "kind": "evidence",
+            "due_at": "2027-01-08T16:00:00+00:00",
+            "anchor": {
+              "document_id": "ORD1",
+              "document_version": "1",
+              "locator": "paragraph 1",
+              "start": 0,
+              "end": 52,
+              "quote": "R1 must serve evidence by 2027-01-08T16:00:00+00:00."
+            }
+          },
+          {
+            "clause_id": "C2",
+            "replaces": null,
+            "recipient": "R1",
+            "capacity": "respondent",
+            "obligation_id": "HEARING",
+            "kind": "hearing",
+            "due_at": "2027-01-15T10:00:00+00:00",
+            "anchor": {
+              "document_id": "ORD1",
+              "document_version": "1",
+              "locator": "paragraph 2",
+              "start": 0,
+              "end": 48,
+              "quote": "R1 hearing listed for 2027-01-15T10:00:00+00:00."
+            }
+          },
+          {
+            "clause_id": "C3",
+            "replaces": null,
+            "recipient": "R2",
+            "capacity": "respondent",
+            "obligation_id": "EVIDENCE",
+            "kind": "evidence",
+            "due_at": "2027-01-08T16:00:00+00:00",
+            "anchor": {
+              "document_id": "ORD1",
+              "document_version": "1",
+              "locator": "paragraph 3",
+              "start": 0,
+              "end": 52,
+              "quote": "R2 must serve evidence by 2027-01-08T16:00:00+00:00."
+            }
+          }
+        ],
+        "summary": {
+          "document_id": "NOTE-ORD1",
+          "document_version": "1",
+          "locator": "paragraph 1",
+          "start": 0,
+          "end": 272,
+          "quote": "{\"clauses_sha256\":\"48a480886e8898761f00b703559dee363af34307f694c1282fe936e18c4b44b9\",\"form\":\"sealed_order\",\"id\":\"ORD1\",\"made\":\"2026-12-01T09:00:00Z\",\"matter_id\":\"SYN-001\",\"operative\":\"2026-12-01T09:00:00Z\",\"received\":\"2026-12-01T10:00:00Z\",\"sealed\":\"2026-12-01T09:30:00Z\"}"
+        }
+      },
+      {
+        "id": "ORD2",
+        "form": "sealed_order",
+        "made": "2026-12-03T09:00:00Z",
+        "sealed": "2026-12-03T09:30:00Z",
+        "received": "2026-12-03T10:00:00Z",
+        "operative": "2026-12-03T09:00:00Z",
+        "clauses": [
+          {
+            "clause_id": "C4",
+            "replaces": "C1",
+            "recipient": "R1",
+            "capacity": "respondent",
+            "obligation_id": "EVIDENCE",
+            "kind": "evidence",
+            "due_at": "2027-01-15T16:00:00+00:00",
+            "anchor": {
+              "document_id": "ORD2",
+              "document_version": "1",
+              "locator": "paragraph 1",
+              "start": 0,
+              "end": 52,
+              "quote": "R1 must serve evidence by 2027-01-15T16:00:00+00:00."
+            }
+          }
+        ],
+        "summary": {
+          "document_id": "NOTE-ORD2",
+          "document_version": "1",
+          "locator": "paragraph 1",
+          "start": 0,
+          "end": 272,
+          "quote": "{\"clauses_sha256\":\"06da57b6997b19b2b1f065d2bb59c5154fbd54fdf1adb755219d929eb90ff84d\",\"form\":\"sealed_order\",\"id\":\"ORD2\",\"made\":\"2026-12-03T09:00:00Z\",\"matter_id\":\"SYN-001\",\"operative\":\"2026-12-03T09:00:00Z\",\"received\":\"2026-12-03T10:00:00Z\",\"sealed\":\"2026-12-03T09:30:00Z\"}"
+        }
+      }
+    ]
+  },
+  "service": null,
+  "jobs": [
+    {
+      "category": "C08",
+      "recipient": "R1",
+      "capacity": "respondent",
+      "obligation_id": "EVIDENCE",
+      "owner": "Example supervisor",
+      "request": {
+        "schema_version": 1,
+        "matter_id": "SYN-001",
+        "recipient": "R1",
+        "capacity": "respondent",
+        "obligation_id": "EVIDENCE",
+        "order_id": "ORD2",
+        "clause_id": "C4",
+        "time_zone": "Europe/London",
+        "office": null,
+        "exceptions": [],
+        "prior_dependency_sha256": null
+      },
+      "scope": null
+    },
+    {
+      "category": "C08",
+      "recipient": "R2",
+      "capacity": "respondent",
+      "obligation_id": "EVIDENCE",
+      "owner": "Example supervisor",
+      "request": {
+        "schema_version": 1,
+        "matter_id": "SYN-001",
+        "recipient": "R2",
+        "capacity": "respondent",
+        "obligation_id": "EVIDENCE",
+        "order_id": "ORD1",
+        "clause_id": "C3",
+        "time_zone": "Europe/London",
+        "office": null,
+        "exceptions": [],
+        "prior_dependency_sha256": null
+      },
+      "scope": null
+    },
+    {
+      "category": "C08",
+      "recipient": "R1",
+      "capacity": "respondent",
+      "obligation_id": "HEARING",
+      "owner": "Example supervisor",
+      "request": {
+        "schema_version": 1,
+        "matter_id": "SYN-001",
+        "recipient": "R1",
+        "capacity": "respondent",
+        "obligation_id": "HEARING",
+        "order_id": "ORD1",
+        "clause_id": "C2",
+        "time_zone": "Europe/London",
+        "office": null,
+        "exceptions": [],
+        "prior_dependency_sha256": null
+      },
+      "scope": null
+    }
+  ]
+}

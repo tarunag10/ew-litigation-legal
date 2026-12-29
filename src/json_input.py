@@ -8,6 +8,16 @@ MAX_DEPTH = 64
 
 
 def load_file(path):
+    with Path(path).open('rb') as source:
+        data = source.read(MAX_BYTES + 1)
+    return load_bytes(data)
+
+
+def load_bytes(data):
+    """Apply identical bounds and JSON checks to stored snapshots."""
+    if not isinstance(data, (bytes, bytearray)):
+        raise ValueError('JSON bytes required')
+
     def unique_pairs(pairs):
         result = {}
         for key, value in pairs:
@@ -25,8 +35,6 @@ def load_file(path):
             raise ValueError('non-finite JSON number')
         return number
 
-    with Path(path).open('rb') as source:
-        data = source.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise ValueError('JSON file exceeds size limit')
     try:
@@ -49,7 +57,10 @@ def load_file(path):
                     raise ValueError('JSON nesting exceeds depth limit')
             elif char in ']}':
                 depth -= 1
-        return json.loads(text, object_pairs_hook=unique_pairs,
-                          parse_constant=reject_constant, parse_float=finite_float)
-    except (UnicodeDecodeError, RecursionError) as exc:
+        result = json.loads(text, object_pairs_hook=unique_pairs,
+                            parse_constant=reject_constant, parse_float=finite_float)
+        # JSON escapes may decode to lone surrogates even from valid UTF-8.
+        json.dumps(result, ensure_ascii=False).encode('utf-8')
+        return result
+    except (UnicodeError, RecursionError) as exc:
         raise ValueError('invalid JSON encoding or nesting') from exc

@@ -12,7 +12,7 @@ def migrate_event(record):
     if not isinstance(record, dict):
         raise ValueError('event must be an object')
     version = record.get('schema_version')
-    if version is not None and (type(version) is not int or version != 2):
+    if 'schema_version' in record and (type(version) is not int or version != 2):
         raise ValueError('unsupported event version')
     if set(record) - (EVENT_FIELDS | {'schema_version'}):
         raise ValueError('unknown or ambiguous event fields')

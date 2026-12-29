@@ -1,0 +1,13 @@
+{
+  "category": "C06",
+  "day": "2026-10-01",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "defence_with_ack",
+    "trigger": "particulars_served"
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

@@ -1,0 +1,1019 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "workflow": "W01",
+  "matter_id": "SYN-001",
+  "actor": "claimant",
+  "subject": "R1",
+  "as_of": "2026-12-23",
+  "next_review": "2026-12-24",
+  "territory": "england",
+  "forum": "fictional court",
+  "authority_version": "fictional-v1",
+  "task": "product",
+  "product": "D05",
+  "documents": [
+    {
+      "id": "E1",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.instructions",
+      "status": "available",
+      "superseded": false,
+      "text": "North Quay asks for a question schedule for R1 only.",
+      "text_sha256": "0eee0d781836c63d3f55806c4e2ae590d0a7a046f9af4023043eb6ee05da9c2d",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "North Quay asks for a question schedule for R1 only.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "0eee0d781836c63d3f55806c4e2ae590d0a7a046f9af4023043eb6ee05da9c2d",
+      "source_base64": "Tm9ydGggUXVheSBhc2tzIGZvciBhIHF1ZXN0aW9uIHNjaGVkdWxlIGZvciBSMSBvbmx5Lg=="
+    },
+    {
+      "id": "E2",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.identity",
+      "status": "available",
+      "superseded": false,
+      "text": "The client register names North Quay Example Ltd.",
+      "text_sha256": "b805d5fd6e5e89bd508896191afc20bc9d6c350dbd754e8a7064c3bf9d7ad986",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The client register names North Quay Example Ltd.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "b805d5fd6e5e89bd508896191afc20bc9d6c350dbd754e8a7064c3bf9d7ad986",
+      "source_base64": "VGhlIGNsaWVudCByZWdpc3RlciBuYW1lcyBOb3J0aCBRdWF5IEV4YW1wbGUgTHRkLg=="
+    },
+    {
+      "id": "E3",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.capacity",
+      "status": "available",
+      "superseded": false,
+      "text": "The board minute names the instructing director.",
+      "text_sha256": "aad738f0edddc9f764bd291ace1c82491978e30c6dc114642a435cab8dba582c",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The board minute names the instructing director.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "aad738f0edddc9f764bd291ace1c82491978e30c6dc114642a435cab8dba582c",
+      "source_base64": "VGhlIGJvYXJkIG1pbnV0ZSBuYW1lcyB0aGUgaW5zdHJ1Y3RpbmcgZGlyZWN0b3Iu"
+    },
+    {
+      "id": "E4",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.conflicts",
+      "status": "available",
+      "superseded": false,
+      "text": "The training matter has a recorded conflicts assessment.",
+      "text_sha256": "4951ba5bb84abfbec1c14c3fd1bb0372a84393fa01d60823b910275bebb5c1a0",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The training matter has a recorded conflicts assessment.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "4951ba5bb84abfbec1c14c3fd1bb0372a84393fa01d60823b910275bebb5c1a0",
+      "source_base64": "VGhlIHRyYWluaW5nIG1hdHRlciBoYXMgYSByZWNvcmRlZCBjb25mbGljdHMgYXNzZXNzbWVudC4="
+    },
+    {
+      "id": "E5",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.privilege",
+      "status": "available",
+      "superseded": false,
+      "text": "The private review note excludes privileged correspondence.",
+      "text_sha256": "6e604a672bd7f686f8540a138806a07ccef1d4b484ed9240547a2818ea5dec08",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The private review note excludes privileged correspondence.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "6e604a672bd7f686f8540a138806a07ccef1d4b484ed9240547a2818ea5dec08",
+      "source_base64": "VGhlIHByaXZhdGUgcmV2aWV3IG5vdGUgZXhjbHVkZXMgcHJpdmlsZWdlZCBjb3JyZXNwb25kZW5jZS4="
+    },
+    {
+      "id": "E6",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.forum",
+      "status": "available",
+      "superseded": false,
+      "text": "The exercise identifies the fictional court.",
+      "text_sha256": "a086096943113bbf611e5a2c5d9ffbd4793aea430b3add83ea6e2c5bc90b06ea",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The exercise identifies the fictional court.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "a086096943113bbf611e5a2c5d9ffbd4793aea430b3add83ea6e2c5bc90b06ea",
+      "source_base64": "VGhlIGV4ZXJjaXNlIGlkZW50aWZpZXMgdGhlIGZpY3Rpb25hbCBjb3VydC4="
+    },
+    {
+      "id": "E7",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.territory",
+      "status": "available",
+      "superseded": false,
+      "text": "The agreed location in the exercise is England.",
+      "text_sha256": "26fc628632a04fa36cfeb21bbd1512f9b1de535da029137d78f3f78d46ea4c99",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The agreed location in the exercise is England.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "26fc628632a04fa36cfeb21bbd1512f9b1de535da029137d78f3f78d46ea4c99",
+      "source_base64": "VGhlIGFncmVlZCBsb2NhdGlvbiBpbiB0aGUgZXhlcmNpc2UgaXMgRW5nbGFuZC4="
+    },
+    {
+      "id": "E8",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.urgency",
+      "status": "available",
+      "superseded": false,
+      "text": "The supervising lawyer lists a review on 24 December.",
+      "text_sha256": "ec0e1281946d988a7f79bb4502e0aef1072b5e35c5c38defe98940a720316e98",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The supervising lawyer lists a review on 24 December.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "ec0e1281946d988a7f79bb4502e0aef1072b5e35c5c38defe98940a720316e98",
+      "source_base64": "VGhlIHN1cGVydmlzaW5nIGxhd3llciBsaXN0cyBhIHJldmlldyBvbiAyNCBEZWNlbWJlci4="
+    },
+    {
+      "id": "E9",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.funding",
+      "status": "available",
+      "superseded": false,
+      "text": "The engagement note records the agreed funding basis.",
+      "text_sha256": "4f611df2932924ac0c90ec6a1c2a45ad6a4858c810fcf865b1458db229e1c831",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The engagement note records the agreed funding basis.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "4f611df2932924ac0c90ec6a1c2a45ad6a4858c810fcf865b1458db229e1c831",
+      "source_base64": "VGhlIGVuZ2FnZW1lbnQgbm90ZSByZWNvcmRzIHRoZSBhZ3JlZWQgZnVuZGluZyBiYXNpcy4="
+    },
+    {
+      "id": "E10",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.operative_orders",
+      "status": "available",
+      "superseded": false,
+      "text": "The file includes the order and variation register.",
+      "text_sha256": "74f55f8cda55fd3e4a6801039c24b9d5c97bc6a7cbb8410aa528f8481b40af52",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The file includes the order and variation register.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "74f55f8cda55fd3e4a6801039c24b9d5c97bc6a7cbb8410aa528f8481b40af52",
+      "source_base64": "VGhlIGZpbGUgaW5jbHVkZXMgdGhlIG9yZGVyIGFuZCB2YXJpYXRpb24gcmVnaXN0ZXIu"
+    },
+    {
+      "id": "E11",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.source_currency",
+      "status": "available",
+      "superseded": false,
+      "text": "The training source sheet identifies fictional-v1.",
+      "text_sha256": "5eecfb478b08b5105bbef401fcd41fff2eee845b63c43f2ee04d9c409732f225",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The training source sheet identifies fictional-v1.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "5eecfb478b08b5105bbef401fcd41fff2eee845b63c43f2ee04d9c409732f225",
+      "source_base64": "VGhlIHRyYWluaW5nIHNvdXJjZSBzaGVldCBpZGVudGlmaWVzIGZpY3Rpb25hbC12MS4="
+    },
+    {
+      "id": "E12",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.enabling_provision",
+      "status": "available",
+      "superseded": false,
+      "text": "The route memorandum records the fictional enabling provision.",
+      "text_sha256": "bd5e981b7f0f8f7d131e8c3c94a23a96ae8293fa579921b521ea74aa6d0bbd31",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The route memorandum records the fictional enabling provision.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "bd5e981b7f0f8f7d131e8c3c94a23a96ae8293fa579921b521ea74aa6d0bbd31",
+      "source_base64": "VGhlIHJvdXRlIG1lbW9yYW5kdW0gcmVjb3JkcyB0aGUgZmljdGlvbmFsIGVuYWJsaW5nIHByb3Zpc2lvbi4="
+    },
+    {
+      "id": "E13",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.relief",
+      "status": "available",
+      "superseded": false,
+      "text": "The instruction seeks a declaration on delivery.",
+      "text_sha256": "791adbef4ffdf85558d97819088d435297cb442865b3d5eb2fee9b2486bbbf2a",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The instruction seeks a declaration on delivery.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "791adbef4ffdf85558d97819088d435297cb442865b3d5eb2fee9b2486bbbf2a",
+      "source_base64": "VGhlIGluc3RydWN0aW9uIHNlZWtzIGEgZGVjbGFyYXRpb24gb24gZGVsaXZlcnku"
+    },
+    {
+      "id": "E14",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.factual_dispute",
+      "status": "available",
+      "superseded": false,
+      "text": "The two statements agree the recorded date.",
+      "text_sha256": "a0a6b0c665495a78a5a10e40614999119ff86d38c969ebfb7f1e1b1bc408b6d9",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The two statements agree the recorded date.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "a0a6b0c665495a78a5a10e40614999119ff86d38c969ebfb7f1e1b1bc408b6d9",
+      "source_base64": "VGhlIHR3byBzdGF0ZW1lbnRzIGFncmVlIHRoZSByZWNvcmRlZCBkYXRlLg=="
+    },
+    {
+      "id": "E15",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.specialist_list",
+      "status": "available",
+      "superseded": false,
+      "text": "The practice note records the list considered.",
+      "text_sha256": "afe2d4ff3d448886b9e6195fdb57142752b78601278869583685128756b9f6f8",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The practice note records the list considered.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "afe2d4ff3d448886b9e6195fdb57142752b78601278869583685128756b9f6f8",
+      "source_base64": "VGhlIHByYWN0aWNlIG5vdGUgcmVjb3JkcyB0aGUgbGlzdCBjb25zaWRlcmVkLg=="
+    },
+    {
+      "id": "E16",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.issued_claim",
+      "status": "available",
+      "superseded": false,
+      "text": "The issued copy bears exercise number NQ1.",
+      "text_sha256": "cad86918fa9fd3425522efcaf9587dd027cf5d60460abe1a346e71c3ba94297e",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The issued copy bears exercise number NQ1.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "cad86918fa9fd3425522efcaf9587dd027cf5d60460abe1a346e71c3ba94297e",
+      "source_base64": "VGhlIGlzc3VlZCBjb3B5IGJlYXJzIGV4ZXJjaXNlIG51bWJlciBOUTEu"
+    },
+    {
+      "id": "E17",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.exhibits",
+      "status": "available",
+      "superseded": false,
+      "text": "Exhibits A and B appear in the inventory for R1.",
+      "text_sha256": "0cb2c3bf21298c9a51239e59ca25c7fce4e9a0802d5372d9d8f471c8084a3573",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "Exhibits A and B appear in the inventory for R1.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "0cb2c3bf21298c9a51239e59ca25c7fce4e9a0802d5372d9d8f471c8084a3573",
+      "source_base64": "RXhoaWJpdHMgQSBhbmQgQiBhcHBlYXIgaW4gdGhlIGludmVudG9yeSBmb3IgUjEu"
+    },
+    {
+      "id": "E18",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.recipients",
+      "status": "available",
+      "superseded": false,
+      "text": "R1 is the sole recipient of this schedule.",
+      "text_sha256": "8182c27331e34fc334b1e7524449527715735b3ce4549d87b5073335e1e14a46",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "R1 is the sole recipient of this schedule.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "8182c27331e34fc334b1e7524449527715735b3ce4549d87b5073335e1e14a46",
+      "source_base64": "UjEgaXMgdGhlIHNvbGUgcmVjaXBpZW50IG9mIHRoaXMgc2NoZWR1bGUu"
+    },
+    {
+      "id": "E19",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.acknowledgment",
+      "status": "available",
+      "superseded": false,
+      "text": "The register records receipt of the acknowledgment.",
+      "text_sha256": "b3746a4ad5992424dab9ff9bacdcf74b54608f2a0d647e37e94db5a1d7d5ab5e",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The register records receipt of the acknowledgment.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "b3746a4ad5992424dab9ff9bacdcf74b54608f2a0d647e37e94db5a1d7d5ab5e",
+      "source_base64": "VGhlIHJlZ2lzdGVyIHJlY29yZHMgcmVjZWlwdCBvZiB0aGUgYWNrbm93bGVkZ21lbnQu"
+    },
+    {
+      "id": "E20",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.evidence",
+      "status": "available",
+      "superseded": false,
+      "text": "The evidence file lists both statements.",
+      "text_sha256": "745ad00127e16aa71160d87eb54de92aeda6f15e5023a17c417a0c6a6913ca0f",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The evidence file lists both statements.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "745ad00127e16aa71160d87eb54de92aeda6f15e5023a17c417a0c6a6913ca0f",
+      "source_base64": "VGhlIGV2aWRlbmNlIGZpbGUgbGlzdHMgYm90aCBzdGF0ZW1lbnRzLg=="
+    },
+    {
+      "id": "E21",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.reply",
+      "status": "available",
+      "superseded": false,
+      "text": "The file note records the reply position.",
+      "text_sha256": "72f40d42ec04c8e37e54505aaf1b8ac06bf4dcbbfd35548a4016e430cade35b8",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The file note records the reply position.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "72f40d42ec04c8e37e54505aaf1b8ac06bf4dcbbfd35548a4016e430cade35b8",
+      "source_base64": "VGhlIGZpbGUgbm90ZSByZWNvcmRzIHRoZSByZXBseSBwb3NpdGlvbi4="
+    },
+    {
+      "id": "E22",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.directions",
+      "status": "available",
+      "superseded": false,
+      "text": "The order identifies the questions for review.",
+      "text_sha256": "c01fd5538f1c5d25970374ea019c6e5e91780fa603ab1fbf4fc81761624986f6",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The order identifies the questions for review.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "c01fd5538f1c5d25970374ea019c6e5e91780fa603ab1fbf4fc81761624986f6",
+      "source_base64": "VGhlIG9yZGVyIGlkZW50aWZpZXMgdGhlIHF1ZXN0aW9ucyBmb3IgcmV2aWV3Lg=="
+    },
+    {
+      "id": "E23",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.audience",
+      "status": "available",
+      "superseded": false,
+      "text": "This schedule is for internal review.",
+      "text_sha256": "a09e7000411695634f052655426d8e9c0fa1537c96acbea19367301fe6df0962",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "This schedule is for internal review.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "a09e7000411695634f052655426d8e9c0fa1537c96acbea19367301fe6df0962",
+      "source_base64": "VGhpcyBzY2hlZHVsZSBpcyBmb3IgaW50ZXJuYWwgcmV2aWV3Lg=="
+    },
+    {
+      "id": "E24",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.product_selection",
+      "status": "available",
+      "superseded": false,
+      "text": "The instruction requests D05.",
+      "text_sha256": "0240ff685764f69689c0bbf0dd7bc287e2abaeeae1cc75b15d773c36e229827a",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The instruction requests D05.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "0240ff685764f69689c0bbf0dd7bc287e2abaeeae1cc75b15d773c36e229827a",
+      "source_base64": "VGhlIGluc3RydWN0aW9uIHJlcXVlc3RzIEQwNS4="
+    },
+    {
+      "id": "E25",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.adverse_review",
+      "status": "available",
+      "superseded": false,
+      "text": "The reviewer compared the competing evidence log.",
+      "text_sha256": "3e11f913e66cea5c900d2f38f6eb6a93f19032c7156e300119af399015b2a913",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The reviewer compared the competing evidence log.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "3e11f913e66cea5c900d2f38f6eb6a93f19032c7156e300119af399015b2a913",
+      "source_base64": "VGhlIHJldmlld2VyIGNvbXBhcmVkIHRoZSBjb21wZXRpbmcgZXZpZGVuY2UgbG9nLg=="
+    },
+    {
+      "id": "E26",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.enclosures",
+      "status": "available",
+      "superseded": false,
+      "text": "The proposed enclosure list identifies A and B.",
+      "text_sha256": "c7dd1ef465e42e37e64f4473cc23c27ecd0ace11de511af634ac1dc8f857c8b6",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The proposed enclosure list identifies A and B.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "c7dd1ef465e42e37e64f4473cc23c27ecd0ace11de511af634ac1dc8f857c8b6",
+      "source_base64": "VGhlIHByb3Bvc2VkIGVuY2xvc3VyZSBsaXN0IGlkZW50aWZpZXMgQSBhbmQgQi4="
+    },
+    {
+      "id": "E27",
+      "version": "1",
+      "matter_id": "SYN-001",
+      "subject": "R1",
+      "check_id": "W01.handoff",
+      "status": "available",
+      "superseded": false,
+      "text": "The route lawyer will review the question schedule.",
+      "text_sha256": "0e009760c8def22a9abee451ca92080daba9a49a6d7245e593277164be80d706",
+      "locations_complete": true,
+      "locations": [
+        {
+          "locator": "paragraph 1",
+          "text": "The route lawyer will review the question schedule.",
+          "coverage": "complete"
+        }
+      ],
+      "source_format": "text",
+      "source_sha256": "0e009760c8def22a9abee451ca92080daba9a49a6d7245e593277164be80d706",
+      "source_base64": "VGhlIHJvdXRlIGxhd3llciB3aWxsIHJldmlldyB0aGUgcXVlc3Rpb24gc2NoZWR1bGUu"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "W01.instructions",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E1",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "North Quay asks for a question schedule for R1 only.",
+        "start": 0,
+        "end": 52
+      },
+      "binding": "546dcdd2b0adcdbaa66bc4ad2c7256c40d86b5743dce72cbce69f970881a23c1"
+    },
+    {
+      "check_id": "W01.identity",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E2",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The client register names North Quay Example Ltd.",
+        "start": 0,
+        "end": 49
+      },
+      "binding": "f0d3e5252c4572ab30ce232fc6786498f955e5de7b895997da0e155f55bcf1a5"
+    },
+    {
+      "check_id": "W01.capacity",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E3",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The board minute names the instructing director.",
+        "start": 0,
+        "end": 48
+      },
+      "binding": "7ef5cb5d4ce43864c317bd1cf744c3f787e07de93fdd50dbe05aa08c3740609e"
+    },
+    {
+      "check_id": "W01.conflicts",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E4",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The training matter has a recorded conflicts assessment.",
+        "start": 0,
+        "end": 56
+      },
+      "binding": "52c23cd04cdd3effaf50e17dd0c420555b550442c181c9d645afbfe1ccf3bf67"
+    },
+    {
+      "check_id": "W01.privilege",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E5",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The private review note excludes privileged correspondence.",
+        "start": 0,
+        "end": 59
+      },
+      "binding": "c2ba29803602e6ed8e0a5a2aadc09e9713e552bc9159a89828a7a0fb4d0884c6"
+    },
+    {
+      "check_id": "W01.forum",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E6",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The exercise identifies the fictional court.",
+        "start": 0,
+        "end": 44
+      },
+      "binding": "51a8dd85d9065a75f8c1bca8b355a394266258435f477da4273b155edf426c6d"
+    },
+    {
+      "check_id": "W01.territory",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E7",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The agreed location in the exercise is England.",
+        "start": 0,
+        "end": 47
+      },
+      "binding": "fcede19014a6dc49131f38eee2db9268b644aa2905c03c2a1ea145da685591e5"
+    },
+    {
+      "check_id": "W01.urgency",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E8",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The supervising lawyer lists a review on 24 December.",
+        "start": 0,
+        "end": 53
+      },
+      "binding": "634a97bbe6818194a986388226ea3fcc434f5452f295efeff524ead86ff6073f"
+    },
+    {
+      "check_id": "W01.funding",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E9",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The engagement note records the agreed funding basis.",
+        "start": 0,
+        "end": 53
+      },
+      "binding": "0531c430a71abe34580654f1c225a075613948215451e2040eb21a2d896b1eda"
+    },
+    {
+      "check_id": "W01.operative_orders",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E10",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The file includes the order and variation register.",
+        "start": 0,
+        "end": 51
+      },
+      "binding": "5011b28c27ab6bc8639d9a9b5d7d48d4e53b32fc3940438987e93bbc3a4948b0"
+    },
+    {
+      "check_id": "W01.source_currency",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E11",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The training source sheet identifies fictional-v1.",
+        "start": 0,
+        "end": 50
+      },
+      "binding": "b99ba0b02611c9ffe497fe8f52aafa7a2195742690df6217b520880f7a234dcf"
+    },
+    {
+      "check_id": "W01.enabling_provision",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E12",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The route memorandum records the fictional enabling provision.",
+        "start": 0,
+        "end": 62
+      },
+      "binding": "db1410d3095db4ee8fe0743662902429fbd7791d12340a67148af854abf5b092"
+    },
+    {
+      "check_id": "W01.relief",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E13",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The instruction seeks a declaration on delivery.",
+        "start": 0,
+        "end": 48
+      },
+      "binding": "cac9bde0e6046a54f67b4b390a7135a893e7d058531253792fec1cd84db46eb1"
+    },
+    {
+      "check_id": "W01.factual_dispute",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E14",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The two statements agree the recorded date.",
+        "start": 0,
+        "end": 43
+      },
+      "binding": "c7d4660e6fc37801db2535640af8ec843629b200053d7e19a315ab3197d2929e"
+    },
+    {
+      "check_id": "W01.specialist_list",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E15",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The practice note records the list considered.",
+        "start": 0,
+        "end": 46
+      },
+      "binding": "5ebe65201a8cbe4bb4d0ede2f03367b94d9c6fed90813ff3b93488f8aaca0a68"
+    },
+    {
+      "check_id": "W01.issued_claim",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E16",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The issued copy bears exercise number NQ1.",
+        "start": 0,
+        "end": 42
+      },
+      "binding": "b0ddc4ff2c5f1deb52305fe441e1ad305df1f488ad9d3d27ee41210dac62c64f"
+    },
+    {
+      "check_id": "W01.exhibits",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E17",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "Exhibits A and B appear in the inventory for R1.",
+        "start": 0,
+        "end": 48
+      },
+      "binding": "91ebcc3c20f28917cb6ee6aabf284eede1e4308b8cd88cbcbe3016e0df43548f"
+    },
+    {
+      "check_id": "W01.recipients",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E18",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "R1 is the sole recipient of this schedule.",
+        "start": 0,
+        "end": 42
+      },
+      "binding": "299168b3ed19dde5bec2d33dc71954fd905fa78c71e523158bd74f5fe4b1dd9a"
+    },
+    {
+      "check_id": "W01.acknowledgment",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E19",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The register records receipt of the acknowledgment.",
+        "start": 0,
+        "end": 51
+      },
+      "binding": "376071be5fd286031136eae449752313e68b47804cf4c621db699fe3a615b57b"
+    },
+    {
+      "check_id": "W01.evidence",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E20",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The evidence file lists both statements.",
+        "start": 0,
+        "end": 40
+      },
+      "binding": "7f1a02b4f8eab1077bbb7d6e9bab48a4d068bf82276c87c2dd298c8533e325f2"
+    },
+    {
+      "check_id": "W01.reply",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E21",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The file note records the reply position.",
+        "start": 0,
+        "end": 41
+      },
+      "binding": "4d2194a5019376fee288e23a55bab37f774163bc59b78b2efa3e2c5ab436c6c2"
+    },
+    {
+      "check_id": "W01.directions",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E22",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The order identifies the questions for review.",
+        "start": 0,
+        "end": 46
+      },
+      "binding": "7ba954203f00034c2133ad018ebd7bb3bc840a756b5f6ae4ff87da0655688318"
+    },
+    {
+      "check_id": "W01.audience",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E23",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "This schedule is for internal review.",
+        "start": 0,
+        "end": 37
+      },
+      "binding": "33edfec8f0d80bacb1f211cb68340bf4cce079689ccc7e08da2bf882432b23cc"
+    },
+    {
+      "check_id": "W01.product_selection",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review product-sha256=8543b766e6174b3895235b0a4835c3e0e45e1b62a80d54cef5e9e85e6d070a9c",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E24",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The instruction requests D05.",
+        "start": 0,
+        "end": 29
+      },
+      "binding": "13e7742f808fb13f66b0a5b32dfbd86b633fb6e693421e138680abee07f4e414"
+    },
+    {
+      "check_id": "W01.adverse_review",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E25",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The reviewer compared the competing evidence log.",
+        "start": 0,
+        "end": 49
+      },
+      "binding": "a28219f6e7a70591d346011deddb1c3271b2e4138051a388f5d2c3851848d10c"
+    },
+    {
+      "check_id": "W01.enclosures",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E26",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The proposed enclosure list identifies A and B.",
+        "start": 0,
+        "end": 47
+      },
+      "binding": "4c5107bc27e31b97b5eff2545894289963ab62b14e67c4731baf9f47694bd0c6"
+    },
+    {
+      "check_id": "W01.handoff",
+      "reviewer": "fictional-reviewer",
+      "basis": "Fictional task review",
+      "outcome": "supported",
+      "anchor": {
+        "document_id": "E27",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "The route lawyer will review the question schedule.",
+        "start": 0,
+        "end": 51
+      },
+      "binding": "04f2ef2a8fa32f4a6eb8d74d4a14ae01b6ee49cfafecd87f74393cbf93aa4c5d"
+    }
+  ],
+  "risks": []
+}

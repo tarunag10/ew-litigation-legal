@@ -1,0 +1,16 @@
+{
+  "category": "C04",
+  "day": "2027-03-25",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "electronic_sent",
+    "trigger": "service_step",
+    "document_class": "other",
+    "territory": "england-and-wales",
+    "timestamp": "2027-03-25T16:30:00Z"
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

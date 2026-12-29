@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a reproducible defect using fictional data only (no legal advice requests).
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include client or matter material, credentials, tokens, private paths or personal
+        data. This project provides supervised research and draft support, not legal advice.
+        Security problems must follow SECURITY.md instead of a public issue.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: A concise description of the defect.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Exact command, input fixture (fictional only) and observed output.
+      placeholder: |
+        python -m src.task_check ...
+        expected: ...
+        observed: ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: Include the expected exit code, JSON status/blockers or safety gate.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Python version, OS, commit and optional dependencies installed.
+      placeholder: "Python 3.12, Linux, commit abc1234, requirements-*.txt installed"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I used fictional data only and included no secrets or client material.
+          required: true
+        - label: This report does not ask for legal advice or a judicial outcome.
+          required: true

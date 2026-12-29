@@ -2,7 +2,8 @@
 import copy
 from datetime import date
 from .case_graph import validate as validate_graph
-from .deadline_record import _valid_timestamp
+from zoneinfo import ZoneInfoNotFoundError
+from .deadline_record import _valid_timestamp, london_date
 
 CONTEXT = ('as_of_instant', 'court_list', 'alternative_routes', 'party_capacity',
            'scope', 'client_objective', 'current_task', 'urgent_dates', 'decision_owner')
@@ -34,7 +35,7 @@ def _unknown_graph_fields(graph):
     if isinstance(matter, dict):
         if 'synthetic' in matter and type(matter['synthetic']) is not bool:
             errors.append('invalid synthetic flag')
-        for field, allowed in (('documents', 'id version status text matter_id superseded text_sha256 locations_complete locations source_base64 source_sha256 source_format visual_reviews'), ('authorities', 'id status checked_on url pinpoint rule_version_id'), ('findings', 'key kind status value severity urgency evidence authority_ids claim_id claim_value event_date')):
+        for field, allowed in (('documents', 'id version status text matter_id superseded text_sha256 locations_complete locations source_base64 source_sha256 source_format visual_reviews intake'), ('authorities', 'id status checked_on url pinpoint rule_version_id'), ('findings', 'key kind status value severity urgency evidence authority_ids claim_id claim_value event_date')):
             items = matter.get(field)
             if isinstance(items, list):
                 for item in items:
@@ -99,7 +100,7 @@ def migrate_graph(graph):
 
 def validate(record):
     errors, blockers = [], []
-    if not isinstance(record, dict) or set(record) != {'schema_version', 'graph', 'instructions', 'obligations'}:
+    if not isinstance(record, dict) or set(record)-{'exhibit_reviews'} != {'schema_version', 'graph', 'instructions', 'obligations'}:
         return _result(['invalid case fields'], [])
     if type(record['schema_version']) is not int or record['schema_version'] != 2:
         return _result(['unsupported case version'], [])
@@ -109,6 +110,14 @@ def validate(record):
     errors.extend(_unknown_graph_fields(graph))
     errors.extend(_duplicate_graph_references(graph))
     blockers.extend(graph_result['blockers'])
+    if 'exhibit_reviews' in record and not errors:
+        from .workspace.intake import reviews
+        try:
+            for item in reviews(record):
+                if item['state'] in ('uncertain','conflict','stale'):
+                    blockers.append('exhibit review required: '+item['id'])
+        except (KeyError,TypeError,ValueError,AttributeError,IndexError):
+            errors.append('invalid exhibit review')
     instructions = record['instructions']
     if not isinstance(instructions, dict) or set(instructions) != set(CONTEXT):
         errors.append('invalid instruction fields')
@@ -121,11 +130,25 @@ def validate(record):
                     errors.append('invalid instruction: ' + key)
             elif not _text(value):
                 errors.append('invalid instruction: ' + key)
+        review_date = None
         if instructions['as_of_instant'] is not None and not _valid_timestamp(instructions['as_of_instant']):
             errors.append('invalid as_of_instant')
+        elif instructions['as_of_instant'] is not None:
+            try:
+                review_date = london_date(instructions['as_of_instant'])
+            except (ZoneInfoNotFoundError, ValueError, OverflowError):
+                blockers.append('London review date unavailable')
+            matter = graph.get('matter') if isinstance(graph, dict) else None
+            if review_date and isinstance(matter, dict) and matter.get('as_of') != review_date:
+                blockers.append('matter as_of differs from London review date')
         dates = instructions['urgent_dates']
         if dates is not None and (not isinstance(dates, list) or not all(_valid_date(value) for value in dates)):
             errors.append('invalid urgent date')
+        elif dates:
+            for day in dates:
+                timing = ('timing unknown' if not review_date else 'past' if day < review_date
+                          else 'today' if day == review_date else 'upcoming')
+                blockers.append(f'urgent date requires review ({timing}): {day}')
     obligations = record['obligations']
     if not isinstance(obligations, list):
         errors.append('obligations must be an array')

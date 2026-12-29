@@ -16,7 +16,7 @@ from src import calendar_evidence
 from test_evidence_anchor import GRAPH, EVENT, MATTER
 
 try:
-    import fitz
+    import pymupdf as fitz
     from pypdf import PdfReader
     from io import BytesIO
 except ImportError:

@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "matter_id": "SYN-001",
+  "requirements": [
+    {
+      "recipient": "R1",
+      "capacity": "respondent",
+      "purpose": "service",
+      "actor": "party",
+      "territory": "england-and-wales",
+      "document_class": "other",
+      "method": "email",
+      "address": "r1@example.invalid",
+      "documents": {
+        "D01": "1"
+      },
+      "id": "Q1",
+      "basis": {
+        "document_id": "B1",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "{\"actor\":\"party\",\"address\":\"r1@example.invalid\",\"capacity\":\"respondent\",\"document_class\":\"other\",\"documents\":{\"D01\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R1\",\"record\":\"basis\",\"requirement_id\":\"Q1\",\"territory\":\"england-and-wales\"}",
+        "start": 0,
+        "end": 268
+      },
+      "orders": [],
+      "reviewer": "fictional"
+    },
+    {
+      "recipient": "R2",
+      "capacity": "respondent",
+      "purpose": "service",
+      "actor": "party",
+      "territory": "england-and-wales",
+      "document_class": "other",
+      "method": "email",
+      "address": "r2@example.invalid",
+      "documents": {
+        "D01": "1"
+      },
+      "id": "Q2",
+      "basis": {
+        "document_id": "B2",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "{\"actor\":\"party\",\"address\":\"r2@example.invalid\",\"capacity\":\"respondent\",\"document_class\":\"other\",\"documents\":{\"D01\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R2\",\"record\":\"basis\",\"requirement_id\":\"Q2\",\"territory\":\"england-and-wales\"}",
+        "start": 0,
+        "end": 268
+      },
+      "orders": [],
+      "reviewer": "fictional"
+    }
+  ],
+  "attempts": [
+    {
+      "timestamp": "2026-07-01T11:00:00Z",
+      "time_zone": "UTC",
+      "id": "A1",
+      "requirement_id": "Q1",
+      "status": "recorded",
+      "proof": {
+        "document_id": "P1",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "{\"actor\":\"party\",\"address\":\"r1@example.invalid\",\"attempt_id\":\"A1\",\"capacity\":\"respondent\",\"document_class\":\"other\",\"documents\":{\"D01\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R1\",\"record\":\"proof\",\"requirement_id\":\"Q1\",\"territory\":\"england-and-wales\",\"time_zone\":\"UTC\",\"timestamp\":\"2026-07-01T11:00:00Z\"}",
+        "start": 0,
+        "end": 339
+      },
+      "receipt": null,
+      "challenges": []
+    }
+  ],
+  "snapshot_sha256": "e1bccf80e709850f6010f65771e600d97c970008c10c4dea87edae8fe4ad505a"
+}

@@ -1,0 +1,14 @@
+{
+  "category": "C02",
+  "day": "2026-10-01",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "domestic_step",
+    "trigger": "issue",
+    "extension": false
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

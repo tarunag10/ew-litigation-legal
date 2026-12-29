@@ -1,0 +1,1350 @@
+{
+  "D01": {
+    "id": "D01",
+    "title": "Part 8 route memo",
+    "version": 1,
+    "workflows": [
+      "W01"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Assess whether the dispute can be framed as a single question on the supplied record.",
+    "sections": [
+      "Instructions",
+      "issue",
+      "enabling provision",
+      "dispute assessment",
+      "court",
+      "evidence",
+      "alternatives",
+      "recommendation"
+    ],
+    "control": "Material dispute cannot be suppressed",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D02": {
+    "id": "D02",
+    "title": "Intake note",
+    "version": 1,
+    "workflows": [
+      "W04"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Record the instruction and allocate the next checks.",
+    "sections": [
+      "Identity",
+      "authority",
+      "scope",
+      "funding",
+      "conflicts",
+      "urgency",
+      "missing records",
+      "owner"
+    ],
+    "control": "Unverified capacity remains open",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D03": {
+    "id": "D03",
+    "title": "Letter before claim",
+    "version": 1,
+    "workflows": [
+      "W04"
+    ],
+    "actor": "case_team",
+    "audience": "opponent",
+    "opening": "Please consider the following claim and respond to each disputed item.",
+    "sections": [
+      "Parties",
+      "facts",
+      "obligation",
+      "breach",
+      "loss",
+      "documents",
+      "response request",
+      "ADR"
+    ],
+    "control": "No invented protocol period",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D04": {
+    "id": "D04",
+    "title": "Pre-action response",
+    "version": 1,
+    "workflows": [
+      "W04"
+    ],
+    "actor": "case_team",
+    "audience": "opponent",
+    "opening": "We respond to the allegations as follows.",
+    "sections": [
+      "Allegation schedule",
+      "attributed response",
+      "documents",
+      "disputed quantum",
+      "proposals"
+    ],
+    "control": "Silence is not an admission",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D05": {
+    "id": "D05",
+    "title": "Part 8 question and relief schedule",
+    "version": 1,
+    "workflows": [
+      "W01"
+    ],
+    "actor": "case_team",
+    "audience": "court",
+    "opening": "The applicant asks the court to determine the question below on the material identified in this schedule.",
+    "sections": [
+      "Court",
+      "applicant",
+      "respondents",
+      "concise question",
+      "declarations",
+      "alternatives",
+      "exhibits"
+    ],
+    "control": "No added cause of action",
+    "style": "numbered",
+    "confidentiality": "recipient_specific"
+  },
+  "D06": {
+    "id": "D06",
+    "title": "Particulars of claim",
+    "version": 1,
+    "workflows": [
+      "W05",
+      "W08"
+    ],
+    "actor": "case_team",
+    "audience": "court",
+    "opening": "The claimant advances the following case.",
+    "sections": [
+      "Parties",
+      "jurisdiction",
+      "material facts",
+      "duty",
+      "breach",
+      "causation",
+      "loss",
+      "remedy",
+      "verification"
+    ],
+    "control": "Unsupported loss or interest withheld",
+    "style": "numbered",
+    "confidentiality": "recipient_specific"
+  },
+  "D07": {
+    "id": "D07",
+    "title": "Defence",
+    "version": 1,
+    "workflows": [
+      "W06"
+    ],
+    "actor": "case_team",
+    "audience": "court",
+    "opening": "The defendant responds to the pleaded case by paragraph.",
+    "sections": [
+      "Pleaded paragraph",
+      "admit or deny or require proof",
+      "reasons",
+      "alternative case",
+      "relief"
+    ],
+    "control": "Require express admission authority",
+    "style": "numbered",
+    "confidentiality": "recipient_specific"
+  },
+  "D08": {
+    "id": "D08",
+    "title": "Reply",
+    "version": 1,
+    "workflows": [
+      "W01",
+      "W06"
+    ],
+    "actor": "case_team",
+    "audience": "court",
+    "opening": "The following response is limited to the identified point.",
+    "sections": [
+      "Defence point",
+      "necessary response",
+      "source",
+      "factual dispute",
+      "procedural basis"
+    ],
+    "control": "Distinguish Part 8 reply evidence from Part 7 pleading",
+    "style": "numbered",
+    "confidentiality": "recipient_specific"
+  },
+  "D09": {
+    "id": "D09",
+    "title": "Quantum schedule",
+    "version": 1,
+    "workflows": [
+      "W04",
+      "W05",
+      "W08"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Reconcile each item against a single source entry and record any reduction separately.",
+    "sections": [
+      "Head",
+      "date",
+      "basis",
+      "currency",
+      "supporting item",
+      "credit",
+      "mitigation",
+      "subtotal",
+      "interest"
+    ],
+    "control": "No duplicate claim or silent credit",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D10": {
+    "id": "D10",
+    "title": "Service covering letter",
+    "version": 1,
+    "workflows": [
+      "W01",
+      "W05"
+    ],
+    "actor": "case_team",
+    "audience": "recipient",
+    "opening": "Please refer to the documents listed below. Please direct any queries to the contact given here.",
+    "sections": [
+      "Recipient",
+      "capacity",
+      "reference",
+      "exact enclosures",
+      "proposed method",
+      "contact"
+    ],
+    "control": "No assertion of prior valid service",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D11": {
+    "id": "D11",
+    "title": "Counterclaim or additional claim",
+    "version": 1,
+    "workflows": [
+      "W06"
+    ],
+    "actor": "case_team",
+    "audience": "court",
+    "opening": "The additional claimant seeks relief against the named party on the following basis.",
+    "sections": [
+      "Parties",
+      "procedural basis",
+      "facts",
+      "cause",
+      "loss",
+      "relief",
+      "permission"
+    ],
+    "control": "No relief against an unnamed party",
+    "style": "numbered",
+    "confidentiality": "recipient_specific"
+  },
+  "D12": {
+    "id": "D12",
+    "title": "Draft order",
+    "version": 1,
+    "workflows": [
+      "W01",
+      "W07"
+    ],
+    "actor": "case_team",
+    "audience": "court",
+    "opening": "The applicant proposes the following terms for the court’s consideration.",
+    "sections": [
+      "Court",
+      "claim",
+      "parties",
+      "recitals",
+      "operative paragraphs",
+      "responsible person",
+      "time",
+      "costs"
+    ],
+    "control": "Proposed terms never described as made",
+    "style": "numbered",
+    "confidentiality": "recipient_specific"
+  },
+  "D13": {
+    "id": "D13",
+    "title": "Witness statement",
+    "version": 1,
+    "workflows": [
+      "W07",
+      "W13"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Prepare the witness account from the identified sources. Return the proposed account to the witness for correction.",
+    "sections": [
+      "Witness identity",
+      "basis of knowledge",
+      "chronology",
+      "attributed information",
+      "exhibits",
+      "verification"
+    ],
+    "control": "No unconfirmed first-person recollection",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D14": {
+    "id": "D14",
+    "title": "Application support note",
+    "version": 1,
+    "workflows": [
+      "W01",
+      "W07"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Set out the basis for an application and include the strongest contrary material.",
+    "sections": [
+      "Jurisdiction",
+      "power",
+      "relief",
+      "evidence",
+      "notice",
+      "urgency",
+      "adverse points",
+      "draft terms"
+    ],
+    "control": "No automatic without-notice conclusion",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D15": {
+    "id": "D15",
+    "title": "Restoration options",
+    "version": 1,
+    "workflows": [
+      "W02"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Compare the available restoration routes before selecting an application.",
+    "sections": [
+      "Company history",
+      "applicant",
+      "alternatives",
+      "assets",
+      "standing",
+      "limitations",
+      "authority contacts"
+    ],
+    "control": "Do not assume administrative eligibility",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D16": {
+    "id": "D16",
+    "title": "Restoration evidence",
+    "version": 1,
+    "workflows": [
+      "W02"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Record the evidence available for each part of the proposed restoration case.",
+    "sections": [
+      "Dissolution",
+      "applicant knowledge",
+      "reason",
+      "purpose",
+      "assets",
+      "notices",
+      "conditions",
+      "exhibits"
+    ],
+    "control": "No invented non-objection",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D17": {
+    "id": "D17",
+    "title": "Restoration follow-up",
+    "version": 1,
+    "workflows": [
+      "W02"
+    ],
+    "actor": "case_team",
+    "audience": "registrar",
+    "opening": "Please confirm the position on the register and identify any further material required for this matter.",
+    "sections": [
+      "Order reference",
+      "copy",
+      "delivery channel",
+      "conditions",
+      "receipt",
+      "register check"
+    ],
+    "control": "No restoration assertion from order alone",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D18": {
+    "id": "D18",
+    "title": "Charge chronology",
+    "version": 1,
+    "workflows": [
+      "W03"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Keep the instrument date, completion, attempted delivery and register outcome distinct.",
+    "sections": [
+      "Instrument",
+      "execution",
+      "creation candidates",
+      "delivery",
+      "rejection",
+      "correction",
+      "competing entries"
+    ],
+    "control": "Do not conflate receipt and registration",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D19": {
+    "id": "D19",
+    "title": "Charge extension evidence",
+    "version": 1,
+    "workflows": [
+      "W03"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Identify who can give evidence on each issue and retain the evidence against the proposed relief.",
+    "sections": [
+      "Capacity",
+      "security",
+      "cause of delay",
+      "alternative grounds",
+      "prejudice",
+      "adverse facts",
+      "exhibits"
+    ],
+    "control": "No invented explanation for delay",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D20": {
+    "id": "D20",
+    "title": "Charge order proposal",
+    "version": 1,
+    "workflows": [
+      "W03"
+    ],
+    "actor": "case_team",
+    "audience": "court",
+    "opening": "The applicant proposes these terms for consideration, subject to the court’s determination.",
+    "sections": [
+      "Company",
+      "charge identity",
+      "statutory relief",
+      "proposed period",
+      "terms",
+      "costs"
+    ],
+    "control": "No guaranteed security priority",
+    "style": "numbered",
+    "confidentiality": "recipient_specific"
+  },
+  "D21": {
+    "id": "D21",
+    "title": "Registrar delivery letter",
+    "version": 1,
+    "workflows": [
+      "W03"
+    ],
+    "actor": "case_team",
+    "audience": "registrar",
+    "opening": "Please confirm which documents, if any, you have received and advise whether you require anything further.",
+    "sections": [
+      "Order",
+      "particulars",
+      "instrument",
+      "required fee evidence",
+      "recipient and confirmation request"
+    ],
+    "control": "Do not claim acceptance",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D22": {
+    "id": "D22",
+    "title": "Interim relief checklist",
+    "version": 1,
+    "workflows": [
+      "W07"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Determine what can be put before the court today and what needs further instructions.",
+    "sections": [
+      "Urgency",
+      "merits issues",
+      "evidence",
+      "candour",
+      "notice",
+      "return date and possible undertakings"
+    ],
+    "control": "No authority to give an undertaking",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D23": {
+    "id": "D23",
+    "title": "Contract issues matrix",
+    "version": 1,
+    "workflows": [
+      "W08"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Compare performance with the exact operative clause and address the competing interpretation.",
+    "sections": [
+      "Operative version",
+      "clause",
+      "construction",
+      "obligation",
+      "performance",
+      "remedy and contrary case"
+    ],
+    "control": "Superseded clause excluded",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D24": {
+    "id": "D24",
+    "title": "Commercial merits note",
+    "version": 1,
+    "workflows": [
+      "W08"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Assess the commercial position alongside the evidential gaps.",
+    "sections": [
+      "Forum",
+      "issues",
+      "evidence for and against",
+      "remedies",
+      "caps",
+      "exposure",
+      "ADR and next action"
+    ],
+    "control": "Inconsistent forum terms block conclusion",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D25": {
+    "id": "D25",
+    "title": "Property chronology",
+    "version": 1,
+    "workflows": [
+      "W09",
+      "W10"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Trace the right to occupy independently of the register entries.",
+    "sections": [
+      "Title",
+      "occupation",
+      "agreement",
+      "amendments",
+      "notices",
+      "payments and possession events"
+    ],
+    "control": "Separate ownership and occupation",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D26": {
+    "id": "D26",
+    "title": "Arrears and possession schedule",
+    "version": 1,
+    "workflows": [
+      "W09"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Reconcile the account by period with credits and disputed sums shown separately.",
+    "sections": [
+      "Period",
+      "liability",
+      "charge",
+      "payment",
+      "credit",
+      "disputed sum",
+      "evidence and running balance"
+    ],
+    "control": "No double-counted payment",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D27": {
+    "id": "D27",
+    "title": "Business tenancy note",
+    "version": 1,
+    "workflows": [
+      "W10"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Identify the relevant landlord and resolve authority before taking a position on renewal.",
+    "sections": [
+      "Competent landlord",
+      "term",
+      "occupation",
+      "protection",
+      "notices",
+      "valuation",
+      "renewal and risks"
+    ],
+    "control": "Conflict in landlord authority escalated",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D28": {
+    "id": "D28",
+    "title": "Boundary or covenant brief",
+    "version": 1,
+    "workflows": [
+      "W10"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Compare the documentary and physical evidence before proposing a boundary position.",
+    "sections": [
+      "Instruments",
+      "plans",
+      "physical evidence",
+      "competing readings",
+      "expert need",
+      "remedy"
+    ],
+    "control": "No precise boundary inferred solely from a general plan",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D29": {
+    "id": "D29",
+    "title": "Debt reconciliation",
+    "version": 1,
+    "workflows": [
+      "W04",
+      "W11"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Reconcile the debt to the ledger and isolate the part that remains disputed.",
+    "sections": [
+      "Invoices",
+      "agreement",
+      "delivery",
+      "credits",
+      "payments",
+      "disputed debt",
+      "remaining sum"
+    ],
+    "control": "Disputed debt separately labelled",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D30": {
+    "id": "D30",
+    "title": "Insolvency suitability memo",
+    "version": 1,
+    "workflows": [
+      "W11"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Test the debt evidence and document alternatives before any specialist recommendation.",
+    "sections": [
+      "Debtor status",
+      "debt basis",
+      "disputes",
+      "alternatives",
+      "restrictions",
+      "consequences",
+      "specialist instructions"
+    ],
+    "control": "No automatic petition recommendation",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D31": {
+    "id": "D31",
+    "title": "Petition evidence index",
+    "version": 1,
+    "workflows": [
+      "W11"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Match each item in the proposed petition pack to the debtor and the relevant proceeding.",
+    "sections": [
+      "Creditor",
+      "debtor",
+      "debt",
+      "service",
+      "searches",
+      "status",
+      "objections and hearing"
+    ],
+    "control": "Wrong entity stops pack",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D32": {
+    "id": "D32",
+    "title": "Preservation instructions",
+    "version": 1,
+    "workflows": [
+      "W12"
+    ],
+    "actor": "case_team",
+    "audience": "custodian",
+    "opening": "Please preserve potentially relevant material and confirm the steps taken for each system.",
+    "sections": [
+      "Scope",
+      "custodians",
+      "systems",
+      "date range",
+      "suspension request",
+      "record of responses"
+    ],
+    "control": "No claim that deletion stopped without evidence",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D33": {
+    "id": "D33",
+    "title": "Disclosure plan",
+    "version": 1,
+    "workflows": [
+      "W12"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Propose a proportionate search plan and record coverage gaps separately.",
+    "sections": [
+      "Applicable regime",
+      "issues",
+      "repositories",
+      "search terms",
+      "proportionality",
+      "limitations",
+      "timetable"
+    ],
+    "control": "Missing custodian remains visible",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D34": {
+    "id": "D34",
+    "title": "Privilege review register",
+    "version": 1,
+    "workflows": [
+      "W12"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Keep this register confined to the review team. Identify each decision by reference without reproducing the underlying advice.",
+    "sections": [
+      "Restricted ID",
+      "category",
+      "basis",
+      "reviewer",
+      "release status",
+      "redaction check"
+    ],
+    "control": "No privileged substance in external index",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D35": {
+    "id": "D35",
+    "title": "Exhibit schedule",
+    "version": 1,
+    "workflows": [
+      "W13"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Match every exhibit label to a specific version and location.",
+    "sections": [
+      "Witness",
+      "label",
+      "version",
+      "original location",
+      "bundle pages and gaps"
+    ],
+    "control": "Duplicate labels block finalisation",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D36": {
+    "id": "D36",
+    "title": "Expert instruction letter",
+    "version": 1,
+    "workflows": [
+      "W13"
+    ],
+    "actor": "case_team",
+    "audience": "expert",
+    "opening": "Please give your independent opinion and explain any limits on the conclusions you can draw.",
+    "sections": [
+      "Permission",
+      "discipline",
+      "scope",
+      "agreed and disputed facts",
+      "questions",
+      "materials",
+      "date"
+    ],
+    "control": "Do not suggest desired opinion",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D37": {
+    "id": "D37",
+    "title": "Expert questions schedule",
+    "version": 1,
+    "workflows": [
+      "W13"
+    ],
+    "actor": "case_team",
+    "audience": "expert",
+    "opening": "Please clarify the following passage and identify the assumptions on which it depends.",
+    "sections": [
+      "Report paragraph",
+      "issue",
+      "clarification sought",
+      "timing and authority"
+    ],
+    "control": "New evidence request flagged separately",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D38": {
+    "id": "D38",
+    "title": "Chronology",
+    "version": 1,
+    "workflows": [
+      "W14"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Preserve the precision of each source and distinguish date conflicts from uncertain recollection.",
+    "sections": [
+      "Date and precision",
+      "event",
+      "status",
+      "citations",
+      "conflict and significance"
+    ],
+    "control": "No unsupported year",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D39": {
+    "id": "D39",
+    "title": "List of issues",
+    "version": 1,
+    "workflows": [
+      "W14"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Separate common ground from the questions requiring determination.",
+    "sections": [
+      "Agreed background",
+      "factual disputes",
+      "legal issues",
+      "burden questions and evidence map"
+    ],
+    "control": "Agreement must be sourced",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D40": {
+    "id": "D40",
+    "title": "Skeleton argument",
+    "version": 1,
+    "workflows": [
+      "W14"
+    ],
+    "actor": "case_team",
+    "audience": "court",
+    "opening": "The following submissions are made for the hearing.",
+    "sections": [
+      "Relief",
+      "introduction",
+      "procedural history",
+      "issues",
+      "submissions",
+      "authorities",
+      "adverse cases",
+      "conclusion"
+    ],
+    "control": "Unsupported citation blocks relevant section",
+    "style": "numbered",
+    "confidentiality": "recipient_specific"
+  },
+  "D41": {
+    "id": "D41",
+    "title": "Bundle index",
+    "version": 1,
+    "workflows": [
+      "W14"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Check the navigation targets against the paginated bundle before release.",
+    "sections": [
+      "Section",
+      "date",
+      "document",
+      "version",
+      "continuous range",
+      "bookmark and hyperlink"
+    ],
+    "control": "Missing or inaccessible page flagged",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D42": {
+    "id": "D42",
+    "title": "Hearing attendance note",
+    "version": 1,
+    "workflows": [
+      "W14"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Record what happened at the hearing and distinguish the note from the formal record.",
+    "sections": [
+      "Attendees",
+      "matters heard",
+      "oral directions",
+      "reserved matters",
+      "costs",
+      "follow-up and sealed order check"
+    ],
+    "control": "Do not convert oral note into sealed terms",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D43": {
+    "id": "D43",
+    "title": "Open settlement letter",
+    "version": 1,
+    "workflows": [
+      "W15"
+    ],
+    "actor": "case_team",
+    "audience": "opponent",
+    "opening": "We invite you to consider the following open proposal.",
+    "sections": [
+      "Mandate",
+      "open proposal",
+      "terms",
+      "timing and contact"
+    ],
+    "control": "No protected negotiation history",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D44": {
+    "id": "D44",
+    "title": "Part 36 review draft",
+    "version": 1,
+    "workflows": [
+      "W15"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Review the proposed offer against the live instructions and the applicable procedural requirements.",
+    "sections": [
+      "Scope",
+      "monetary terms",
+      "costs",
+      "period",
+      "service",
+      "conditions and approval"
+    ],
+    "control": "No compliance claim from heading alone",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D45": {
+    "id": "D45",
+    "title": "Consent order",
+    "version": 1,
+    "workflows": [
+      "W15"
+    ],
+    "actor": "case_team",
+    "audience": "court",
+    "opening": "The following terms are proposed for approval.",
+    "sections": [
+      "Parties",
+      "agreed recitals",
+      "operative relief",
+      "time",
+      "costs",
+      "signatures and approval"
+    ],
+    "control": "No deemed agreement from silence",
+    "style": "numbered",
+    "confidentiality": "recipient_specific"
+  },
+  "D46": {
+    "id": "D46",
+    "title": "Tomlin order and schedule",
+    "version": 1,
+    "workflows": [
+      "W15"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Keep the procedural terms separate from the private settlement schedule.",
+    "sections": [
+      "Procedural order",
+      "separate private schedule",
+      "obligations",
+      "defaults",
+      "costs and permitted audience"
+    ],
+    "control": "Schedule omitted from open circulation unless authorised",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D47": {
+    "id": "D47",
+    "title": "Costs budget preparation",
+    "version": 1,
+    "workflows": [
+      "W16"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Allocate each entry once and record the assumption behind the estimate.",
+    "sections": [
+      "Phases",
+      "incurred amounts",
+      "assumptions",
+      "future work",
+      "contingencies and totals"
+    ],
+    "control": "Double allocation fails reconciliation",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D48": {
+    "id": "D48",
+    "title": "Summary costs worksheet",
+    "version": 1,
+    "workflows": [
+      "W16"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Reconcile the hearing work to dated entries and supporting invoices.",
+    "sections": [
+      "Hearing",
+      "staff",
+      "time",
+      "rates",
+      "expenses",
+      "tax",
+      "totals and source ledger"
+    ],
+    "control": "No unsupported rate",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D49": {
+    "id": "D49",
+    "title": "Assessment objections",
+    "version": 1,
+    "workflows": [
+      "W16"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Identify the precise bill item and the basis of the alternative figure.",
+    "sections": [
+      "Bill item",
+      "objection",
+      "legal basis",
+      "alternative amount",
+      "reply and balance"
+    ],
+    "control": "No omission of disputed items",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D50": {
+    "id": "D50",
+    "title": "Judgment reconciliation",
+    "version": 1,
+    "workflows": [
+      "W17"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Reconcile the amounts in the order against receipts to the review date.",
+    "sections": [
+      "Order",
+      "principal",
+      "costs",
+      "interest basis",
+      "receipts",
+      "credits and balance as of date"
+    ],
+    "control": "Do not add underlying debt twice",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D51": {
+    "id": "D51",
+    "title": "Enforcement options",
+    "version": 1,
+    "workflows": [
+      "W17"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Identify practical recovery routes and the conditions that might prevent their use.",
+    "sections": [
+      "Debtor",
+      "assets",
+      "priority",
+      "stays",
+      "eligibility",
+      "cost and proportionality"
+    ],
+    "control": "Stay suspends affected option",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D52": {
+    "id": "D52",
+    "title": "Permission and appeal advice",
+    "version": 1,
+    "workflows": [
+      "W18"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Separate the decision from subsequent sealing and identify urgent protective steps.",
+    "sections": [
+      "Decision",
+      "reasons",
+      "destination",
+      "permission",
+      "timing",
+      "grounds",
+      "remedy and stay"
+    ],
+    "control": "Sealing date cannot silently replace decision",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D53": {
+    "id": "D53",
+    "title": "Grounds of appeal",
+    "version": 1,
+    "workflows": [
+      "W18"
+    ],
+    "actor": "case_team",
+    "audience": "court",
+    "opening": "The appellant advances the following ground on the existing record.",
+    "sections": [
+      "Numbered error",
+      "challenged passage",
+      "material effect",
+      "authority and order sought"
+    ],
+    "control": "No unsupported new evidence",
+    "style": "numbered",
+    "confidentiality": "recipient_specific"
+  },
+  "D54": {
+    "id": "D54",
+    "title": "Public law triage",
+    "version": 1,
+    "workflows": [
+      "W18"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Identify the decision and escalate time sensitivity before selecting a remedy.",
+    "sections": [
+      "Decision",
+      "decision maker",
+      "standing",
+      "alternatives",
+      "urgency",
+      "proposed grounds and relief"
+    ],
+    "control": "Shorter route or urgent need escalated",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D55": {
+    "id": "D55",
+    "title": "Missing evidence request",
+    "version": 1,
+    "workflows": [
+      "W01",
+      "W19"
+    ],
+    "actor": "case_team",
+    "audience": "client",
+    "opening": "Please help us complete the record for your matter.",
+    "sections": [
+      "Recipient",
+      "neutral context",
+      "precise missing items",
+      "secure return method and contact"
+    ],
+    "control": "No internal advice, concession or fabricated deadline",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D56": {
+    "id": "D56",
+    "title": "Court update",
+    "version": 1,
+    "workflows": [
+      "W19"
+    ],
+    "actor": "case_team",
+    "audience": "court",
+    "opening": "We write to request an update on the following proceedings.",
+    "sections": [
+      "Court",
+      "claim number",
+      "parties",
+      "verified history",
+      "outstanding point",
+      "proportionate request",
+      "enclosures"
+    ],
+    "control": "No unsupported filing assertion",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D57": {
+    "id": "D57",
+    "title": "Client progress report",
+    "version": 1,
+    "workflows": [
+      "W19"
+    ],
+    "actor": "case_team",
+    "audience": "client",
+    "opening": "We are writing to update you on your case.",
+    "sections": [
+      "Objective",
+      "completed work",
+      "present risks",
+      "decisions required",
+      "next steps",
+      "timing and costs"
+    ],
+    "control": "Pending review never described as completion",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D58": {
+    "id": "D58",
+    "title": "Counsel instructions",
+    "version": 1,
+    "workflows": [
+      "W19"
+    ],
+    "actor": "case_team",
+    "audience": "counsel",
+    "opening": "Please advise on the following issues and identify any further material needed.",
+    "sections": [
+      "Scope",
+      "parties",
+      "summary",
+      "issues",
+      "contrary evidence",
+      "advice sought",
+      "bundle and urgency"
+    ],
+    "control": "Only permitted materials passed",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  },
+  "D59": {
+    "id": "D59",
+    "title": "Handover and actions",
+    "version": 1,
+    "workflows": [
+      "W19"
+    ],
+    "actor": "case_team",
+    "audience": "team",
+    "opening": "Allocate the outstanding work and identify who will confirm completion.",
+    "sections": [
+      "Open issues",
+      "evidence gaps",
+      "dependencies",
+      "deadlines",
+      "named owners and decision log"
+    ],
+    "control": "No hidden blocker on handover",
+    "style": "numbered",
+    "confidentiality": "restricted"
+  },
+  "D60": {
+    "id": "D60",
+    "title": "Closing letter and checklist",
+    "version": 1,
+    "workflows": [
+      "W19"
+    ],
+    "actor": "case_team",
+    "audience": "client",
+    "opening": "We summarise the outcome and the steps to keep under review.",
+    "sections": [
+      "Outcome",
+      "remaining obligations",
+      "money",
+      "originals",
+      "retention",
+      "review options and contact"
+    ],
+    "control": "Open undertaking prevents closure",
+    "style": "letter",
+    "confidentiality": "recipient_specific"
+  }
+}

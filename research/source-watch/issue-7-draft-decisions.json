@@ -1,0 +1,32 @@
+[
+  {
+    "source_id": "CPR6",
+    "previous": "4033adb80cda4ff1eb5ab629500d0ca8508cd7ef00b4ad2c3f920c3cbb38b3a6",
+    "observed": "314b73b7ac6b9427c10055bb0130a0d81fc4d40f885a88d6cabcba86c6060753",
+    "observed_on": "2026-12-21",
+    "reviewer": "AI research preparation only; qualified practitioner review pending",
+    "reviewed_on": "2026-12-22",
+    "evidence": "Preliminary AI research only; qualified practitioner review pending. GitHub Actions run 50832914225 artifact 17452022208 review-queue.json; https://github.com/tarunag10/ew-litigation-legal/actions/runs/50832914225 ; https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part06 ; no matching historical page text recovered, cause unclassified.",
+    "affected_rules": [
+      "CPR 6.2",
+      "CPR 6.14",
+      "CPR 6.26",
+      "CPR 7.5",
+      "CPR 8.3 and 8.5"
+    ],
+    "decision": "pending"
+  },
+  {
+    "source_id": "EX50",
+    "previous": "851dd964c1eef39ef07d6b50a24cfa1d90c7a37bc4ccbc774b12b1e574b1da69",
+    "observed": "31146749e4739fe96b1c05fa0ee22f3b17d47a872d752e830c64421289559331",
+    "observed_on": "2026-12-21",
+    "reviewer": "AI research preparation only; qualified practitioner review pending",
+    "reviewed_on": "2026-12-22",
+    "evidence": "Preliminary AI research only; qualified practitioner review pending. GitHub Actions run 50832914225 artifact 17452022208 review-queue.json; https://github.com/tarunag10/ew-litigation-legal/actions/runs/50832914225 ; https://www.gov.uk/government/publications/fees-in-the-civil-and-family-courts-main-fees-ex50 ; 18 December history describes family guidance; selected civil fee rows independently compared with 3 November archive, cause unclassified.",
+    "affected_rules": [
+      "Civil Proceedings Fees Order 2008 Schedule 1 fees 1.5, 3.5, 3.11 and 3.12"
+    ],
+    "decision": "pending"
+  }
+]

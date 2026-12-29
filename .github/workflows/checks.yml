@@ -17,9 +17,28 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -m pip install -r requirements-schema.txt -r requirements-pdf-test.txt
+      - run: python -m pip install -r requirements-vault.txt -r requirements-schema.txt -r requirements-pdf-test.txt
+      - name: Install offline English OCR for the mixed-page regression
+        if: matrix.python-version == '3.12'
+        run: |
+          if ! command -v tesseract >/dev/null || ! tesseract --list-langs | grep -qx eng; then
+            sudo apt-get update -qq
+            sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
+          fi
+          tesseract --list-langs | grep -qx eng
       - run: python -m unittest discover -s schema_tests -v
       - run: python -m unittest discover -s tests -v
       - run: python -m src.matter examples/matter-synthetic.json
       - run: python -m src.workflow part8
       - run: python -m src.team part8
+      - name: Public litigation evaluation controls
+        run: |
+          python docs/build/check_plan.py
+          python -m src.legal_eval controls
+          python -m src.clock_eval
+          python -m src.docket_eval
+          python -m src.citation_eval
+          python -m src.contract_eval
+      - name: Exercise desktop case review on a virtual display
+        if: matrix.python-version == '3.12'
+        run: xvfb-run -a python -m unittest discover -s app_tests -v

@@ -1,0 +1,15 @@
+{
+  "category": "C12",
+  "day": "2026-10-01",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "ordinary_charge",
+    "trigger": "charge_created",
+    "standard_regime": true,
+    "extended": false
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

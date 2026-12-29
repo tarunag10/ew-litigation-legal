@@ -1,0 +1,19 @@
+[
+  {
+    "id": "intake",
+    "status": "human_reviewed",
+    "basis": "Fictional order inventoried for testing only",
+    "reviewer": "Synthetic reviewer",
+    "evidence_ids": ["D01"],
+    "anchors": [
+      {
+        "document_id": "D01",
+        "document_version": "1",
+        "locator": "paragraph 1",
+        "quote": "hearing listed for 15 January 2027 at 10:00",
+        "start": 17,
+        "end": 60
+      }
+    ]
+  }
+]

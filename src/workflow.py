@@ -25,7 +25,7 @@ def review_stages(route, records, known_evidence_ids, task="full"):
         required = set(data['task_requirements'][task])
         if not isinstance(records, list) or not isinstance(known_evidence_ids, list):
             raise ValueError('stage records and evidence IDs must be arrays')
-        if not all(isinstance(x, str) and x for x in known_evidence_ids):
+        if not all(isinstance(x, str) and x.strip() for x in known_evidence_ids) or len(set(known_evidence_ids)) != len(known_evidence_ids):
             raise ValueError('invalid evidence IDs')
         known = set(known_evidence_ids)
         errors, unresolved, by_id = [], [], {}
@@ -59,7 +59,7 @@ def review_stages(route, records, known_evidence_ids, task="full"):
                     errors.append('missing basis: ' + stage)
                 if status == 'human_reviewed':
                     evidence = entry.get('evidence_ids')
-                    if not isinstance(evidence, list) or not evidence or any(not isinstance(x, str) or x not in known for x in evidence):
+                    if not isinstance(evidence, list) or not evidence or any(not isinstance(x, str) or x not in known for x in evidence) or len(set(evidence)) != len(evidence):
                         errors.append('missing or unknown evidence: ' + stage)
         for stage in expected:
             if stage not in by_id and stage in required:
@@ -101,12 +101,11 @@ def validate_case_workflow(graph, records, task="full"):
                 if not isinstance(anchor, dict) or not {'document_id', 'locator', 'quote'} <= set(anchor) or set(anchor) - {'document_id', 'locator', 'quote', 'document_version', 'start', 'end'}:
                     errors.append('invalid stage anchor: ' + str(stage_id))
                     continue
-                ident, quote, locator = anchor['document_id'], anchor['quote'], anchor['locator']
+                ident = anchor['document_id']
                 if not isinstance(ident, str) or ident not in documents or ident not in ids:
                     errors.append('unknown stage document: ' + str(stage_id))
                     continue
                 seen.add(ident)
-                doc = documents[ident]
                 ae, ab = validate_anchor(anchor, documents, matter.get('matter_id'))
                 errors.extend('stage ' + str(stage_id) + ': ' + x for x in ae)
                 blockers.extend('stage ' + str(stage_id) + ': ' + x for x in ab)

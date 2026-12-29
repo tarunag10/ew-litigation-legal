@@ -3,7 +3,7 @@ import copy
 import json
 import unittest
 from pathlib import Path
-import rfc3339_validator  # Required: jsonschema otherwise silently skips date-time validation.
+import rfc3339_validator  # noqa: F401 - required: jsonschema otherwise silently skips date-time validation.
 
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
@@ -34,6 +34,34 @@ def validator(name):
 
 
 class SchemaExamples(unittest.TestCase):
+    def test_matrix_and_order_examples(self):
+        schema = validator('service-matrix-v3.json')
+        row = read('examples/workspace-matrix-v3.json')
+        schema.validate(row)
+        row.pop('inventory')
+        self.assertFalse(schema.is_valid(row))
+        v2 = validator('case-v2.json')
+        case = read('examples/order-case.json')
+        v2.validate(case)
+        case['graph']['matter']['route']='part7'
+        v2.validate(case)
+        self.assertTrue(validate_case(case)['valid'])
+
+    def test_exhibit_schema_and_integrity(self):
+        from src.workspace import intake
+        case = read('examples/workspace-case-synthetic.json')
+        item = intake.build('SYN-001',b'Fictional order','text',dict(document_id='X',version='one',
+                            privilege='internal',origin='Fictional order',received='2026-12-23',expected=1))
+        case['graph']['matter']['documents'].append(item)
+        case['exhibit_reviews'] = [dict(actor='Reader',reason='Compare',supersedes=None,outcome='checked',
+                                        anchors=intake.search(case,'Fictional order')['hits'])]
+        self.assertTrue(validator('case-v2.json').is_valid(case))
+        self.assertTrue(validate_case(case)['valid'])
+        item['intake']['size'] = -1
+        self.assertFalse(validator('case-v2.json').is_valid(case))
+        self.assertFalse(validate_case(case)['valid'])
+
+
     def test_rule_version_and_event_date_contract(self):
         case = read('examples/case-v2-synthetic.json')
         matter = case['graph']['matter']

@@ -1,0 +1,827 @@
+{
+  "schema_version": 1,
+  "intake": [
+    "instructions",
+    "identity",
+    "capacity",
+    "conflicts",
+    "privilege",
+    "forum",
+    "territory",
+    "urgency",
+    "funding",
+    "operative_orders",
+    "source_currency"
+  ],
+  "workflows": {
+    "W01": {
+      "name": "Part 8 claimant and defendant",
+      "owner": "route lawyer",
+      "actors": [
+        "claimant",
+        "defendant"
+      ],
+      "sequence": "Identify enabling provision, relief, disputed facts and list. Collect issued claim, exhibits, recipients, acknowledgment, evidence, reply and directions.",
+      "adverse": "Missing exhibit or unissued copy. Material facts contested or specialist procedure intervenes. No Part 12 default shortcut.",
+      "products": [
+        "N208",
+        "N210",
+        "N215",
+        "D01",
+        "D05",
+        "D08",
+        "D10",
+        "D12",
+        "D14",
+        "D55",
+        "N210A"
+      ],
+      "checks": {
+        "basis": [
+          "enabling_provision",
+          "relief",
+          "factual_dispute",
+          "specialist_list"
+        ],
+        "evidence": [
+          "issued_claim",
+          "exhibits",
+          "recipients",
+          "acknowledgment",
+          "evidence",
+          "reply",
+          "directions"
+        ]
+      },
+      "product_actors": {
+        "N208": [
+          "claimant"
+        ],
+        "D05": [
+          "claimant"
+        ],
+        "N210": [
+          "defendant"
+        ],
+        "N210A": [
+          "defendant"
+        ]
+      }
+    },
+    "W02": {
+      "name": "Restoration",
+      "owner": "company specialist",
+      "actors": [
+        "applicant",
+        "respondent"
+      ],
+      "sequence": "Confirm number, names, dissolution mechanism, applicant standing, assets, eligibility, venue, relevant authorities, service, order, delivery and register evidence.",
+      "adverse": "Missing dissolution history or similar company name. Former liquidator, different asset territory or adverse response changes route.",
+      "products": [
+        "RT01",
+        "N208",
+        "D15",
+        "D16",
+        "D17"
+      ],
+      "checks": {
+        "basis": [
+          "company_number",
+          "company_names",
+          "dissolution",
+          "applicant_standing",
+          "assets",
+          "eligibility",
+          "venue"
+        ],
+        "evidence": [
+          "authorities",
+          "service",
+          "order",
+          "delivery",
+          "register_confirmation"
+        ]
+      },
+      "product_actors": {
+        "RT01": [
+          "applicant"
+        ],
+        "N208": [
+          "applicant"
+        ]
+      }
+    },
+    "W03": {
+      "name": "Late charge",
+      "owner": "company specialist",
+      "actors": [
+        "applicant",
+        "creditor"
+      ],
+      "sequence": "Classify entity, instrument, creation, delivery attempt, rejection grounds, affected creditors, statutory route, evidence, relief, order terms and re-delivery.",
+      "adverse": "Missing receipt or unrelated charge number. Intervening charge, older regime or correction route.",
+      "products": [
+        "MR01",
+        "D18",
+        "D19",
+        "D20",
+        "D21"
+      ],
+      "checks": {
+        "basis": [
+          "entity",
+          "instrument",
+          "creation",
+          "creditors",
+          "statutory_route"
+        ],
+        "evidence": [
+          "delivery_attempt",
+          "rejection",
+          "evidence",
+          "relief",
+          "order_terms",
+          "redelivery"
+        ]
+      }
+    },
+    "W04": {
+      "name": "Pre-action and ADR",
+      "owner": "dispute lawyer",
+      "actors": [
+        "claimant",
+        "defendant"
+      ],
+      "sequence": "Identify causes, parties, loss, applicable protocol, correspondence, limitation, preservation, response and ADR options.",
+      "adverse": "Unsigned instructions or different transaction. Limitation risk before protocol timetable.",
+      "products": [
+        "D02",
+        "D03",
+        "D04",
+        "D09",
+        "D29"
+      ],
+      "checks": {
+        "basis": [
+          "causes",
+          "parties",
+          "protocol",
+          "limitation"
+        ],
+        "evidence": [
+          "loss",
+          "correspondence",
+          "preservation",
+          "response",
+          "adr_options"
+        ]
+      },
+      "product_actors": {
+        "D03": [
+          "claimant"
+        ],
+        "D04": [
+          "defendant"
+        ]
+      }
+    },
+    "W05": {
+      "name": "Part 7 claimant",
+      "owner": "pleadings lawyer",
+      "actors": [
+        "claimant"
+      ],
+      "sequence": "Check standing, remedy, forum, value, fees, issue route, particulars, loss schedule, service and response.",
+      "adverse": "Missing loss support or similar invoice. Defendant disputes jurisdiction or parties change.",
+      "products": [
+        "N1",
+        "N215",
+        "D06",
+        "D09",
+        "D10",
+        "N510",
+        "N225",
+        "N227",
+        "N235"
+      ],
+      "checks": {
+        "basis": [
+          "standing",
+          "remedy",
+          "forum_selection",
+          "value",
+          "fees",
+          "issue_channel"
+        ],
+        "evidence": [
+          "particulars",
+          "loss_schedule",
+          "service",
+          "response"
+        ]
+      }
+    },
+    "W06": {
+      "name": "Defence and additional claims",
+      "owner": "defence lawyer",
+      "actors": [
+        "defendant"
+      ],
+      "sequence": "Check issued documents, service, jurisdiction, admission authority, allegation response, set-off, counterclaim, other parties and reply.",
+      "adverse": "Missing particulars or response form for wrong claim type. Admission disputed or additional party requires permission.",
+      "products": [
+        "N9",
+        "N9A",
+        "N9B",
+        "N9C",
+        "N9D",
+        "N211",
+        "N213",
+        "D07",
+        "D08",
+        "D11"
+      ],
+      "checks": {
+        "basis": [
+          "issued_pack",
+          "service",
+          "jurisdiction",
+          "admission_instructions"
+        ],
+        "evidence": [
+          "allegations",
+          "set_off",
+          "counterclaim",
+          "other_parties",
+          "reply"
+        ]
+      }
+    },
+    "W07": {
+      "name": "Applications",
+      "owner": "applications lawyer",
+      "actors": [
+        "applicant",
+        "respondent"
+      ],
+      "sequence": "Identify power, order sought, notice, evidence, urgency, draft order, hearing mode and parties. Record return hearing and compliance.",
+      "adverse": "No supporting order or expired draft. Without-notice request, sanctions or undertaking sought.",
+      "products": [
+        "N244",
+        "N16A",
+        "D12",
+        "D13",
+        "D14",
+        "D22"
+      ],
+      "checks": {
+        "basis": [
+          "power",
+          "order_sought",
+          "notice",
+          "application_urgency"
+        ],
+        "evidence": [
+          "supporting_evidence",
+          "draft_order",
+          "hearing_mode",
+          "parties",
+          "return_hearing",
+          "compliance"
+        ]
+      },
+      "product_actors": {
+        "N244": [
+          "applicant"
+        ],
+        "N16A": [
+          "applicant"
+        ]
+      }
+    },
+    "W08": {
+      "name": "Commercial claims",
+      "owner": "commercial lawyer",
+      "actors": [
+        "claimant",
+        "defendant"
+      ],
+      "sequence": "Reconcile operative agreement, amendments, performance, notices, breach, causation, limitation clauses, dispute forum and quantum.",
+      "adverse": "Missing incorporated terms or superseded version. Arbitration, foreign forum or competing cap.",
+      "products": [
+        "D06",
+        "D09",
+        "D23",
+        "D24"
+      ],
+      "checks": {
+        "basis": [
+          "agreement",
+          "amendments",
+          "limitation_clauses",
+          "dispute_forum"
+        ],
+        "evidence": [
+          "performance",
+          "notices",
+          "breach",
+          "causation",
+          "quantum"
+        ]
+      }
+    },
+    "W09": {
+      "name": "Property and possession",
+      "owner": "property lawyer",
+      "actors": [
+        "landlord",
+        "tenant",
+        "owner",
+        "occupier"
+      ],
+      "sequence": "Identify England or Wales, tenure, occupation, parties, title, grounds, notice evidence, ledger, defences and orders.",
+      "adverse": "Missing tenancy or wrong address. Transitional regime, vulnerability, counterclaim or different occupation contract.",
+      "products": [
+        "N5",
+        "N119",
+        "N120",
+        "N121",
+        "N11",
+        "D25",
+        "D26",
+        "N11M",
+        "N11R"
+      ],
+      "checks": {
+        "basis": [
+          "territory_regime",
+          "tenure",
+          "occupation",
+          "parties",
+          "title",
+          "grounds"
+        ],
+        "evidence": [
+          "notice_evidence",
+          "ledger",
+          "defences",
+          "orders"
+        ]
+      },
+      "product_actors": {
+        "N5": [
+          "landlord",
+          "owner"
+        ],
+        "N119": [
+          "landlord",
+          "owner"
+        ],
+        "N120": [
+          "landlord",
+          "owner"
+        ],
+        "N121": [
+          "landlord",
+          "owner"
+        ],
+        "N11": [
+          "tenant",
+          "occupier",
+          "owner"
+        ],
+        "N11R": [
+          "tenant",
+          "occupier",
+          "owner"
+        ],
+        "N11M": [
+          "tenant",
+          "occupier",
+          "owner"
+        ]
+      }
+    },
+    "W10": {
+      "name": "Business tenancy and property disputes",
+      "owner": "property lawyer",
+      "actors": [
+        "landlord",
+        "tenant",
+        "owner",
+        "occupier"
+      ],
+      "sequence": "Establish landlord chain, title, authority, protection, exclusions, term, notices, service, relief, valuation and forum. Branch for forfeiture, boundary and covenant issues.",
+      "adverse": "Lease plan absent or draft lease only. Conflicting directorship, disputed waiver or headlease expiry.",
+      "products": [
+        "D25",
+        "D27",
+        "D28"
+      ],
+      "checks": {
+        "basis": [
+          "landlord_chain",
+          "title",
+          "authority",
+          "protection",
+          "exclusions",
+          "term",
+          "forum_selection"
+        ],
+        "evidence": [
+          "notices",
+          "service",
+          "relief",
+          "valuation",
+          "specialist_branch"
+        ]
+      }
+    },
+    "W11": {
+      "name": "Insolvency",
+      "owner": "specialist",
+      "actors": [
+        "creditor",
+        "debtor"
+      ],
+      "sequence": "Separate individual and company, debt basis, dispute, security, statutory demand, service, petition, restrictions and hearing.",
+      "adverse": "Missing debt ledger or wrong debtor entity. Genuine dispute, moratorium or competing petition. Stop escalation for specialist review.",
+      "products": [
+        "COMP1",
+        "D29",
+        "D30",
+        "D31"
+      ],
+      "checks": {
+        "basis": [
+          "entity_class",
+          "debt_basis",
+          "dispute",
+          "security",
+          "restrictions"
+        ],
+        "evidence": [
+          "statutory_demand",
+          "service",
+          "petition",
+          "hearing"
+        ]
+      },
+      "product_actors": {
+        "COMP1": [
+          "creditor"
+        ]
+      }
+    },
+    "W12": {
+      "name": "Case management and disclosure",
+      "owner": "disclosure lead",
+      "actors": [
+        "claimant",
+        "defendant"
+      ],
+      "sequence": "Identify forum and applicable regime, custodians, preservation, directions, issues, collection, deduplication, privilege, redaction and inspection.",
+      "adverse": "Missing custodian or duplicate attachment treated as complete thread. Privileged enclosure or specialist disclosure regime.",
+      "products": [
+        "N180",
+        "N181",
+        "N263",
+        "N265",
+        "D32",
+        "D33",
+        "D34",
+        "N266",
+        "N268"
+      ],
+      "checks": {
+        "basis": [
+          "disclosure_regime",
+          "custodians",
+          "preservation",
+          "directions",
+          "issues"
+        ],
+        "evidence": [
+          "collection",
+          "deduplication",
+          "privilege_log",
+          "redaction",
+          "inspection"
+        ]
+      }
+    },
+    "W13": {
+      "name": "Witness and expert evidence",
+      "owner": "evidence lead",
+      "actors": [
+        "claimant",
+        "defendant"
+      ],
+      "sequence": "Identify order, witness knowledge and sources, language, exhibits and corrections. Separately check permission, expert discipline, instructions and questions.",
+      "adverse": "Missing page or another witness's recollection. Changed account, translation dispute or joint expert direction.",
+      "products": [
+        "N20",
+        "D13",
+        "D35",
+        "D36",
+        "D37"
+      ],
+      "checks": {
+        "basis": [
+          "evidence_order",
+          "witness_knowledge",
+          "language",
+          "expert_permission",
+          "expert_discipline"
+        ],
+        "evidence": [
+          "sources",
+          "exhibits",
+          "corrections",
+          "expert_instructions",
+          "questions"
+        ]
+      }
+    },
+    "W14": {
+      "name": "Hearing and trial",
+      "owner": "advocate",
+      "actors": [
+        "claimant",
+        "defendant",
+        "applicant",
+        "respondent"
+      ],
+      "sequence": "Reconcile directions, listing, attendance, accessibility needs, chronology, issues, authorities, skeleton, bundle, costs and outcome.",
+      "adverse": "Missing hearing notice or stale pagination. Relisting, protected annex or oral order differing from draft.",
+      "products": [
+        "N170",
+        "N260",
+        "D38",
+        "D39",
+        "D40",
+        "D41",
+        "D42"
+      ],
+      "checks": {
+        "basis": [
+          "directions",
+          "listing",
+          "attendance",
+          "accessibility"
+        ],
+        "evidence": [
+          "chronology",
+          "issues",
+          "authorities",
+          "skeleton",
+          "bundle",
+          "costs",
+          "outcome"
+        ]
+      }
+    },
+    "W15": {
+      "name": "Settlement",
+      "owner": "supervising lawyer",
+      "actors": [
+        "claimant",
+        "defendant"
+      ],
+      "sequence": "Confirm mandate, participants, heads, scope, costs, interest, confidentiality, timing, method, withdrawal and acceptance. Separate open and protected channels.",
+      "adverse": "Missing authority or draft mistaken for served offer. Competing offer or confidential schedule.",
+      "products": [
+        "N242A",
+        "D43",
+        "D44",
+        "D45",
+        "D46"
+      ],
+      "checks": {
+        "basis": [
+          "mandate",
+          "participants",
+          "offer_scope",
+          "confidentiality",
+          "channel"
+        ],
+        "evidence": [
+          "heads",
+          "costs",
+          "interest",
+          "timing",
+          "method",
+          "withdrawal",
+          "acceptance"
+        ]
+      }
+    },
+    "W16": {
+      "name": "Costs",
+      "owner": "costs specialist",
+      "actors": [
+        "paying_party",
+        "receiving_party"
+      ],
+      "sequence": "Classify regime, order, phase, budget, recorded work, payments, tax, disbursements, assessment and objections.",
+      "adverse": "Missing time records or draft order. Fixed costs question, variation or overlapping entries.",
+      "products": [
+        "N260",
+        "N252",
+        "N258",
+        "D47",
+        "D48",
+        "D49"
+      ],
+      "checks": {
+        "basis": [
+          "regime",
+          "order",
+          "phase",
+          "budget"
+        ],
+        "evidence": [
+          "work",
+          "payments",
+          "tax",
+          "disbursements",
+          "assessment",
+          "objections"
+        ]
+      },
+      "product_actors": {
+        "N252": [
+          "receiving_party"
+        ],
+        "N258": [
+          "receiving_party"
+        ],
+        "D49": [
+          "paying_party"
+        ]
+      }
+    },
+    "W17": {
+      "name": "Judgment and enforcement",
+      "owner": "enforcement lawyer",
+      "actors": [
+        "creditor",
+        "debtor"
+      ],
+      "sequence": "Check sealed terms, debtor identity, sums, payments, interest basis, assets, stay, permission, suitable method and proceeds.",
+      "adverse": "Missing balance or linked company's asset. Stay, instalments, insolvency or third-party interest.",
+      "products": [
+        "N316",
+        "N316A",
+        "N337",
+        "N349",
+        "N379",
+        "N380",
+        "D50",
+        "D51",
+        "N245",
+        "N293A",
+        "N325",
+        "N325A"
+      ],
+      "checks": {
+        "basis": [
+          "sealed_terms",
+          "debtor_identity",
+          "stay",
+          "permission",
+          "method"
+        ],
+        "evidence": [
+          "sums",
+          "payments",
+          "interest_basis",
+          "assets",
+          "proceeds"
+        ]
+      },
+      "product_actors": {
+        "N245": [
+          "debtor"
+        ],
+        "N293A": [
+          "creditor"
+        ],
+        "N316": [
+          "creditor"
+        ],
+        "N316A": [
+          "creditor"
+        ],
+        "N325": [
+          "creditor"
+        ],
+        "N325A": [
+          "creditor"
+        ],
+        "N337": [
+          "creditor"
+        ],
+        "N349": [
+          "creditor"
+        ],
+        "N379": [
+          "creditor"
+        ],
+        "N380": [
+          "creditor"
+        ]
+      }
+    },
+    "W18": {
+      "name": "Appeal and public law triage",
+      "owner": "appellate lawyer",
+      "actors": [
+        "appellant",
+        "respondent",
+        "applicant"
+      ],
+      "sequence": "Identify decision maker, decision and reasons, appeal destination, permission, directions, urgency, transcript, grounds and stay. Route public-law challenges separately.",
+      "adverse": "Sealed date only or wrong appellate forum. Special time limit, statutory alternative or urgent stay.",
+      "products": [
+        "N161",
+        "N162",
+        "N164",
+        "N461",
+        "D52",
+        "D53",
+        "D54"
+      ],
+      "checks": {
+        "basis": [
+          "decision_maker",
+          "decision",
+          "reasons",
+          "destination",
+          "permission",
+          "public_law_route"
+        ],
+        "evidence": [
+          "directions",
+          "timing",
+          "transcript",
+          "grounds",
+          "stay"
+        ]
+      },
+      "product_actors": {
+        "N161": [
+          "appellant"
+        ],
+        "N164": [
+          "appellant"
+        ],
+        "D53": [
+          "appellant"
+        ],
+        "N162": [
+          "respondent"
+        ],
+        "N461": [
+          "applicant"
+        ],
+        "D54": [
+          "applicant"
+        ]
+      }
+    },
+    "W19": {
+      "name": "Reporting and closure",
+      "owner": "matter owner",
+      "actors": [
+        "matter_owner"
+      ],
+      "sequence": "Reconcile orders, outstanding steps, undertakings, client monies, costs, return of originals, holds, retention and next responsible person.",
+      "adverse": "Missing discharge or unconfirmed receipt. Live undertaking or unresolved appeal.",
+      "products": [
+        "N434",
+        "D55",
+        "D56",
+        "D57",
+        "D58",
+        "D59",
+        "D60"
+      ],
+      "checks": {
+        "basis": [
+          "orders",
+          "outstanding_steps",
+          "undertakings",
+          "client_money",
+          "costs"
+        ],
+        "evidence": [
+          "originals",
+          "holds",
+          "retention",
+          "successor"
+        ]
+      }
+    }
+  }
+}

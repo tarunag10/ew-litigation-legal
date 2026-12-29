@@ -1,0 +1,13 @@
+{
+  "category": "C07",
+  "day": "2026-10-02",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "notice",
+    "trigger": "hearing"
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

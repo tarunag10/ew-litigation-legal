@@ -1,0 +1,399 @@
+{
+  "type": "object",
+  "required": [
+    "schema_version",
+    "matter_id",
+    "snapshot_sha256",
+    "requirements",
+    "attempts",
+    "inventory",
+    "checks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 3,
+      "type": "integer"
+    },
+    "matter_id": {
+      "$ref": "#/$defs/key"
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement"
+      },
+      "minItems": 1,
+      "maxItems": 500
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/attempt"
+      },
+      "minItems": 0,
+      "maxItems": 500
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/party"
+      },
+      "minItems": 0,
+      "maxItems": 500
+    },
+    "checks": {
+      "type": "object",
+      "required": [
+        "requirements",
+        "attempts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authority"
+          },
+          "minItems": 0,
+          "maxItems": 500
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "minItems": 0,
+          "maxItems": 500
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Detailed service inventory v3",
+  "$defs": {
+    "key": {
+      "type": "string",
+      "pattern": "^\\S(?:.*\\S)?$"
+    },
+    "nullable": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/key"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anchor": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "document_id",
+            "locator",
+            "quote"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "document_id": {
+              "$ref": "#/$defs/key"
+            },
+            "document_version": {
+              "$ref": "#/$defs/key"
+            },
+            "locator": {
+              "$ref": "#/$defs/key"
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "dependentRequired": {
+            "start": [
+              "end"
+            ],
+            "end": [
+              "start"
+            ]
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "documents": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 100,
+      "propertyNames": {
+        "$ref": "#/$defs/key"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/key"
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "required": [
+        "id",
+        "recipient",
+        "capacity",
+        "purpose",
+        "actor",
+        "territory",
+        "document_class",
+        "method",
+        "address",
+        "documents",
+        "basis",
+        "orders",
+        "reviewer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "recipient": {
+          "$ref": "#/$defs/key"
+        },
+        "capacity": {
+          "$ref": "#/$defs/nullable"
+        },
+        "purpose": {
+          "$ref": "#/$defs/nullable"
+        },
+        "actor": {
+          "$ref": "#/$defs/nullable"
+        },
+        "territory": {
+          "$ref": "#/$defs/nullable"
+        },
+        "document_class": {
+          "$ref": "#/$defs/nullable"
+        },
+        "method": {
+          "$ref": "#/$defs/nullable"
+        },
+        "address": {
+          "$ref": "#/$defs/nullable"
+        },
+        "documents": {
+          "$ref": "#/$defs/documents"
+        },
+        "basis": {
+          "$ref": "#/$defs/anchor"
+        },
+        "orders": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/anchor"
+              },
+              "minItems": 0,
+              "maxItems": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewer": {
+          "$ref": "#/$defs/nullable"
+        }
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "required": [
+        "id",
+        "requirement_id",
+        "status",
+        "timestamp",
+        "time_zone",
+        "proof",
+        "receipt",
+        "challenges"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "requirement_id": {
+          "$ref": "#/$defs/key"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "attempted",
+            "recorded",
+            "bounced",
+            "disputed",
+            "returned"
+          ]
+        },
+        "timestamp": {
+          "$ref": "#/$defs/nullable"
+        },
+        "time_zone": {
+          "$ref": "#/$defs/nullable"
+        },
+        "proof": {
+          "$ref": "#/$defs/anchor"
+        },
+        "receipt": {
+          "$ref": "#/$defs/anchor"
+        },
+        "challenges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          }
+        }
+      }
+    },
+    "party": {
+      "type": "object",
+      "required": [
+        "recipient",
+        "capacity",
+        "required",
+        "exclusion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "recipient": {
+          "$ref": "#/$defs/key"
+        },
+        "capacity": {
+          "$ref": "#/$defs/key"
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pack"
+          },
+          "minItems": 0,
+          "maxItems": 500
+        },
+        "exclusion": {
+          "$ref": "#/$defs/anchor"
+        }
+      }
+    },
+    "pack": {
+      "type": "object",
+      "required": [
+        "id",
+        "primary",
+        "annexes",
+        "documents"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "primary": {
+          "$ref": "#/$defs/key"
+        },
+        "annexes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "uniqueItems": true
+        },
+        "documents": {
+          "$ref": "#/$defs/documents"
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "required": [
+        "id",
+        "representative",
+        "address_changed",
+        "address_review",
+        "acceptance",
+        "consent",
+        "issued_copy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "representative": {
+          "$ref": "#/$defs/nullable"
+        },
+        "address_changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "address_review": {
+          "$ref": "#/$defs/anchor"
+        },
+        "acceptance": {
+          "$ref": "#/$defs/anchor"
+        },
+        "consent": {
+          "$ref": "#/$defs/anchor"
+        },
+        "issued_copy": {
+          "$ref": "#/$defs/anchor"
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": [
+        "id",
+        "step_kind",
+        "contents",
+        "received",
+        "received_zone"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "step_kind": {
+          "$ref": "#/$defs/nullable"
+        },
+        "contents": {
+          "$ref": "#/$defs/anchor"
+        },
+        "received": {
+          "$ref": "#/$defs/nullable"
+        },
+        "received_zone": {
+          "$ref": "#/$defs/nullable"
+        }
+      }
+    }
+  }
+}

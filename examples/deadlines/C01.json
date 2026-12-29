@@ -1,0 +1,16 @@
+{
+  "category": "C01",
+  "day": "2027-03-25",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "clear_days",
+    "trigger": "event",
+    "days": 5,
+    "direction": "forward",
+    "exclude_event": false
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

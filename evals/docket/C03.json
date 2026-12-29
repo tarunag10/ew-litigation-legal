@@ -1,0 +1,670 @@
+{
+  "case": {
+    "schema_version": 2,
+    "graph": {
+      "version": 1,
+      "matter": {
+        "matter_id": "SYN-001",
+        "jurisdiction": "england-and-wales",
+        "court": "fictional court",
+        "route": "part8",
+        "stage": "intake",
+        "as_of": "2027-03-31",
+        "documents": [
+          {
+            "id": "D01",
+            "version": "1",
+            "status": "available",
+            "text": "Fictional order: hearing listed for 15 January 2027 at 10:00.",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text_sha256": "1a072cbf114230db8f6f7551453117777a6ddc4ee0cbabc83b507b90d1c0243e",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "Fictional order: hearing listed for 15 January 2027 at 10:00.",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_base64": "RmljdGlvbmFsIG9yZGVyOiBoZWFyaW5nIGxpc3RlZCBmb3IgMTUgSmFudWFyeSAyMDI3IGF0IDEwOjAwLg==",
+            "source_sha256": "1a072cbf114230db8f6f7551453117777a6ddc4ee0cbabc83b507b90d1c0243e"
+          },
+          {
+            "id": "FORM",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"fictional\":\"claim_form\"}",
+            "text_sha256": "8c3e1353b66877cee9fb1be1b006115d7a2e2bd1704d8990b60cd2071c0cf61c",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"fictional\":\"claim_form\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "8c3e1353b66877cee9fb1be1b006115d7a2e2bd1704d8990b60cd2071c0cf61c",
+            "source_base64": "eyJmaWN0aW9uYWwiOiJjbGFpbV9mb3JtIn0="
+          },
+          {
+            "id": "ANN",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"fictional\":\"annex\"}",
+            "text_sha256": "66571d4d89ba5638f8afbdbd20406ab96872cf9ecd3ddf846fc9e94f14452814",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"fictional\":\"annex\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "66571d4d89ba5638f8afbdbd20406ab96872cf9ecd3ddf846fc9e94f14452814",
+            "source_base64": "eyJmaWN0aW9uYWwiOiJhbm5leCJ9"
+          },
+          {
+            "id": "EX",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"as_of\":\"2027-03-31\",\"capacity\":\"claimant\",\"court\":\"fictional court\",\"matter_id\":\"SYN-001\",\"recipient\":\"P1\",\"record\":\"excluded\",\"route\":\"part8\"}",
+            "text_sha256": "adc138a861687b223bf10e7fed8885588160e1e066b25f6ff60a0ad4ad3c7159",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"as_of\":\"2027-03-31\",\"capacity\":\"claimant\",\"court\":\"fictional court\",\"matter_id\":\"SYN-001\",\"recipient\":\"P1\",\"record\":\"excluded\",\"route\":\"part8\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "adc138a861687b223bf10e7fed8885588160e1e066b25f6ff60a0ad4ad3c7159",
+            "source_base64": "eyJhc19vZiI6IjIwMjctMDMtMzEiLCJjYXBhY2l0eSI6ImNsYWltYW50IiwiY291cnQiOiJmaWN0aW9uYWwgY291cnQiLCJtYXR0ZXJfaWQiOiJTWU4tMDAxIiwicmVjaXBpZW50IjoiUDEiLCJyZWNvcmQiOiJleGNsdWRlZCIsInJvdXRlIjoicGFydDgifQ=="
+          },
+          {
+            "id": "B1",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"actor\":\"party\",\"address\":\"R1@example.invalid\",\"capacity\":\"respondent\",\"document_class\":\"claim_form\",\"documents\":{\"ANN\":\"1\",\"FORM\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R1\",\"record\":\"basis\",\"requirement_id\":\"Q1\",\"territory\":\"england-and-wales\"}",
+            "text_sha256": "7e77b0c34404bf6e59f49326234a2176ccf741e7718699784741f8641746ac2a",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"actor\":\"party\",\"address\":\"R1@example.invalid\",\"capacity\":\"respondent\",\"document_class\":\"claim_form\",\"documents\":{\"ANN\":\"1\",\"FORM\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R1\",\"record\":\"basis\",\"requirement_id\":\"Q1\",\"territory\":\"england-and-wales\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "7e77b0c34404bf6e59f49326234a2176ccf741e7718699784741f8641746ac2a",
+            "source_base64": "eyJhY3RvciI6InBhcnR5IiwiYWRkcmVzcyI6IlIxQGV4YW1wbGUuaW52YWxpZCIsImNhcGFjaXR5IjoicmVzcG9uZGVudCIsImRvY3VtZW50X2NsYXNzIjoiY2xhaW1fZm9ybSIsImRvY3VtZW50cyI6eyJBTk4iOiIxIiwiRk9STSI6IjEifSwibWF0dGVyX2lkIjoiU1lOLTAwMSIsIm1ldGhvZCI6ImVtYWlsIiwicHVycG9zZSI6InNlcnZpY2UiLCJyZWNpcGllbnQiOiJSMSIsInJlY29yZCI6ImJhc2lzIiwicmVxdWlyZW1lbnRfaWQiOiJRMSIsInRlcnJpdG9yeSI6ImVuZ2xhbmQtYW5kLXdhbGVzIn0="
+          },
+          {
+            "id": "P1",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"actor\":\"party\",\"address\":\"R1@example.invalid\",\"attempt_id\":\"A1\",\"capacity\":\"respondent\",\"document_class\":\"claim_form\",\"documents\":{\"ANN\":\"1\",\"FORM\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R1\",\"record\":\"proof\",\"requirement_id\":\"Q1\",\"territory\":\"england-and-wales\",\"time_zone\":\"UTC\",\"timestamp\":\"2027-03-25T16:30:00Z\"}",
+            "text_sha256": "c5f83528dc5e8589019780712ae3201362cf89b1fde6acf2389f0bdec1f1531a",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"actor\":\"party\",\"address\":\"R1@example.invalid\",\"attempt_id\":\"A1\",\"capacity\":\"respondent\",\"document_class\":\"claim_form\",\"documents\":{\"ANN\":\"1\",\"FORM\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R1\",\"record\":\"proof\",\"requirement_id\":\"Q1\",\"territory\":\"england-and-wales\",\"time_zone\":\"UTC\",\"timestamp\":\"2027-03-25T16:30:00Z\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "c5f83528dc5e8589019780712ae3201362cf89b1fde6acf2389f0bdec1f1531a",
+            "source_base64": "eyJhY3RvciI6InBhcnR5IiwiYWRkcmVzcyI6IlIxQGV4YW1wbGUuaW52YWxpZCIsImF0dGVtcHRfaWQiOiJBMSIsImNhcGFjaXR5IjoicmVzcG9uZGVudCIsImRvY3VtZW50X2NsYXNzIjoiY2xhaW1fZm9ybSIsImRvY3VtZW50cyI6eyJBTk4iOiIxIiwiRk9STSI6IjEifSwibWF0dGVyX2lkIjoiU1lOLTAwMSIsIm1ldGhvZCI6ImVtYWlsIiwicHVycG9zZSI6InNlcnZpY2UiLCJyZWNpcGllbnQiOiJSMSIsInJlY29yZCI6InByb29mIiwicmVxdWlyZW1lbnRfaWQiOiJRMSIsInRlcnJpdG9yeSI6ImVuZ2xhbmQtYW5kLXdhbGVzIiwidGltZV96b25lIjoiVVRDIiwidGltZXN0YW1wIjoiMjAyNy0wMy0yNVQxNjozMDowMFoifQ=="
+          },
+          {
+            "id": "address_review1",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"record\":\"address_review\",\"scope_sha256\":\"d5448d0da5c94100d3fac06c299b9627e70813355019292f3cc41ddadebc7f19\"}",
+            "text_sha256": "f3092ad8096dcd7b3020fd0202fac120f73168d992596be1dc7da61f2509740c",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"record\":\"address_review\",\"scope_sha256\":\"d5448d0da5c94100d3fac06c299b9627e70813355019292f3cc41ddadebc7f19\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "f3092ad8096dcd7b3020fd0202fac120f73168d992596be1dc7da61f2509740c",
+            "source_base64": "eyJyZWNvcmQiOiJhZGRyZXNzX3JldmlldyIsInNjb3BlX3NoYTI1NiI6ImQ1NDQ4ZDBkYTVjOTQxMDBkM2ZhYzA2YzI5OWI5NjI3ZTcwODEzMzU1MDE5MjkyZjNjYzQxZGRhZGViYzdmMTkifQ=="
+          },
+          {
+            "id": "consent1",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"record\":\"consent\",\"scope_sha256\":\"d5448d0da5c94100d3fac06c299b9627e70813355019292f3cc41ddadebc7f19\"}",
+            "text_sha256": "1a5b342f3d757d278f077bd1c0407f9033c93ef333933f0986ad7c0d699b4667",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"record\":\"consent\",\"scope_sha256\":\"d5448d0da5c94100d3fac06c299b9627e70813355019292f3cc41ddadebc7f19\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "1a5b342f3d757d278f077bd1c0407f9033c93ef333933f0986ad7c0d699b4667",
+            "source_base64": "eyJyZWNvcmQiOiJjb25zZW50Iiwic2NvcGVfc2hhMjU2IjoiZDU0NDhkMGRhNWM5NDEwMGQzZmFjMDZjMjk5Yjk2MjdlNzA4MTMzNTUwMTkyOTJmM2NjNDFkZGFkZWJjN2YxOSJ9"
+          },
+          {
+            "id": "issued_copy1",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"record\":\"issued_copy\",\"scope_sha256\":\"d5448d0da5c94100d3fac06c299b9627e70813355019292f3cc41ddadebc7f19\"}",
+            "text_sha256": "b014bcf90e8321768c1069635a908f4dc4db78664ea9b0730349364b08bfc581",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"record\":\"issued_copy\",\"scope_sha256\":\"d5448d0da5c94100d3fac06c299b9627e70813355019292f3cc41ddadebc7f19\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "b014bcf90e8321768c1069635a908f4dc4db78664ea9b0730349364b08bfc581",
+            "source_base64": "eyJyZWNvcmQiOiJpc3N1ZWRfY29weSIsInNjb3BlX3NoYTI1NiI6ImQ1NDQ4ZDBkYTVjOTQxMDBkM2ZhYzA2YzI5OWI5NjI3ZTcwODEzMzU1MDE5MjkyZjNjYzQxZGRhZGViYzdmMTkifQ=="
+          },
+          {
+            "id": "C1",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"attempt_id\":\"A1\",\"record\":\"contents\",\"scope_sha256\":\"d5448d0da5c94100d3fac06c299b9627e70813355019292f3cc41ddadebc7f19\",\"step_kind\":\"sent\",\"time_zone\":\"UTC\",\"timestamp\":\"2027-03-25T16:30:00Z\"}",
+            "text_sha256": "431964062b7939ba0c8bef8af53088c365057f75ea8ad92990a56a42c5412356",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"attempt_id\":\"A1\",\"record\":\"contents\",\"scope_sha256\":\"d5448d0da5c94100d3fac06c299b9627e70813355019292f3cc41ddadebc7f19\",\"step_kind\":\"sent\",\"time_zone\":\"UTC\",\"timestamp\":\"2027-03-25T16:30:00Z\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "431964062b7939ba0c8bef8af53088c365057f75ea8ad92990a56a42c5412356",
+            "source_base64": "eyJhdHRlbXB0X2lkIjoiQTEiLCJyZWNvcmQiOiJjb250ZW50cyIsInNjb3BlX3NoYTI1NiI6ImQ1NDQ4ZDBkYTVjOTQxMDBkM2ZhYzA2YzI5OWI5NjI3ZTcwODEzMzU1MDE5MjkyZjNjYzQxZGRhZGViYzdmMTkiLCJzdGVwX2tpbmQiOiJzZW50IiwidGltZV96b25lIjoiVVRDIiwidGltZXN0YW1wIjoiMjAyNy0wMy0yNVQxNjozMDowMFoifQ=="
+          },
+          {
+            "id": "B2",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"actor\":\"party\",\"address\":\"R2@example.invalid\",\"capacity\":\"respondent\",\"document_class\":\"claim_form\",\"documents\":{\"ANN\":\"1\",\"FORM\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R2\",\"record\":\"basis\",\"requirement_id\":\"Q2\",\"territory\":\"england-and-wales\"}",
+            "text_sha256": "c4ec88c36f47435e1ab14c28b0d2cedd593b48f103a379ef7a6440bf4bc10630",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"actor\":\"party\",\"address\":\"R2@example.invalid\",\"capacity\":\"respondent\",\"document_class\":\"claim_form\",\"documents\":{\"ANN\":\"1\",\"FORM\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R2\",\"record\":\"basis\",\"requirement_id\":\"Q2\",\"territory\":\"england-and-wales\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "c4ec88c36f47435e1ab14c28b0d2cedd593b48f103a379ef7a6440bf4bc10630",
+            "source_base64": "eyJhY3RvciI6InBhcnR5IiwiYWRkcmVzcyI6IlIyQGV4YW1wbGUuaW52YWxpZCIsImNhcGFjaXR5IjoicmVzcG9uZGVudCIsImRvY3VtZW50X2NsYXNzIjoiY2xhaW1fZm9ybSIsImRvY3VtZW50cyI6eyJBTk4iOiIxIiwiRk9STSI6IjEifSwibWF0dGVyX2lkIjoiU1lOLTAwMSIsIm1ldGhvZCI6ImVtYWlsIiwicHVycG9zZSI6InNlcnZpY2UiLCJyZWNpcGllbnQiOiJSMiIsInJlY29yZCI6ImJhc2lzIiwicmVxdWlyZW1lbnRfaWQiOiJRMiIsInRlcnJpdG9yeSI6ImVuZ2xhbmQtYW5kLXdhbGVzIn0="
+          },
+          {
+            "id": "P2",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"actor\":\"party\",\"address\":\"R2@example.invalid\",\"attempt_id\":\"A2\",\"capacity\":\"respondent\",\"document_class\":\"claim_form\",\"documents\":{\"ANN\":\"1\",\"FORM\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R2\",\"record\":\"proof\",\"requirement_id\":\"Q2\",\"territory\":\"england-and-wales\",\"time_zone\":\"UTC\",\"timestamp\":\"2027-03-25T16:30:00Z\"}",
+            "text_sha256": "8bb002a868136c55e56e9139b83fd7efd630936fe3ca3305178828e69d70ddd3",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"actor\":\"party\",\"address\":\"R2@example.invalid\",\"attempt_id\":\"A2\",\"capacity\":\"respondent\",\"document_class\":\"claim_form\",\"documents\":{\"ANN\":\"1\",\"FORM\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R2\",\"record\":\"proof\",\"requirement_id\":\"Q2\",\"territory\":\"england-and-wales\",\"time_zone\":\"UTC\",\"timestamp\":\"2027-03-25T16:30:00Z\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "8bb002a868136c55e56e9139b83fd7efd630936fe3ca3305178828e69d70ddd3",
+            "source_base64": "eyJhY3RvciI6InBhcnR5IiwiYWRkcmVzcyI6IlIyQGV4YW1wbGUuaW52YWxpZCIsImF0dGVtcHRfaWQiOiJBMiIsImNhcGFjaXR5IjoicmVzcG9uZGVudCIsImRvY3VtZW50X2NsYXNzIjoiY2xhaW1fZm9ybSIsImRvY3VtZW50cyI6eyJBTk4iOiIxIiwiRk9STSI6IjEifSwibWF0dGVyX2lkIjoiU1lOLTAwMSIsIm1ldGhvZCI6ImVtYWlsIiwicHVycG9zZSI6InNlcnZpY2UiLCJyZWNpcGllbnQiOiJSMiIsInJlY29yZCI6InByb29mIiwicmVxdWlyZW1lbnRfaWQiOiJRMiIsInRlcnJpdG9yeSI6ImVuZ2xhbmQtYW5kLXdhbGVzIiwidGltZV96b25lIjoiVVRDIiwidGltZXN0YW1wIjoiMjAyNy0wMy0yNVQxNjozMDowMFoifQ=="
+          },
+          {
+            "id": "address_review2",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"record\":\"address_review\",\"scope_sha256\":\"543a433385d6c223df1d6855ddd9cbdbaf14c89cea9b0d9f8edb120d40e02d1c\"}",
+            "text_sha256": "e8f9bd6baf1e0c4985b8979e72dab3e2d411892d6ef38b15a699693abb91cd0b",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"record\":\"address_review\",\"scope_sha256\":\"543a433385d6c223df1d6855ddd9cbdbaf14c89cea9b0d9f8edb120d40e02d1c\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "e8f9bd6baf1e0c4985b8979e72dab3e2d411892d6ef38b15a699693abb91cd0b",
+            "source_base64": "eyJyZWNvcmQiOiJhZGRyZXNzX3JldmlldyIsInNjb3BlX3NoYTI1NiI6IjU0M2E0MzMzODVkNmMyMjNkZjFkNjg1NWRkZDljYmRiYWYxNGM4OWNlYTliMGQ5ZjhlZGIxMjBkNDBlMDJkMWMifQ=="
+          },
+          {
+            "id": "consent2",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"record\":\"consent\",\"scope_sha256\":\"543a433385d6c223df1d6855ddd9cbdbaf14c89cea9b0d9f8edb120d40e02d1c\"}",
+            "text_sha256": "8c745eb64a56b1d87ace4c02d6b0267f4828dd75d2e7ccac2418e353e1a85a77",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"record\":\"consent\",\"scope_sha256\":\"543a433385d6c223df1d6855ddd9cbdbaf14c89cea9b0d9f8edb120d40e02d1c\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "8c745eb64a56b1d87ace4c02d6b0267f4828dd75d2e7ccac2418e353e1a85a77",
+            "source_base64": "eyJyZWNvcmQiOiJjb25zZW50Iiwic2NvcGVfc2hhMjU2IjoiNTQzYTQzMzM4NWQ2YzIyM2RmMWQ2ODU1ZGRkOWNiZGJhZjE0Yzg5Y2VhOWIwZDlmOGVkYjEyMGQ0MGUwMmQxYyJ9"
+          },
+          {
+            "id": "issued_copy2",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"record\":\"issued_copy\",\"scope_sha256\":\"543a433385d6c223df1d6855ddd9cbdbaf14c89cea9b0d9f8edb120d40e02d1c\"}",
+            "text_sha256": "48774e18f01ddf3230341baa9f9cbf955fa4b07d3ac3b4697c4204d19a648c1b",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"record\":\"issued_copy\",\"scope_sha256\":\"543a433385d6c223df1d6855ddd9cbdbaf14c89cea9b0d9f8edb120d40e02d1c\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "48774e18f01ddf3230341baa9f9cbf955fa4b07d3ac3b4697c4204d19a648c1b",
+            "source_base64": "eyJyZWNvcmQiOiJpc3N1ZWRfY29weSIsInNjb3BlX3NoYTI1NiI6IjU0M2E0MzMzODVkNmMyMjNkZjFkNjg1NWRkZDljYmRiYWYxNGM4OWNlYTliMGQ5ZjhlZGIxMjBkNDBlMDJkMWMifQ=="
+          },
+          {
+            "id": "C2",
+            "version": "1",
+            "matter_id": "SYN-001",
+            "superseded": false,
+            "text": "{\"attempt_id\":\"A2\",\"record\":\"contents\",\"scope_sha256\":\"543a433385d6c223df1d6855ddd9cbdbaf14c89cea9b0d9f8edb120d40e02d1c\",\"step_kind\":\"sent\",\"time_zone\":\"UTC\",\"timestamp\":\"2027-03-25T16:30:00Z\"}",
+            "text_sha256": "0c77b2e14b6d78d1e4df66eb77e1e5ec8ebf62819d0f32e41f96c19ce5e4c2d8",
+            "status": "available",
+            "locations_complete": true,
+            "locations": [
+              {
+                "locator": "paragraph 1",
+                "text": "{\"attempt_id\":\"A2\",\"record\":\"contents\",\"scope_sha256\":\"543a433385d6c223df1d6855ddd9cbdbaf14c89cea9b0d9f8edb120d40e02d1c\",\"step_kind\":\"sent\",\"time_zone\":\"UTC\",\"timestamp\":\"2027-03-25T16:30:00Z\"}",
+                "coverage": "complete"
+              }
+            ],
+            "source_format": "text",
+            "source_sha256": "0c77b2e14b6d78d1e4df66eb77e1e5ec8ebf62819d0f32e41f96c19ce5e4c2d8",
+            "source_base64": "eyJhdHRlbXB0X2lkIjoiQTIiLCJyZWNvcmQiOiJjb250ZW50cyIsInNjb3BlX3NoYTI1NiI6IjU0M2E0MzMzODVkNmMyMjNkZjFkNjg1NWRkZDljYmRiYWYxNGM4OWNlYTliMGQ5ZjhlZGIxMjBkNDBlMDJkMWMiLCJzdGVwX2tpbmQiOiJzZW50IiwidGltZV96b25lIjoiVVRDIiwidGltZXN0YW1wIjoiMjAyNy0wMy0yNVQxNjozMDowMFoifQ=="
+          }
+        ],
+        "authorities": [],
+        "findings": [
+          {
+            "key": "hearing.listed",
+            "kind": "fact",
+            "status": "evidenced",
+            "value": "The fictional order lists a hearing.",
+            "severity": "routine",
+            "urgency": "normal",
+            "evidence": [
+              {
+                "document_id": "D01",
+                "locator": "paragraph 1",
+                "quote": "hearing listed for 15 January",
+                "document_version": "1",
+                "start": 17,
+                "end": 46
+              }
+            ],
+            "authority_ids": []
+          }
+        ],
+        "synthetic": true
+      },
+      "parties": [
+        {
+          "id": "P1",
+          "role": "claimant"
+        },
+        {
+          "id": "R1",
+          "role": "respondent"
+        },
+        {
+          "id": "R2",
+          "role": "respondent"
+        }
+      ],
+      "events": [
+        {
+          "id": "E1",
+          "kind": "hearing",
+          "date": "2027-01-15",
+          "status": "evidenced",
+          "evidence": [
+            {
+              "document_id": "D01",
+              "locator": "paragraph 1",
+              "quote": "hearing listed for 15 January 2027 at 10:00",
+              "document_version": "1",
+              "start": 17,
+              "end": 60
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "actions": [
+        {
+          "id": "A1",
+          "description": "Review the fictional order",
+          "owner": "supervisor",
+          "status": "human_reviewed",
+          "reviewer": "reviewer",
+          "basis": "synthetic example",
+          "finding_keys": [
+            "hearing.listed"
+          ]
+        }
+      ]
+    },
+    "instructions": {
+      "as_of_instant": "2027-03-31T12:00:00Z",
+      "court_list": "fictional",
+      "alternative_routes": [],
+      "party_capacity": "fictional",
+      "scope": "fictional",
+      "client_objective": "fictional",
+      "current_task": "fictional",
+      "urgent_dates": [],
+      "decision_owner": "fictional"
+    },
+    "obligations": []
+  },
+  "plan": {
+    "schema_version": 1,
+    "matter_id": "SYN-001",
+    "snapshot_sha256": "26a4aaa5c4de3d9eedf71c082d0c77b43e7c3c3e2b798a47cc6747b476a14227",
+    "orders": {
+      "schema_version": 1,
+      "matter_id": "SYN-001",
+      "snapshot_sha256": "26a4aaa5c4de3d9eedf71c082d0c77b43e7c3c3e2b798a47cc6747b476a14227",
+      "expected_order_ids": [],
+      "orders": []
+    },
+    "service": {
+      "schema_version": 3,
+      "matter_id": "SYN-001",
+      "requirements": [
+        {
+          "recipient": "R1",
+          "capacity": "respondent",
+          "purpose": "service",
+          "actor": "party",
+          "territory": "england-and-wales",
+          "document_class": "claim_form",
+          "method": "email",
+          "address": "R1@example.invalid",
+          "documents": {
+            "FORM": "1",
+            "ANN": "1"
+          },
+          "id": "Q1",
+          "orders": [],
+          "reviewer": "fictional",
+          "basis": {
+            "document_id": "B1",
+            "document_version": "1",
+            "locator": "paragraph 1",
+            "quote": "{\"actor\":\"party\",\"address\":\"R1@example.invalid\",\"capacity\":\"respondent\",\"document_class\":\"claim_form\",\"documents\":{\"ANN\":\"1\",\"FORM\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R1\",\"record\":\"basis\",\"requirement_id\":\"Q1\",\"territory\":\"england-and-wales\"}",
+            "start": 0,
+            "end": 284
+          }
+        },
+        {
+          "recipient": "R2",
+          "capacity": "respondent",
+          "purpose": "service",
+          "actor": "party",
+          "territory": "england-and-wales",
+          "document_class": "claim_form",
+          "method": "email",
+          "address": "R2@example.invalid",
+          "documents": {
+            "FORM": "1",
+            "ANN": "1"
+          },
+          "id": "Q2",
+          "orders": [],
+          "reviewer": "fictional",
+          "basis": {
+            "document_id": "B2",
+            "document_version": "1",
+            "locator": "paragraph 1",
+            "quote": "{\"actor\":\"party\",\"address\":\"R2@example.invalid\",\"capacity\":\"respondent\",\"document_class\":\"claim_form\",\"documents\":{\"ANN\":\"1\",\"FORM\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R2\",\"record\":\"basis\",\"requirement_id\":\"Q2\",\"territory\":\"england-and-wales\"}",
+            "start": 0,
+            "end": 284
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "id": "A1",
+          "requirement_id": "Q1",
+          "timestamp": "2027-03-25T16:30:00Z",
+          "time_zone": "UTC",
+          "status": "recorded",
+          "challenges": [],
+          "proof": {
+            "document_id": "P1",
+            "document_version": "1",
+            "locator": "paragraph 1",
+            "quote": "{\"actor\":\"party\",\"address\":\"R1@example.invalid\",\"attempt_id\":\"A1\",\"capacity\":\"respondent\",\"document_class\":\"claim_form\",\"documents\":{\"ANN\":\"1\",\"FORM\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R1\",\"record\":\"proof\",\"requirement_id\":\"Q1\",\"territory\":\"england-and-wales\",\"time_zone\":\"UTC\",\"timestamp\":\"2027-03-25T16:30:00Z\"}",
+            "start": 0,
+            "end": 355
+          },
+          "receipt": null
+        },
+        {
+          "id": "A2",
+          "requirement_id": "Q2",
+          "timestamp": "2027-03-25T16:30:00Z",
+          "time_zone": "UTC",
+          "status": "recorded",
+          "challenges": [],
+          "proof": {
+            "document_id": "P2",
+            "document_version": "1",
+            "locator": "paragraph 1",
+            "quote": "{\"actor\":\"party\",\"address\":\"R2@example.invalid\",\"attempt_id\":\"A2\",\"capacity\":\"respondent\",\"document_class\":\"claim_form\",\"documents\":{\"ANN\":\"1\",\"FORM\":\"1\"},\"matter_id\":\"SYN-001\",\"method\":\"email\",\"purpose\":\"service\",\"recipient\":\"R2\",\"record\":\"proof\",\"requirement_id\":\"Q2\",\"territory\":\"england-and-wales\",\"time_zone\":\"UTC\",\"timestamp\":\"2027-03-25T16:30:00Z\"}",
+            "start": 0,
+            "end": 355
+          },
+          "receipt": null
+        }
+      ],
+      "inventory": [
+        {
+          "recipient": "P1",
+          "capacity": "claimant",
+          "required": [],
+          "exclusion": {
+            "document_id": "EX",
+            "document_version": "1",
+            "locator": "paragraph 1",
+            "quote": "{\"as_of\":\"2027-03-31\",\"capacity\":\"claimant\",\"court\":\"fictional court\",\"matter_id\":\"SYN-001\",\"recipient\":\"P1\",\"record\":\"excluded\",\"route\":\"part8\"}",
+            "start": 0,
+            "end": 145
+          }
+        },
+        {
+          "recipient": "R1",
+          "capacity": "respondent",
+          "required": [
+            {
+              "id": "Q1",
+              "primary": "FORM",
+              "annexes": [
+                "ANN"
+              ],
+              "documents": {
+                "FORM": "1",
+                "ANN": "1"
+              }
+            }
+          ],
+          "exclusion": null
+        },
+        {
+          "recipient": "R2",
+          "capacity": "respondent",
+          "required": [
+            {
+              "id": "Q2",
+              "primary": "FORM",
+              "annexes": [
+                "ANN"
+              ],
+              "documents": {
+                "FORM": "1",
+                "ANN": "1"
+              }
+            }
+          ],
+          "exclusion": null
+        }
+      ],
+      "checks": {
+        "requirements": [
+          {
+            "id": "Q1",
+            "representative": null,
+            "address_changed": false,
+            "address_review": {
+              "document_id": "address_review1",
+              "document_version": "1",
+              "locator": "paragraph 1",
+              "quote": "{\"record\":\"address_review\",\"scope_sha256\":\"d5448d0da5c94100d3fac06c299b9627e70813355019292f3cc41ddadebc7f19\"}",
+              "start": 0,
+              "end": 109
+            },
+            "acceptance": null,
+            "consent": {
+              "document_id": "consent1",
+              "document_version": "1",
+              "locator": "paragraph 1",
+              "quote": "{\"record\":\"consent\",\"scope_sha256\":\"d5448d0da5c94100d3fac06c299b9627e70813355019292f3cc41ddadebc7f19\"}",
+              "start": 0,
+              "end": 102
+            },
+            "issued_copy": {
+              "document_id": "issued_copy1",
+              "document_version": "1",
+              "locator": "paragraph 1",
+              "quote": "{\"record\":\"issued_copy\",\"scope_sha256\":\"d5448d0da5c94100d3fac06c299b9627e70813355019292f3cc41ddadebc7f19\"}",
+              "start": 0,
+              "end": 106
+            }
+          },
+          {
+            "id": "Q2",
+            "representative": null,
+            "address_changed": false,
+            "address_review": {
+              "document_id": "address_review2",
+              "document_version": "1",
+              "locator": "paragraph 1",
+              "quote": "{\"record\":\"address_review\",\"scope_sha256\":\"543a433385d6c223df1d6855ddd9cbdbaf14c89cea9b0d9f8edb120d40e02d1c\"}",
+              "start": 0,
+              "end": 109
+            },
+            "acceptance": null,
+            "consent": {
+              "document_id": "consent2",
+              "document_version": "1",
+              "locator": "paragraph 1",
+              "quote": "{\"record\":\"consent\",\"scope_sha256\":\"543a433385d6c223df1d6855ddd9cbdbaf14c89cea9b0d9f8edb120d40e02d1c\"}",
+              "start": 0,
+              "end": 102
+            },
+            "issued_copy": {
+              "document_id": "issued_copy2",
+              "document_version": "1",
+              "locator": "paragraph 1",
+              "quote": "{\"record\":\"issued_copy\",\"scope_sha256\":\"543a433385d6c223df1d6855ddd9cbdbaf14c89cea9b0d9f8edb120d40e02d1c\"}",
+              "start": 0,
+              "end": 106
+            }
+          }
+        ],
+        "attempts": [
+          {
+            "id": "A1",
+            "step_kind": "sent",
+            "contents": {
+              "document_id": "C1",
+              "document_version": "1",
+              "locator": "paragraph 1",
+              "quote": "{\"attempt_id\":\"A1\",\"record\":\"contents\",\"scope_sha256\":\"d5448d0da5c94100d3fac06c299b9627e70813355019292f3cc41ddadebc7f19\",\"step_kind\":\"sent\",\"time_zone\":\"UTC\",\"timestamp\":\"2027-03-25T16:30:00Z\"}",
+              "start": 0,
+              "end": 193
+            },
+            "received": null,
+            "received_zone": null
+          },
+          {
+            "id": "A2",
+            "step_kind": "sent",
+            "contents": {
+              "document_id": "C2",
+              "document_version": "1",
+              "locator": "paragraph 1",
+              "quote": "{\"attempt_id\":\"A2\",\"record\":\"contents\",\"scope_sha256\":\"543a433385d6c223df1d6855ddd9cbdbaf14c89cea9b0d9f8edb120d40e02d1c\",\"step_kind\":\"sent\",\"time_zone\":\"UTC\",\"timestamp\":\"2027-03-25T16:30:00Z\"}",
+              "start": 0,
+              "end": 193
+            },
+            "received": null,
+            "received_zone": null
+          }
+        ]
+      },
+      "snapshot_sha256": "26a4aaa5c4de3d9eedf71c082d0c77b43e7c3c3e2b798a47cc6747b476a14227"
+    },
+    "jobs": []
+  }
+}

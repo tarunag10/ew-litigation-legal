@@ -1,0 +1,17 @@
+{
+  "category": "C15",
+  "day": "2026-10-01",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "s26_application",
+    "trigger": "proposed_start",
+    "territory": "england",
+    "protected_business_tenancy": true,
+    "valid_notice": true,
+    "extension": false
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

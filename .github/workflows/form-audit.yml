@@ -1,0 +1,24 @@
+name: Public form inspection
+on:
+  schedule:
+    - cron: '27 6 * * 2'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/form-audit.yml', 'src/form_pdf.py', 'src/form_workflow.py', 'src/practice_pack.py', 'requirements-pdf-test.txt', 'src/form_audit.py', 'knowledge/forms/pdf.json', 'examples/form-N208.json']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-pdf-test.txt
+      - run: python -m src.form_audit --allow-network # Verify pinned maps

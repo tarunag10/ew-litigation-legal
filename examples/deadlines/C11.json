@@ -1,0 +1,15 @@
+{
+  "category": "C11",
+  "day": "2026-10-01",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "appellant_file",
+    "trigger": "decision",
+    "special_route": false,
+    "court_directed_period": false
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}

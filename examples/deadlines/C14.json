@@ -1,0 +1,16 @@
+{
+  "category": "C14",
+  "day": "2026-10-01",
+  "trigger_ref": "FICTIONAL-E1",
+  "facts": {
+    "variant": "simple_contract",
+    "trigger": "accrual",
+    "daytime_accrual": true,
+    "single_cause": true,
+    "modifiers": []
+  },
+  "orders": "none_applicable",
+  "conflicts": [],
+  "exceptions": [],
+  "office": null
+}
