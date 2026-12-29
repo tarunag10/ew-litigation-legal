@@ -16,3 +16,6 @@ Use `schemas/` and `templates/`. Actual official court forms are obtained from t
 
 ## Roles as supervised responsibilities
 Intake, evidence, legal research, route selection, service, deadlines, drafting, company matters, coordinator and independent QA. These are role descriptions, not implemented model agents. Sequential handoffs and human review; a missing handoff, unverified law, conflict or failed required check blocks release. Runtime isolation and independent execution cannot be inferred from a prompt.
+
+## Court bundles
+Read `practice/BUNDLES.md` from the repository root. Record the applicable court guidance or case-specific direction and choose index-first or main-content numbering before building or checking navigation. Default to first-sheet numbering under the general Judiciary guidance; leave the index unnumbered only if consistent with the applicable directions. Do not add notes or change substantive pages without instruction. The offline checker is read-only and does not replace viewer, print or supervising lawyer review.

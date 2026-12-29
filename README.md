@@ -12,6 +12,8 @@ Published for viewing and research reference. All rights reserved; see [LICENSE]
 
 PDF page review and comparison of explicitly identified conflicting claims are documented in [PDF visual review and conflicts](docs/PDF_VISUAL_REVIEW_AND_CONFLICTS.md). Review records are supplied attestations, not proof of reviewer identity, legal relevance or approval. Evidence-gated service calculations require the matching case graph and remain subject to human review.
 
+For [court bundle navigation checks](practice/BUNDLES.md), select first-sheet or main-content numbering under the applicable directions. The optional offline PDF checker inspects footer text, numeric index links and specified bookmark targets without altering the bundle.
+
 ## Development
 
 Start with the [implementation plan and build queue](docs/IMPLEMENTATION_PLAN.md#build-queue-for-the-next-implementation). Use [the builder runbook](docs/build/08-builder-runbook.md) and `python3 docs/build/ticket.py next` for a focused assignment. Run `python3 docs/build/check_plan.py` to check the catalogue, both development corpora and fictional intake walkthrough. Planned capabilities are tracked separately from implemented commands.
